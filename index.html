@@ -2,41 +2,66 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>워드 서바이버 - 중등 필수 영단어</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f1a">
+<title>워드 서바이버 - 영단어 생존 액션</title>
 <style>
-  html, body { margin: 0; height: 100%; background: #0b0f1a; overflow: hidden; font-family: 'Malgun Gothic', 'Segoe UI', sans-serif; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: #0b0f1a; overflow: hidden; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI', sans-serif; touch-action: none; user-select: none; -webkit-user-select: none; overscroll-behavior: none; }
   #wrap { position: absolute; left: 50%; top: 50%; width: 960px; height: 540px; margin: -270px 0 0 -480px; }
-  canvas { display: block; background: #16213a; border-radius: 6px; }
+  canvas { display: block; background: #16213a; image-rendering: pixelated; touch-action: none; }
   #ui { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-  .panel { pointer-events: auto; background: rgba(13, 18, 34, .94); border: 2px solid #4b6bd6; border-radius: 14px; padding: 22px 30px; color: #eef2ff; text-align: center; min-width: 430px; max-width: 720px; box-shadow: 0 10px 40px rgba(0,0,0,.6); }
+  .pt #ui.low { align-items: flex-end; padding-bottom: 46px; } /* 세로 화면: 퀴즈를 엄지가 닿는 아래쪽에 */
+  .panel { pointer-events: auto; background: rgba(13, 18, 34, .95); border: 2px solid #4b6bd6; border-radius: 14px; padding: 20px 26px; color: #eef2ff; text-align: center; min-width: 430px; max-width: calc(100% - 20px); box-shadow: 0 10px 40px rgba(0,0,0,.6); }
+  .panel.wide { width: 820px; }
   .panel h1 { margin: 0 0 4px; font-size: 38px; color: #ffd75e; }
   .panel p { margin: 6px 0; color: #b9c3e6; font-size: 15px; line-height: 1.5; }
   .tag { font-size: 14px; color: #ffd75e; letter-spacing: 1px; }
-  .q { font-size: 44px; font-weight: 700; margin: 12px 0 16px; }
+  .q { font-size: 44px; font-weight: 700; margin: 10px 0 14px; word-break: keep-all; }
   .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .opts.col { grid-template-columns: 1fr; }
-  button { font: inherit; font-size: 19px; padding: 12px 14px; border-radius: 10px; border: 2px solid #3a4a80; background: #1f2b52; color: #eef2ff; cursor: pointer; }
+  button { font: inherit; font-size: 19px; padding: 12px 14px; border-radius: 10px; border: 2px solid #3a4a80; background: #1f2b52; color: #eef2ff; cursor: pointer; touch-action: manipulation; }
   button:hover { background: #2b3b70; border-color: #7f9bff; }
-  button b { display: inline-block; width: 24px; height: 24px; line-height: 24px; margin-right: 8px; border-radius: 6px; background: #3a4a80; font-size: 14px; }
-  button.ok { background: #1d6b3f; border-color: #58e08f; }
-  button.no { background: #7a2530; border-color: #ff7b8a; }
-  #fb { min-height: 26px; margin-top: 12px; font-size: 18px; }
-  .wrong-list { max-height: 150px; overflow: auto; text-align: left; margin: 10px auto; font-size: 15px; color: #dfe6ff; columns: 2; }
-  .stat { font-size: 17px; color: #eef2ff; }
-  .wrong-list div, .book div { cursor: pointer; }
+  button:active { transform: scale(.97); }
+  button b { display: inline-block; min-width: 24px; height: 24px; line-height: 24px; margin-right: 8px; border-radius: 6px; background: #3a4a80; font-size: 14px; }
   button small { display: block; font-size: 13px; color: #9fb0e8; margin-top: 3px; }
   button:disabled { opacity: .4; cursor: default; }
+  button.ok { background: #1d6b3f; border-color: #58e08f; }
+  button.no { background: #7a2530; border-color: #ff7b8a; }
+  button.gold { border-color: #ffd75e; }
+  #fb { min-height: 26px; margin-top: 10px; font-size: 18px; }
   .tier { display: inline-block; margin-top: 8px; padding: 2px 12px; border: 1px solid; border-radius: 20px; font-size: 13px; }
-  .bar { height: 8px; margin-top: 14px; background: #1c2748; border-radius: 4px; overflow: hidden; }
+  .bar { height: 8px; margin-top: 12px; background: #1c2748; border-radius: 4px; overflow: hidden; }
   .bar i { display: block; height: 100%; width: 100%; background: #5ee0ff; }
-  .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
-  .tabs button { flex: 1; font-size: 15px; padding: 8px; }
+  .row { display: flex; gap: 10px; margin-top: 10px; } .row button { flex: 1; font-size: 16px; padding: 10px 6px; }
+  .stat { font-size: 17px; color: #eef2ff; }
+  .wrong-list { max-height: 150px; overflow: auto; text-align: left; margin: 10px auto; font-size: 15px; color: #dfe6ff; columns: 2; }
+  .wrong-list div, .book div { cursor: pointer; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+  .tabs button { flex: 1; font-size: 14px; padding: 8px 4px; white-space: nowrap; }
   .tabs button.on { background: #33447f; border-color: #7f9bff; }
-  .book { height: 300px; overflow: auto; text-align: left; columns: 3; font-size: 14px; line-height: 1.7; color: #c9d3f5; }
+  .book { height: 290px; overflow: auto; text-align: left; columns: 3; font-size: 14px; line-height: 1.7; color: #c9d3f5; touch-action: pan-y; }
   .book div.m { color: #58e08f; } .book div.x { color: #ff9aa5; }
-  .book i { color: #7f8fc4; font-size: 12px; }
-  canvas { image-rendering: pixelated; }
-  .row { display: flex; gap: 10px; } .row button { flex: 1; }
+  .book i { color: #7f8fc4; font-size: 12px; font-style: normal; }
+  .loot { font-size: 20px; margin: 6px 0; opacity: 0; transform: scale(.6); transition: all .25s; } .loot.on { opacity: 1; transform: scale(1); }
+  .pips { color: #ffd75e; letter-spacing: 2px; }
+  /* 세로 화면(휴대폰) */
+  .pt .panel { min-width: 0; width: 500px; padding: 18px 18px; }
+  .pt .panel.wide { width: 520px; }
+  .pt .panel h1 { font-size: 44px; }
+  .pt .panel p { font-size: 18px; }
+  .pt .opts { grid-template-columns: 1fr; gap: 12px; }
+  .pt button { font-size: 25px; padding: 17px 14px; }
+  .pt button small { font-size: 16px; }
+  .pt .row button { font-size: 19px; padding: 14px 4px; }
+  .pt .q { font-size: 48px; }
+  .pt #fb { font-size: 21px; }
+  .pt .tag { font-size: 18px; } .pt .tier { font-size: 16px; }
+  .pt .tabs button { font-size: 17px; padding: 12px 2px; flex: 1 1 30%; }
+  .pt .book { columns: 2; height: 520px; font-size: 18px; }
+  .pt .wrong-list { font-size: 18px; max-height: 230px; }
+  .pt .stat { font-size: 20px; }
+  .pt .loot { font-size: 24px; }
 </style>
 </head>
 <body>
