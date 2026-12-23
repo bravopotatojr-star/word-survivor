@@ -71,6 +71,9 @@ const SYN = { // [파형, 시작 Hz, 끝 Hz, 길이, 음량]
 };
 const VOL = { shoot: .16, kill: .32, gem: .3, hurt: .7, correct: .8, levelup: .6, nova: .9 };
 Object.keys(SYN).forEach(n => { const a = new Audio(); a.preload = 'auto'; a.addEventListener('canplaythrough', () => { snd[n] = a; }, { once: true }); a.src = `assets/sfx/sfx_${n}.mp3`; });
+// 필살 주문 외침(단계 1~3). 파일이 없으면 소리 없이 넘어간다.
+const shouts = [1, 2, 3].map(i => { const a = new Audio(`assets/voice/shout_${i}.mp3`); a.preload = 'auto'; return a; });
+function shout(lv) { if (muted || (S && S.bot)) return; const a = shouts[lv - 1].cloneNode(); a.volume = 1; a.play().catch(() => {}); }
 function sfx(n, gap = 0) {
   if (muted || (S && S.bot)) return;
   const now = performance.now();
@@ -135,7 +138,7 @@ function pos(ko, en = '') {
 
 // 판 사이에 남는 것: 골드, 영구 강화, 코스별 최고 기록
 let meta = { gold: 0, up: { hp: 0, atk: 0, xp: 0 }, best: {}, hi: {} };
-const GRADES = [[32000, 'S', '#ffd75e'], [23000, 'A', '#ff7b8a'], [14000, 'B', '#5ee0ff'], [7000, 'C', '#8ef0a0'], [0, 'D', '#cfd8ff']];
+const GRADES = [[38000, 'S', '#ffd75e'], [27000, 'A', '#ff7b8a'], [16000, 'B', '#5ee0ff'], [8000, 'C', '#8ef0a0'], [0, 'D', '#cfd8ff']];
 const gradeOf = sc => GRADES.find(q => sc >= q[0]);
 const num = n => n.toLocaleString('en-US');
 const dayStr = off => { const d = new Date(Date.now() + off * 864e5); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
@@ -298,17 +301,17 @@ function applyAnswer(w, ok, fast) {
 }
 
 let quizTimer = null;
-function quiz(kind) {
+const optButtons = (opts, toEn) => `<div class="opts">${opts.map((o, i) => `<button><b>${i + 1}</b>${toEn ? o.en : o.ko}</button>`).join('')}</div>`;
+// 레벨업 문제: 한 문제를 맞히면 강화를 고른다. 틀리면 강화 없이 넘어가고, 그 단어는 곧 리벤지 찬스로 돌아온다.
+function quiz() {
   S.paused = true;
-  const w = pickWord(), revenge = S.revenge;
+  const w = pickWord(), revenge = S.revenge, limit = 10;
   const r = Math.random(), mode = hasVoice() && !muted && r < 0.12 ? 'listen' : r < 0.6 ? 'toKo' : 'toEn';
-  const opts = shuffle([w, ...distractors(w)]), tier = TIERS[w.tier], limit = kind === 'spell' ? 8 : 10;
-  const head = (revenge ? '🔁 리벤지 찬스! 맞히면 보상 2배<br>' : '') + (kind === 'spell' ? '⚡ 필살 주문! 맞히면 화면 전체 폭발' : `LEVEL ${S.level}! 맞히면 강화 선택`);
+  const opts = shuffle([w, ...distractors(w)]), tier = TIERS[w.tier];
   const qText = mode === 'listen' ? '<span id="rp" style="cursor:pointer">🔊 <span style="font-size:.5em">듣고 뜻 고르기 (눌러서 다시 듣기)</span></span>' : mode === 'toKo' ? w.en : w.ko;
-  panel(`<div class="panel"><div class="tag">${head}</div>
+  panel(`<div class="panel"><div class="tag">${revenge ? '🔁 리벤지 찬스! 맞히면 보상 2배<br>' : ''}LEVEL ${S.level}! 맞히면 강화 선택</div>
     <div class="tier" style="color:${tier.color};border-color:${tier.color}">${tier.name}${S.combo >= 2 ? ` · 🔥 ${S.combo}콤보` : ''}</div>
-    <div class="q">${qText}</div>
-    <div class="opts">${opts.map((o, i) => `<button><b>${i + 1}</b>${mode === 'toEn' ? o.en : o.ko}</button>`).join('')}</div>
+    <div class="q">${qText}</div>${optButtons(opts, mode === 'toEn')}
     <div class="bar"><i id="tb"></i></div><div id="fb"></div></div>`, true);
   if (mode !== 'toEn') speak(w.en);
   const rp = document.getElementById('rp'); if (rp) rp.onclick = () => speak(w.en);
@@ -317,28 +320,23 @@ function quiz(kind) {
   const choose = i => {
     const fb = document.getElementById('fb');
     if (done || !fb) return;
-    done = true; clearInterval(quizTimer);
+    done = true; clearInterval(quizTimer); onKey = null;
     const ok = opts[i] === w, fast = ok && performance.now() - t0 < 3000;
     applyAnswer(w, ok, fast);
     btns[opts.indexOf(w)].classList.add('ok');
     if (mode === 'toEn') speak(w.en);
     if (ok) {
       sfx('correct');
-      let msg = `명중! <b>${w.en}</b> = ${w.ko}`;
-      if (fast) msg += ' · ⚡스피드 보너스';
-      if (S.combo % 5 === 0) msg += `<br>🔥 ${S.combo}콤보! 피버 발동`;
-      else if (S.combo % 3 === 0) msg += `<br>${S.combo}콤보! 체력 +10`;
-      fb.innerHTML = msg; fb.style.color = '#58e08f';
-      onKey = null;
-      setTimeout(() => { if (!S || S.over) return; if (kind === 'spell') { resume(); nova(fast, revenge); } else showUpgrades(revenge); }, 550);
+      fb.style.color = '#58e08f';
+      fb.innerHTML = `명중! <b>${w.en}</b> = ${w.ko}${fast ? ' · ⚡스피드 보너스' : ''}${S.combo % 5 === 0 ? `<br>🔥 ${S.combo}콤보! 피버 발동` : S.combo % 3 === 0 ? `<br>${S.combo}콤보! 체력 +10` : ''}`;
+      setTimeout(() => { if (S && !S.over) showUpgrades(revenge); }, 550);
     } else {
       sfx('wrong');
       if (btns[i]) btns[i].classList.add('no');
       fb.style.color = '#ff9aa5';
-      fb.innerHTML = `${i < 0 ? '타임 오버!' : '빗나갔다!'} <b>${w.en}</b> = ${w.ko}<br><span style="color:#b9c3e6;font-size:.75em">${kind === 'spell' ? '주문 실패' : '강화 없음'} · 🔁 곧 리벤지 찬스! 맞히면 2배</span><br><button id="go" disabled style="margin-top:8px">계속</button>`;
-      const go = document.getElementById('go'), cont = () => { if (kind === 'spell') spellFail(); resume(); };
-      onKey = null;
-      setTimeout(() => { if (!go.isConnected) return; go.disabled = false; go.onclick = cont; onKey = k => { if (k === 'Enter') cont(); }; }, 900); // 정답을 읽을 시간
+      fb.innerHTML = `${i < 0 ? '타임 오버!' : '빗나갔다!'} <b>${w.en}</b> = ${w.ko}<br><span style="color:#b9c3e6;font-size:.75em">강화 없음 · 🔁 곧 리벤지 찬스! 맞히면 2배</span><br><button id="go" disabled style="margin-top:8px">계속</button>`;
+      const go = document.getElementById('go');
+      setTimeout(() => { if (!go.isConnected) return; go.disabled = false; go.onclick = resume; onKey = k => { if (k === 'Enter') resume(); }; }, 900); // 정답을 읽을 시간
     }
   };
   btns.forEach((b, i) => b.onclick = () => choose(i));
@@ -351,6 +349,48 @@ function quiz(kind) {
     if (left <= 0) choose(-1);
   }, 50);
 }
+// 필살 주문 연타: 제한 시간 안에 단어를 연속으로 맞힌다. 하나라도 틀리거나 시간이 끝나면 거기서 멈추고, 맞힌 개수만큼 강한 주문이 나간다.
+const RUSH_N = 3, RUSH_SEC = 10;
+function spellRush() {
+  S.paused = true;
+  const t0 = performance.now();
+  let hits = 0, lock = false, choose = () => {};
+  const finish = () => { clearInterval(quizTimer); resume(); hits ? nova(hits) : spellFail(); };
+  const stop = msg => { // 연타 종료: 놓친 단어의 뜻을 잠깐 보여 주고 주문을 쏜다
+    lock = true; clearInterval(quizTimer); onKey = null;
+    const fb = document.getElementById('fb'); if (fb) { fb.style.color = hits ? '#ffd75e' : '#ff9aa5'; fb.innerHTML = msg; }
+    setTimeout(() => { if (S && !S.over) finish(); }, hits >= RUSH_N ? 350 : 1100);
+  };
+  const next = () => {
+    const w = pickWord(), toEn = Math.random() < 0.4, opts = shuffle([w, ...distractors(w)]), tq = performance.now();
+    panel(`<div class="panel"><div class="tag">⚡ 필살 주문! 연속으로 맞힐수록 강해진다</div>
+      <div class="rush">${SPELLS.slice(1).map((sp, i) => `<i class="${i < hits ? 'on' : ''}" style="--c:${sp.c}">${sp.name}</i>`).join('')}</div>
+      <div class="q">${toEn ? w.ko : w.en}</div>${optButtons(opts, toEn)}
+      <div class="bar"><i id="tb"></i></div><div id="fb"></div></div>`, true);
+    const btns = [...ui.querySelectorAll('.opts button')];
+    choose = i => {
+      if (lock) return;
+      lock = true;
+      const ok = opts[i] === w;
+      applyAnswer(w, ok, ok && performance.now() - tq < 2500);
+      btns[opts.indexOf(w)].classList.add('ok');
+      if (!ok) { sfx('wrong'); if (btns[i]) btns[i].classList.add('no'); return stop(`${i < 0 ? '타임 오버!' : '빗나갔다!'} <b>${w.en}</b> = ${w.ko}${hits ? `<br>${SPELLS[hits].name} 발동!` : '<br>주문 실패'}`); }
+      sfx('correct'); hits++;
+      const pip = ui.querySelectorAll('.rush i')[hits - 1]; if (pip) pip.classList.add('on');
+      if (hits >= RUSH_N) return stop(`PERFECT! ${SPELLS[hits].name} 발동!`);
+      setTimeout(() => { if (S && !S.over) { lock = false; next(); } }, 160);
+    };
+    btns.forEach((b, i) => b.onclick = () => choose(i));
+  };
+  onKey = k => { if (k >= '1' && k <= '4') choose(+k - 1); };
+  clearInterval(quizTimer);
+  quizTimer = setInterval(() => {
+    const left = 1 - (performance.now() - t0) / 1000 / RUSH_SEC, tb = document.getElementById('tb');
+    if (tb) { tb.style.width = Math.max(0, left * 100) + '%'; if (left < 0.3) tb.style.background = '#ff5c6f'; }
+    if (left <= 0 && !lock) choose(-1);
+  }, 50);
+  next();
+}
 function upgradeChoices(n = 3) { return shuffle(UPGRADES.filter(u => !u.ok || u.ok(S.p))).slice(0, n); }
 function showUpgrades(bonus) {
   const picks = upgradeChoices();
@@ -361,7 +401,6 @@ function showUpgrades(bonus) {
   [...ui.querySelectorAll('button')].forEach((b, i) => b.onclick = () => take(i));
   onKey = k => { if (k >= '1' && k <= '3') take(+k - 1); };
 }
-function spellFail() { S.chargeNeed = Math.min(95, S.chargeNeed + 9); S.charge = S.chargeNeed * 0.3; } // 주문 실패: 게이지 일부만 남는다
 function resume() { clearInterval(quizTimer); panel(''); onKey = null; S.paused = false; touch.dx = touch.cx - touch.ox; touch.dy = touch.cy - touch.oy; S.p.inv = Math.max(S.p.inv, 1); }
 // 레벨업 충격파: 주변 적을 밀어내 숨 돌릴 틈을 준다
 function burst() { S.burstT = 0.35; for (const e of S.enemies) { const d = Math.hypot(e.x - S.p.x, e.y - S.p.y); if (d < 220 && !e.boss) { e.kb = 420; hit(e, S.p.dmg); } } }
@@ -376,17 +415,26 @@ function togglePause() {
   onKey = k => { if (k === 'Escape' || k.toLowerCase() === 'p') togglePause(); };
 }
 
-// 단어 주문: 처치로 게이지를 채우고, 문제를 맞히면 화면 전체 공격. 빠른 정답과 연속 정답이 위력을 키운다.
-function castSpell() { if (!S.paused && S.charge >= S.chargeNeed) { S.charge = 0; S.casts = (S.casts || 0) + 1; if (S.autoQuiz) S.autoQuiz('spell'); else quiz('spell'); } }
-function nova(fast, revenge) {
-  const p = S.p, mul = (fast ? 1.4 : 1) * (revenge ? 2 : 1) * (1 + Math.min(S.combo, 6) * 0.15);
-  sfx('nova'); S.shake = 0.3; S.novaT = 0.5; S.stop = 0.06; S.eb.length = 0;
+// 필살 주문: 처치로 게이지를 채워 발동한다. 연타에서 맞힌 개수(1~3)가 주문 단계가 되어 위력·범위·연출이 달라진다.
+const SPELLS = [null,
+  { name: '스파크', c: '#8cdcff', mul: 0.7, range: 300, stun: 0.6, shake: 0.15, stopT: 0.03, dur: 0.45 },
+  { name: '썬더', c: '#b48cff', mul: 1.4, range: 520, stun: 1.2, shake: 0.3, stopT: 0.06, dur: 0.65 },
+  { name: '메테오', c: '#ffd75e', mul: 2.6, range: 1e4, stun: 2.2, shake: 0.6, stopT: 0.12, dur: 1 },
+];
+function castSpell() { if (!S.paused && S.charge >= S.chargeNeed) { S.charge = 0; S.casts = (S.casts || 0) + 1; if (S.autoQuiz) S.autoQuiz('spell'); else spellRush(); } }
+function spellFail() { S.chargeNeed = Math.min(110, S.chargeNeed + 14); S.charge = S.chargeNeed * 0.3; } // 하나도 못 맞힘: 게이지 일부만 남는다
+function nova(lv) {
+  const p = S.p, sp = SPELLS[lv], mul = sp.mul * (1 + Math.min(S.combo, 6) * 0.1);
+  sfx('nova'); shout(lv); S.shake = sp.shake; S.stop = sp.stopT; S.novaT = sp.dur; S.novaLv = lv;
+  if (lv >= 2) S.eb.length = 0;                        // 썬더부터 적의 탄을 지운다
+  if (lv >= 3) { for (const m of S.gems) m.pull = true; S.p.inv = Math.max(S.p.inv, 2); } // 메테오: 보석을 모두 끌어오고 잠깐 무적
   for (const e of S.enemies) {
-    if (Math.hypot(e.x - p.x, e.y - p.y) > 760) continue;
-    hit(e, e.boss ? e.maxHp * 0.1 * mul + 10 : (10 + p.dmg * 5) * mul);
-    if (e.boss) e.stun = 1.6; else e.kb = 300;
+    if (Math.hypot(e.x - p.x, e.y - p.y) > sp.range) continue;
+    hit(e, e.boss ? e.maxHp * 0.07 * mul + 10 : (8 + p.dmg * 4) * mul);
+    if (e.boss) e.stun = sp.stun; else e.kb = 200 + lv * 120;
   }
-  S.chargeNeed = Math.min(95, S.chargeNeed + 9);
+  S.texts.push({ hud: true, y: H * 0.36, t: 1.2 + lv * 0.3, s: '⚡'.repeat(lv) + ' ' + sp.name + (lv >= 3 ? '!!' : '!'), c: sp.c, big: true });
+  S.chargeNeed = Math.min(110, S.chargeNeed + 14);
   S.charge = 0; // 주문으로 잡은 적은 게이지를 채우지 않는다
 }
 
@@ -715,7 +763,7 @@ function update(dt) {
   S.lvCd -= dt;
   if (S.xp >= S.need && S.lvCd <= 0 && !S.paused && !S.over && !S.won) {
     S.lvCd = 3; S.xp -= S.need; S.level++; S.need = Math.round(6 + S.level * 5 + S.level * S.level * 0.35); sfx('levelup');
-    if (S.autoQuiz) S.autoQuiz('level'); else quiz('level');
+    if (S.autoQuiz) S.autoQuiz('level'); else quiz();
   }
 }
 function stepFx(dt) {
@@ -834,10 +882,23 @@ function draw(now) {
     else { g.globalAlpha = Math.min(1, f.t * 3); g.fillStyle = f.c; g.fillRect(f.x - 2, f.y - 2, 5, 5); }
   }
   g.globalAlpha = 1;
-  if (S.novaT > 0 || S.burstT > 0) { // 주문/레벨업 충격파
-    const nv = S.novaT > 0, k = nv ? 1 - S.novaT / 0.5 : 1 - S.burstT / 0.35, R = nv ? 760 : 220;
-    g.strokeStyle = nv ? `rgba(140,220,255,${1 - k})` : `rgba(255,215,94,${1 - k})`; g.lineWidth = 16 * (1 - k) + 2; g.beginPath(); g.arc(p.x, p.y, k * R, 0, 7); g.stroke();
-    if (nv) { g.fillStyle = `rgba(200,240,255,${0.3 * (1 - k)})`; g.fillRect(cx - 20, cy - 20, W + 40, H + 40); }
+  if (S.burstT > 0) { // 레벨업 충격파
+    const k = 1 - S.burstT / 0.35;
+    g.strokeStyle = `rgba(255,215,94,${1 - k})`; g.lineWidth = 16 * (1 - k) + 2; g.beginPath(); g.arc(p.x, p.y, k * 220, 0, 7); g.stroke();
+  }
+  if (S.novaT > 0) { // 필살 주문: 단계가 높을수록 고리가 많고 넓고, 메테오는 빛줄기와 화면 섬광까지
+    const lv = S.novaLv || 1, sp = SPELLS[lv], k = 1 - S.novaT / sp.dur, R = Math.min(sp.range, Math.hypot(W, H) * 0.6);
+    g.strokeStyle = sp.c;
+    for (let i = 0; i < lv; i++) {
+      const kk = clamp(k * 1.25 - i * 0.14, 0, 1); if (kk <= 0 || kk >= 1) continue;
+      g.globalAlpha = 1 - kk; g.lineWidth = (10 + lv * 8) * (1 - kk) + 2; g.beginPath(); g.arc(p.x, p.y, kk * R, 0, 7); g.stroke();
+    }
+    if (lv >= 3) {
+      g.globalAlpha = (1 - k) * 0.8; g.lineWidth = 7;
+      for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283 + k * 0.6; g.beginPath(); g.moveTo(p.x + Math.cos(a) * 50, p.y + Math.sin(a) * 50); g.lineTo(p.x + Math.cos(a) * (50 + k * R), p.y + Math.sin(a) * (50 + k * R)); g.stroke(); }
+    }
+    g.globalAlpha = [0, 0.12, 0.3, 0.65][lv] * (1 - k) * (1 - k); g.fillStyle = lv >= 3 ? '#fff6d0' : sp.c; g.fillRect(cx - 20, cy - 20, W + 40, H + 40);
+    g.globalAlpha = 1;
   }
   for (const x of S.texts) if (!x.hud) { g.globalAlpha = Math.min(1, x.t * 3); label(x.s, x.x, x.y, x.c, x.big ? F(24) : F(18)); }
   g.globalAlpha = 1;
@@ -911,10 +972,14 @@ window.__sim = (accuracy = 0.7, ci = 0, useSpell = true) => {
   newGame(ci); S.bot = true;
   const tiers = TIERS.map(() => 0), log = [];
   S.autoQuiz = kind => {
+    if (kind === 'spell') { // 연타: 틀릴 때까지 최대 RUSH_N개
+      let hits = 0;
+      while (hits < RUSH_N) { const w = pickWord(); tiers[w.tier]++; const ok = Math.random() < accuracy; applyAnswer(w, ok, false); if (!ok) break; hits++; }
+      return hits ? nova(hits) : spellFail();
+    }
     const w = pickWord(), revenge = S.revenge; tiers[w.tier]++;
     const ok = Math.random() < (revenge ? Math.min(1, accuracy + 0.3) : accuracy); applyAnswer(w, ok, false); // 방금 정답을 본 단어는 더 잘 맞힌다
-    if (kind === 'spell') { if (ok) nova(false, revenge); else spellFail(); }
-    else if (ok) { for (let i = 0; i < (revenge ? 2 : 1); i++) rnd(upgradeChoices()).f(S.p); burst(); }
+    if (ok) { for (let i = 0; i < (revenge ? 2 : 1); i++) rnd(upgradeChoices()).f(S.p); burst(); }
   };
   let hold = 0, dir = [0, 0];
   const think = () => { // 위험에서 멀어지고 보석·상자를 줍는 단순한 조종

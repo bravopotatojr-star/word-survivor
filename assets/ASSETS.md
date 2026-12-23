@@ -21,3 +21,4 @@
 | sfx/sfx_*.mp3 (13개) | sfx | shoot, kill, gem, correct, wrong, levelup, hurt, boss, win, lose, nova, chest, warn | - | ffmpeg 무음 제거, 모노 96k |
 
 bull·owl·imp·chest와 효과음의 정확한 프롬프트 문구는 기록해 두지 못했다. 다시 만들 때는 위 요지와 `docs/art-direction.md`의 접미사를 쓴다.
+| voice/shout_1~3.mp3 | tts (Korean, design) | "스파크!", "썬더!!", "메테오!!!" · voice: A teenage boy wizard shouting a spell name in battle, loud, energetic, powerful anime-style battle cry | 7 | ffmpeg 무음 제거, loudnorm, 모노 96k |
