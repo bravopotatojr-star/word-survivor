@@ -1,3 +1,4 @@
+// WORD SURVIVOR — © 2026 bravopotatojr-star. All rights reserved. (LICENSE 참고)
 // WORD SURVIVOR(워드 서바이버): 끝없는 도서관에서 몰려오는 괴물을 버티며 영단어로 강해진다.
 // 구성: 그림/소리 → 학습 기록 → 입력 → 판 진행표 → 출제 → 화면(메뉴) → 갱신 → 그리기 → 자동 플레이 테스트
 const cv = document.getElementById('c'), g = cv.getContext('2d');
@@ -449,7 +450,8 @@ function title() {
     <p>${TOUCH ? '<b>화면을 끌어서</b> 이동' : '<b>드래그</b> 또는 WASD로 이동'} · 공격은 자동<br>게이지가 차면 <b>⚡필살 주문</b>으로 쓸어버려</p>
     <div class="opts col" style="margin-top:10px">${COURSES.map((c, i) => `<button><b>${i + 1}</b>${c.name}${meta.hi && meta.hi[i] ? ` <small>최고 ${num(meta.hi[i])}점</small>` : ''}</button>`).join('')}</div>
     <div class="row"><button id="tb1">📖 도감<small>${seen}/${all} 발견</small></button><button id="tb2">🔁 리벤지<small>${wrongNote().length}개</small></button><button id="tb3" class="gold">💰 상점<small>${meta.gold} 골드</small></button></div>
-    <p style="font-size:.8em">${streakNow() ? `🔥 ${streakNow()}일 연속${meta.day === dayStr(0) ? '' : ' (오늘 한 판이면 유지)'} · ` : ''}정복한 단어 ${m}개 · <u id="snd" style="cursor:pointer">${muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'}</u></p></div>`);
+    <p style="font-size:.8em">${streakNow() ? `🔥 ${streakNow()}일 연속${meta.day === dayStr(0) ? '' : ' (오늘 한 판이면 유지)'} · ` : ''}정복한 단어 ${m}개 · <u id="snd" style="cursor:pointer">${muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'}</u></p>
+    <p class="copy">© 2026 bravopotatojr-star</p></div>`);
   document.getElementById('snd').onclick = () => { toggleMute(); title(); };
   const NT = TIERS.length;
   [...ui.querySelectorAll('.opts button')].forEach((b, i) => b.onclick = () => newGame(i));

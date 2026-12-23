@@ -26,3 +26,4 @@ bull·owl·imp·chest와 효과음의 정확한 프롬프트 문구는 기록해
 ## 서체 (assets/fonts)
 - Black Han Sans, Noto Sans KR(500/700/900) — Google Fonts에서 받은 woff2 조각 212개 + fonts.css. 둘 다 SIL Open Font License 1.1.
 - 다시 받을 때: Google Fonts css2 주소(family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900)의 woff2를 모두 받아 fonts.css의 주소를 파일명으로 바꾼다.
+- 서체 라이선스 전문: assets/fonts/OFL-BlackHanSans.txt, OFL-NotoSansKR.txt (google/fonts 저장소의 OFL.txt 그대로). 전체 저작권 표기는 루트의 LICENSE.

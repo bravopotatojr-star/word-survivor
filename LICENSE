@@ -1,0 +1,34 @@
+WORD SURVIVOR
+Copyright (c) 2026 bravopotatojr-star. All rights reserved.
+
+이 저장소의 코드, 단어 목록, 그림, 음악, 효과음, 음성은 위 저작권자의 것이다
+(아래 "다른 사람의 저작물"은 제외). 저장소를 보고 웹에서 게임을 하는 것은 자유지만,
+저작권자의 글로 된 허락 없이 복제, 수정, 재배포, 상업적 이용을 할 수 없다.
+
+The source code, word lists, images, music, sound effects and voice clips in
+this repository are the property of the copyright holder named above, except
+for the third-party works listed below. You may view the repository and play
+the game on the web. You may not copy, modify, redistribute or use any part of
+it commercially without prior written permission from the copyright holder.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+
+----------------------------------------------------------------------
+다른 사람의 저작물 / Third-party works
+----------------------------------------------------------------------
+
+assets/fonts/bhs-*.woff2 — Black Han Sans
+  Copyright 2015 The Black Han Sans Project Authors
+  (https://github.com/zesstype/Black-Han-Sans)
+  SIL Open Font License, Version 1.1 — assets/fonts/OFL-BlackHanSans.txt
+
+assets/fonts/nsk-*.woff2 — Noto Sans KR
+  Copyright 2014-2021 Adobe (http://www.adobe.com/),
+  with Reserved Font Name 'Source'
+  SIL Open Font License, Version 1.1 — assets/fonts/OFL-NotoSansKR.txt
+
+두 서체는 위 "All rights reserved"의 대상이 아니며 각자의 라이선스를 따른다.
+서체 파일은 Google Fonts가 나눠 주는 조각(woff2) 그대로이고 고치지 않았다.
+The fonts are not covered by the "All rights reserved" notice above; they
+remain under their own licenses. The font files are the unmodified woff2
+subsets served by Google Fonts.
