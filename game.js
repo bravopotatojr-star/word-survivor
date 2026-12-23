@@ -208,7 +208,7 @@ const SPAWN = [
 const RINGS = [140, 228];  // 포위 링이 나오는 시각
 // 보스: 3초 예고 → 잡몹 정리 → 결계 안에서 싸움. 마지막 보스를 잡으면 승리.
 const BOSSES = [
-  { at: 85, k: 'bull', name: '잉크 황소', r: 40, hp: 170, speed: 66, dmg: 17, size: 170, c: '#ff9a3c', tip: '돌진 선이 보이면 옆으로 피하세요' },
+  { at: 85, k: 'bull', name: '잉크 황소', r: 40, hp: 170, speed: 64, dmg: 13, size: 170, c: '#ff9a3c', tip: '돌진 선이 보이면 옆으로 피하세요' },
   { at: 175, k: 'owl', name: '부엉이 사서', r: 38, hp: 440, speed: 80, dmg: 16, size: 160, c: '#3fe08a', tip: '탄막 사이 빈틈으로 빠져나가세요' },
   { at: 265, k: 'boss', name: '저주받은 마도서', r: 46, hp: 1100, speed: 58, dmg: 19, size: 170, c: '#c04cff', tip: '바닥의 붉은 원에서 벗어나세요', final: true },
 ];
@@ -334,7 +334,8 @@ function quiz() {
       sfx('wrong');
       if (btns[i]) btns[i].classList.add('no');
       fb.style.color = '#ff9aa5';
-      fb.innerHTML = `${i < 0 ? '타임 오버!' : '빗나갔다!'} <b>${w.en}</b> = ${w.ko}<br><span style="color:#b9c3e6;font-size:.75em">강화 없음 · 🔁 곧 리벤지 찬스! 맞히면 2배</span><br><button id="go" disabled style="margin-top:8px">계속</button>`;
+      const gu = grit();
+      fb.innerHTML = `${i < 0 ? '타임 오버!' : '빗나갔다!'} <b>${w.en}</b> = ${w.ko}<br><span style="color:#b9c3e6;font-size:.75em">${gu ? '💪 근성 강화: ' + gu.n : '강화 없음'} · 🔁 곧 리벤지 찬스! 맞히면 2배</span><br><button id="go" disabled style="margin-top:8px">계속</button>`;
       const go = document.getElementById('go');
       setTimeout(() => { if (!go.isConnected) return; go.disabled = false; go.onclick = resume; onKey = k => { if (k === 'Enter') resume(); }; }, 900); // 정답을 읽을 시간
     }
@@ -391,6 +392,7 @@ function spellRush() {
   }, 50);
   next();
 }
+function grit() { S.missLv = (S.missLv || 0) + 1; if (S.missLv % 2) return null; const u = rnd(upgradeChoices()); u.f(S.p); return u; }
 function upgradeChoices(n = 3) { return shuffle(UPGRADES.filter(u => !u.ok || u.ok(S.p))).slice(0, n); }
 function showUpgrades(bonus) {
   const picks = upgradeChoices();
@@ -568,7 +570,9 @@ function spawnAt(t, x, y, mul = 1, elite) {
   if (elite) { e.size *= 1.35; e.r *= 1.3; e.dmg *= 1.3; }
   S.enemies.push(e); return e;
 }
-function spawnRing(t, n, dist, mul) { const ry = Math.max(dist, H / 2 + 30); for (let i = 0; i < n; i++) { const a = i / n * 6.283; spawnAt(t, S.p.x + Math.cos(a) * dist, S.p.y + Math.sin(a) * ry, mul); } }
+// 화면 테두리를 따라 한 바퀴: 어느 방향이든 화면 바로 바깥에서 나타난다
+function edgeDist(a, pad) { return Math.min((W / 2 + pad) / Math.abs(Math.cos(a) || 1e-6), (H / 2 + pad) / Math.abs(Math.sin(a) || 1e-6)); }
+function spawnRing(t, n, mul) { for (let i = 0; i < n; i++) { const a = i / n * 6.283, d = edgeDist(a, 40); spawnAt(t, S.p.x + Math.cos(a) * d, S.p.y + Math.sin(a) * d, mul); } }
 const hpMul = () => 1 + S.time / 60 * 0.45;
 function director(dt) {
   const t = S.time, p = S.p;
@@ -581,12 +585,12 @@ function director(dt) {
     while (S.spawnAcc[i] >= 1) {
       S.spawnAcc[i]--;
       if (S.enemies.length >= MAX_ENEMIES) continue; // 상한 초과분은 버린다
-      const a = Math.random() * 6.283, d = Math.min((W / 2 + 45) / Math.abs(Math.cos(a) || 1e-6), (H / 2 + 45) / Math.abs(Math.sin(a) || 1e-6));
+      const a = Math.random() * 6.283, d = edgeDist(a, 45);
       for (let j = 0; j < ln.n; j++) spawnAt(ENEMIES[ln.k], p.x + Math.cos(a) * d + (Math.random() - .5) * 60, p.y + Math.sin(a) * d + (Math.random() - .5) * 60, hpMul(), ln.n === 1 && t > 40 && Math.random() < 0.07);
     }
   });
   if (S.rings.length && t >= S.rings[0] && !S.boss && !S.warn && !(S.calm > 0)) {
-    S.rings.shift(); spawnRing(ENEMIES.slime, 26, W / 2 + 30, hpMul()); sfx('warn');
+    S.rings.shift(); spawnRing(ENEMIES.slime, 26, hpMul()); sfx('warn');
     S.texts.push({ hud: true, y: H * 0.3, t: 2.2, s: '⚠ 포위당했다! 뚫고 나가자', c: '#ff7b8a', big: true });
   }
   // 보스: 예고 3초 → 잡몹 정리 → 결계
@@ -979,7 +983,7 @@ window.__sim = (accuracy = 0.7, ci = 0, useSpell = true) => {
     }
     const w = pickWord(), revenge = S.revenge; tiers[w.tier]++;
     const ok = Math.random() < (revenge ? Math.min(1, accuracy + 0.3) : accuracy); applyAnswer(w, ok, false); // 방금 정답을 본 단어는 더 잘 맞힌다
-    if (ok) { for (let i = 0; i < (revenge ? 2 : 1); i++) rnd(upgradeChoices()).f(S.p); burst(); }
+    if (ok) { for (let i = 0; i < (revenge ? 2 : 1); i++) rnd(upgradeChoices()).f(S.p); burst(); } else grit();
   };
   let hold = 0, dir = [0, 0];
   const think = () => { // 위험에서 멀어지고 보석·상자를 줍는 단순한 조종
