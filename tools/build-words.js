@@ -1,9 +1,11 @@
 // data/tier0~3.txt("영어:뜻" 한 줄씩)를 검사하고 words.js를 만든다.  실행: node tools/build-words.js
 const fs = require('fs'), path = require('path');
 const root = path.resolve(__dirname, '..');
+// 화면에 보이는 등급 이름. 학년·시험 이름은 쓰지 않는다(공부 앱처럼 보이지 않게).
+// 순서는 쉬운 것부터: tier0 기초, tier1 심화, tier2 상급, tier3 최상급.
 const META = [
-  { name: '중등 기본', color: '#8ef0a0' }, { name: '중등 심화', color: '#5ee0ff' },
-  { name: '고등 필수', color: '#ffd75e' }, { name: '수능 고난도', color: '#ff7b8a' },
+  { name: 'COMMON', color: '#8ef0a0' }, { name: 'RARE', color: '#5ee0ff' },
+  { name: 'EPIC', color: '#ffd75e' }, { name: 'LEGEND', color: '#ff7b8a' },
 ];
 const seenEn = new Map(), report = [];
 const tiers = META.map((m, i) => {
@@ -22,19 +24,19 @@ const tiers = META.map((m, i) => {
   return { ...m, words };
 });
 const out = `// tools/build-words.js가 data/tier*.txt에서 만든 파일이다. 직접 고치지 말고 data 쪽을 고친 뒤 다시 만든다.
-// 어휘 4단계. 교육과정 기본 어휘와 수능·모의고사 빈출 범위를 기준으로 고른 목록이다(공식 목록 전체가 아님).
+// 어휘 4단계. 쉬운 것부터 어려운 것까지 난이도로 나눈 목록이다(공식 목록 전체가 아님).
 const parse = s => s.split(',').map(p => { const [en, ko] = p.split(':'); return { en, ko }; });
 const TIERS = [
 ${tiers.map(t => `  { name: '${t.name}', color: '${t.color}', words: parse('${t.words.join(',')}') },`).join('\n')}
 ];
 TIERS.forEach((t, i) => t.words.forEach(w => { w.tier = i; }));
 
-// 코스별 출제 비율 [중등 기본, 중등 심화, 고등 필수, 수능 고난도].
-// start에서 시작해 한 판 동안 end로 옮겨 가며, 한 판 평균이 desc의 숫자가 된다.
+// 난이도별 출제 비율 [COMMON, RARE, EPIC, LEGEND]. 비율은 화면에 보이지 않는다.
+// start에서 시작해 한 판 동안 end로 옮겨 간다.
 const COURSES = [
-  { name: '중등 코스', desc: '중등 기본 45% · 중등 심화 35% · 고등 15% · 수능 5%', start: [0.6, 0.3, 0.1, 0], end: [0.3, 0.4, 0.2, 0.1] },
-  { name: '고등 코스', desc: '중등 기본 10% · 중등 심화 25% · 고등 50% · 수능 15%', start: [0.2, 0.3, 0.45, 0.05], end: [0, 0.2, 0.55, 0.25] },
-  { name: '수능 코스', desc: '중등 심화 10% · 고등 35% · 수능 55%', start: [0, 0.2, 0.4, 0.4], end: [0, 0, 0.3, 0.7] },
+  { name: 'EASY', start: [0.6, 0.3, 0.1, 0], end: [0.3, 0.4, 0.2, 0.1] },
+  { name: 'NORMAL', start: [0.2, 0.3, 0.45, 0.05], end: [0, 0.2, 0.55, 0.25] },
+  { name: 'HARD', start: [0, 0.2, 0.4, 0.4], end: [0, 0, 0.3, 0.7] },
 ];
 `;
 fs.writeFileSync(path.join(root, 'words.js'), out);
