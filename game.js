@@ -1,4 +1,4 @@
-// 워드 서바이버: 끝없는 도서관에서 몰려오는 괴물을 버티며 영단어로 강해진다.
+// WORD SURVIVOR(워드 서바이버): 끝없는 도서관에서 몰려오는 괴물을 버티며 영단어로 강해진다.
 // 구성: 그림/소리 → 학습 기록 → 입력 → 판 진행표 → 출제 → 화면(메뉴) → 갱신 → 그리기 → 자동 플레이 테스트
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const ui = document.getElementById('ui'), wrap = document.getElementById('wrap');
@@ -26,6 +26,9 @@ addEventListener('resize', layout);
 const rnd = a => a[Math.floor(Math.random() * a.length)];
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// 터치 기기에서는 키보드 안내(숫자 표시, WASD 등)를 감춘다
+const TOUCH = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+if (TOUCH) document.body.classList.add('touch');
 function panel(html, low) { ui.className = low ? 'low' : ''; ui.innerHTML = html; }
 
 // ---------- 그림 ----------
@@ -220,7 +223,7 @@ const UPGRADES = [
 
 function newGame(ci, only) {
   S = {
-    course: only ? { name: '오답 복습' } : COURSES[ci], ci, only, paused: false, over: false, time: 0, kills: 0,
+    course: only ? { name: '리벤지 매치' } : COURSES[ci], ci, only, paused: false, over: false, time: 0, kills: 0,
     level: 1, xp: 0, need: 6, lvCd: 0, fireT: 0, combo: 0, bestCombo: 0, shake: 0, stop: 0, fever: 0, novaT: 0,
     right: 0, wrong: 0, tierStat: TIERS.map(() => ({ r: 0, w: 0 })), missed: [], review: [], asked: new Set(), qn: 0, recent: [],
     charge: 0, chargeNeed: 30, newMastered: 0, chestsOpened: 0, bossKills: 0, score: 0, bossLog: [], missedAll: [],
@@ -300,10 +303,10 @@ function quiz(kind) {
   const w = pickWord(), revenge = S.revenge;
   const r = Math.random(), mode = hasVoice() && !muted && r < 0.12 ? 'listen' : r < 0.6 ? 'toKo' : 'toEn';
   const opts = shuffle([w, ...distractors(w)]), tier = TIERS[w.tier], limit = kind === 'spell' ? 8 : 10;
-  const head = (revenge ? '🔁 복수 문제! 맞히면 보상 2배<br>' : '') + (kind === 'spell' ? '⚡ 단어 주문! 맞히면 화면 전체 공격' : `LEVEL ${S.level}! 맞히면 강화를 고릅니다`);
+  const head = (revenge ? '🔁 리벤지 찬스! 맞히면 보상 2배<br>' : '') + (kind === 'spell' ? '⚡ 필살 주문! 맞히면 화면 전체 폭발' : `LEVEL ${S.level}! 맞히면 강화 선택`);
   const qText = mode === 'listen' ? '<span id="rp" style="cursor:pointer">🔊 <span style="font-size:.5em">듣고 뜻 고르기 (눌러서 다시 듣기)</span></span>' : mode === 'toKo' ? w.en : w.ko;
   panel(`<div class="panel"><div class="tag">${head}</div>
-    <div class="tier" style="color:${tier.color};border-color:${tier.color}">${tier.name}${S.combo >= 2 ? ` · 🔥 ${S.combo}연속` : ''}</div>
+    <div class="tier" style="color:${tier.color};border-color:${tier.color}">${tier.name}${S.combo >= 2 ? ` · 🔥 ${S.combo}콤보` : ''}</div>
     <div class="q">${qText}</div>
     <div class="opts">${opts.map((o, i) => `<button><b>${i + 1}</b>${mode === 'toEn' ? o.en : o.ko}</button>`).join('')}</div>
     <div class="bar"><i id="tb"></i></div><div id="fb"></div></div>`, true);
@@ -321,10 +324,10 @@ function quiz(kind) {
     if (mode === 'toEn') speak(w.en);
     if (ok) {
       sfx('correct');
-      let msg = `정답! <b>${w.en}</b> = ${w.ko}`;
-      if (fast) msg += ' · ⚡빠른 정답';
-      if (S.combo % 5 === 0) msg += `<br>🔥 ${S.combo}연속! 피버 발동`;
-      else if (S.combo % 3 === 0) msg += `<br>${S.combo}연속! 체력 +10`;
+      let msg = `명중! <b>${w.en}</b> = ${w.ko}`;
+      if (fast) msg += ' · ⚡스피드 보너스';
+      if (S.combo % 5 === 0) msg += `<br>🔥 ${S.combo}콤보! 피버 발동`;
+      else if (S.combo % 3 === 0) msg += `<br>${S.combo}콤보! 체력 +10`;
       fb.innerHTML = msg; fb.style.color = '#58e08f';
       onKey = null;
       setTimeout(() => { if (!S || S.over) return; if (kind === 'spell') { resume(); nova(fast, revenge); } else showUpgrades(revenge); }, 550);
@@ -332,7 +335,7 @@ function quiz(kind) {
       sfx('wrong');
       if (btns[i]) btns[i].classList.add('no');
       fb.style.color = '#ff9aa5';
-      fb.innerHTML = `${i < 0 ? '시간 초과!' : '아쉬워요.'} <b>${w.en}</b> = ${w.ko}<br><span style="color:#b9c3e6;font-size:.75em">${kind === 'spell' ? '주문 실패' : '이번 강화는 없음'} · 🔁 곧 복수 문제로 다시 나와요. 그때 맞히면 보상 2배!</span><br><button id="go" disabled style="margin-top:8px">계속</button>`;
+      fb.innerHTML = `${i < 0 ? '타임 오버!' : '빗나갔다!'} <b>${w.en}</b> = ${w.ko}<br><span style="color:#b9c3e6;font-size:.75em">${kind === 'spell' ? '주문 실패' : '강화 없음'} · 🔁 곧 리벤지 찬스! 맞히면 2배</span><br><button id="go" disabled style="margin-top:8px">계속</button>`;
       const go = document.getElementById('go'), cont = () => { if (kind === 'spell') spellFail(); resume(); };
       onKey = null;
       setTimeout(() => { if (!go.isConnected) return; go.disabled = false; go.onclick = cont; onKey = k => { if (k === 'Enter') cont(); }; }, 900); // 정답을 읽을 시간
@@ -354,7 +357,7 @@ function showUpgrades(bonus) {
   panel(`<div class="panel"><div class="tag">강화를 고르세요</div>
     <div class="opts col" style="margin-top:12px">${picks.map((u, i) => `<button><b>${i + 1}</b>${u.n} <small>${u.d}</small></button>`).join('')}</div></div>`, true);
   const t0 = performance.now();
-  const take = i => { if (!picks[i] || performance.now() - t0 < 400) return; picks[i].f(S.p); if (bonus) { const u = rnd(upgradeChoices()); u.f(S.p); S.texts.push({ hud: true, y: H * 0.36, t: 2, s: '🔁 복수 성공! ' + u.n, c: '#ffd75e', big: true }); } resume(); burst(); };
+  const take = i => { if (!picks[i] || performance.now() - t0 < 400) return; picks[i].f(S.p); if (bonus) { const u = rnd(upgradeChoices()); u.f(S.p); S.texts.push({ hud: true, y: H * 0.36, t: 2, s: '🔁 리벤지 성공! ' + u.n, c: '#ffd75e', big: true }); } resume(); burst(); };
   [...ui.querySelectorAll('button')].forEach((b, i) => b.onclick = () => take(i));
   onKey = k => { if (k >= '1' && k <= '3') take(+k - 1); };
 }
@@ -392,11 +395,12 @@ function title() {
   S = null; layout(); music('title');
   const m = TIERS.reduce((a, t) => a + t.words.filter(isMastered).length, 0), all = TIERS.reduce((a, t) => a + t.words.length, 0);
   const seen = Object.keys(stats).length;
-  panel(`<div class="panel"><h1>워드 서바이버</h1><p>영단어의 힘으로 도서관의 괴물들을 물리쳐라!</p>
-    <p><b>드래그</b>(또는 WASD)로 이동 · 공격은 자동<br>적을 잡아 게이지가 차면 <b>⚡단어 주문</b></p>
+  panel(`<div class="panel"><h1 class="logo">WORD SURVIVOR</h1><p>끝없는 도서관, 몰려오는 괴물. 5분만 버텨 봐.</p>
+    <p>${TOUCH ? '<b>화면을 끌어서</b> 이동' : '<b>드래그</b> 또는 WASD로 이동'} · 공격은 자동<br>게이지가 차면 <b>⚡필살 주문</b>으로 쓸어버려</p>
     <div class="opts col" style="margin-top:10px">${COURSES.map((c, i) => `<button><b>${i + 1}</b>${c.name}${meta.hi && meta.hi[i] ? ` <small>최고 ${num(meta.hi[i])}점</small>` : ''}</button>`).join('')}</div>
-    <div class="row"><button id="tb1">📖 단어장<small>${seen}/${all} 만남</small></button><button id="tb2">❌ 오답 노트<small>${wrongNote().length}개</small></button><button id="tb3" class="gold">💰 상점<small>${meta.gold} 골드</small></button></div>
-    <p style="font-size:.8em">${streakNow() ? `🔥 ${streakNow()}일 연속${meta.day === dayStr(0) ? '' : ' (오늘 한 판 하면 이어져요)'} · ` : ''}익힌 단어 ${m}개 · 소리 ${muted ? '꺼짐' : '켜짐'} (M)</p></div>`);
+    <div class="row"><button id="tb1">📖 도감<small>${seen}/${all} 발견</small></button><button id="tb2">🔁 리벤지<small>${wrongNote().length}개</small></button><button id="tb3" class="gold">💰 상점<small>${meta.gold} 골드</small></button></div>
+    <p style="font-size:.8em">${streakNow() ? `🔥 ${streakNow()}일 연속${meta.day === dayStr(0) ? '' : ' (오늘 한 판이면 유지)'} · ` : ''}정복한 단어 ${m}개 · <u id="snd" style="cursor:pointer">${muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'}</u></p></div>`);
+  document.getElementById('snd').onclick = () => { toggleMute(); title(); };
   const NT = TIERS.length;
   [...ui.querySelectorAll('.opts button')].forEach((b, i) => b.onclick = () => newGame(i));
   document.getElementById('tb1').onclick = () => wordbook(0);
@@ -408,10 +412,10 @@ function title() {
 function wordbook(ti) {
   const NT = TIERS.length, note = ti === NT, words = note ? wrongNote() : TIERS[ti].words;
   const row = w => { const s = stats[w.en]; return `<div class="${isMastered(w) ? 'm' : s && s.w > s.c ? 'x' : ''}" data-en="${w.en}"><b>${w.en}</b> ${w.ko}${s ? ` <i>${note ? '틀림 ' + s.w : s.c + '/' + (s.c + s.w)}</i>` : ''}</div>`; };
-  panel(`<div class="panel wide"><div class="tabs">${TIERS.map((x, i) => `<button class="${i === ti ? 'on' : ''}" style="color:${x.color}">${x.name}</button>`).join('')}<button class="${note ? 'on' : ''}" style="color:#ff9aa5">오답 노트</button><button>닫기</button></div>
+  panel(`<div class="panel wide"><div class="tabs">${TIERS.map((x, i) => `<button class="${i === ti ? 'on' : ''}" style="color:${x.color}">${x.name}</button>`).join('')}<button class="${note ? 'on' : ''}" style="color:#ff9aa5">리벤지</button><button>닫기</button></div>
     <div class="book">${words.length ? words.map(row).join('') : '<p>아직 틀린 단어가 없습니다.</p>'}</div>
-    <p>${note ? `틀린 적이 있고 아직 익히지 못한 단어 ${words.length}개 · 간격을 두고 계속 맞히면 빠집니다` : `${words.length}개 · 초록: 익힘 · 빨강: 자주 틀림`} · 누르면 발음</p>
-    ${note && words.length >= 4 ? '<button id="rev">이 단어들로 복습 판 시작</button>' : ''}</div>`);
+    <p>${note ? `아직 못 잡은 단어 ${words.length}개 · 계속 맞히면 목록에서 사라져요` : `${words.length}개 · 초록: 정복 · 빨강: 천적`} · 누르면 발음</p>
+    ${note && words.length >= 4 ? '<button id="rev">이 단어들로 리벤지 매치</button>' : ''}</div>`);
   const bs = [...ui.querySelectorAll('.tabs button')];
   bs.forEach((b, i) => b.onclick = () => i <= NT ? wordbook(i) : title());
   ui.querySelectorAll('.book div').forEach(d => d.onclick = () => speak(d.dataset.en));
@@ -451,21 +455,21 @@ function shareCard(c) {
   const gd = x.createLinearGradient(0, 0, 0, 1350); gd.addColorStop(0, 'rgba(8,10,28,.72)'); gd.addColorStop(0.5, 'rgba(8,10,28,.86)'); gd.addColorStop(1, 'rgba(8,10,28,.95)'); x.fillStyle = gd; x.fillRect(0, 0, 1080, 1350);
   x.strokeStyle = c.gr[2]; x.lineWidth = 8; x.strokeRect(36, 36, 1008, 1278);
   const T = (s, px, y, col, font, al) => { x.font = font; x.textAlign = al || 'center'; x.textBaseline = 'middle'; x.fillStyle = col; x.fillText(s, px, y); };
-  T('워드 서바이버', 540, 130, '#ffd75e', 'bold 84px sans-serif');
-  T(`${c.course} · ${c.win ? '도서관을 지켰다!' : c.time + ' 생존'}`, 540, 215, '#dfe6ff', 'bold 40px sans-serif');
+  T('WORD SURVIVOR', 540, 130, '#ffd75e', 'bold 96px sans-serif');
+  T(`${c.course} · ${c.win ? 'CLEAR!' : c.time + ' 생존'}`, 540, 215, '#dfe6ff', 'bold 40px sans-serif');
   if (IMG.hero) x.drawImage(IMG.hero, 110, 290, 256, 256);
   if (IMG.boss) x.drawImage(IMG.boss, 690, 270, 288, 288);
   x.beginPath(); x.arc(540, 420, 130, 0, 7); x.fillStyle = 'rgba(8,10,28,.85)'; x.fill(); x.lineWidth = 10; x.strokeStyle = c.gr[2]; x.stroke();
   T(c.gr[1], 540, 428, c.gr[2], 'bold 190px sans-serif');
   T(num(c.score), 540, 680, '#fff', 'bold 170px sans-serif');
   T(c.isNew ? '🏆 신기록!' : 'SCORE', 540, 790, c.isNew ? '#ffd75e' : '#9fb0e8', 'bold 44px sans-serif');
-  const cells = [[`${c.right}/${c.total}`, `단어 정답 ${c.acc}%`], [c.combo + '연속', '최고 연속 정답'], [num(c.kills), '처치한 괴물'], [c.boss + '/3', '보스 격파'], [c.time, '생존 시간'], ['Lv.' + c.level, '도달 레벨']];
+  const cells = [[`${c.right}/${c.total}`, `명중률 ${c.acc}%`], [c.combo + '콤보', '최고 콤보'], [num(c.kills), '처치한 괴물'], [c.boss + '/3', '보스 격파'], [c.time, '생존 시간'], ['Lv.' + c.level, '도달 레벨']];
   cells.forEach((q, i) => { const cx = 200 + (i % 3) * 340, cy = 900 + Math.floor(i / 3) * 160; x.fillStyle = 'rgba(40,50,100,.7)'; x.fillRect(cx - 150, cy - 70, 300, 140); T(q[0], cx, cy - 18, '#fff', 'bold 58px sans-serif'); T(q[1], cx, cy + 38, '#b9c6f5', '30px sans-serif'); });
-  T(`📖 지금까지 익힌 단어 ${num(c.learned)} / ${num(c.allW)}${c.newM ? '  (+' + c.newM + ')' : ''}`, 540, 1205, '#8ef0a0', 'bold 38px sans-serif');
-  T('영단어로 싸우는 생존 액션 · 너는 몇 점?', 540, 1268, '#ffd75e', 'bold 32px sans-serif');
+  T(`🏆 정복한 단어 ${num(c.learned)} / ${num(c.allW)}${c.newM ? '  (+' + c.newM + ')' : ''}`, 540, 1205, '#8ef0a0', 'bold 38px sans-serif');
+  T('5분 생존 액션 · 너는 몇 점?', 540, 1268, '#ffd75e', 'bold 32px sans-serif');
   k.toBlob(async b => {
     const f = new File([b], 'word-survivor-score.png', { type: 'image/png' });
-    try { if (navigator.canShare && navigator.canShare({ files: [f] })) return await navigator.share({ files: [f], title: '워드 서바이버', text: `워드 서바이버 ${c.course} ${num(c.score)}점 (${c.gr[1]}등급)! 너는 몇 점?` }); } catch (e) { if (e.name === 'AbortError') return; }
+    try { if (navigator.canShare && navigator.canShare({ files: [f] })) return await navigator.share({ files: [f], title: 'WORD SURVIVOR', text: `WORD SURVIVOR ${c.course} ${num(c.score)}점 (${c.gr[1]}등급)! 너는 몇 점?` }); } catch (e) { if (e.name === 'AbortError') return; }
     const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; a.click();
   });
   return k;
@@ -490,12 +494,12 @@ function end(win, quit) {
     store('ws_meta', meta);
   }
   const tiers = TIERS.map((t, i) => { const s = S.tierStat[i]; return s.r + s.w ? `<span style="color:${t.color};white-space:nowrap">${t.name} ${s.r}/${s.r + s.w}</span>` : ''; }).filter(Boolean).join(' · ');
-  panel(`<div class="panel"><h1>${win ? '🎉 도서관을 지켰다!' : '💀 쓰러졌습니다'}</h1>
-    <div class="score"><span class="grade" style="color:${gr[2]};border-color:${gr[2]}">${gr[1]}</span><div><b>${num(score)}</b><small>${isNew ? '🏆 신기록!' : S.only ? '복습 판' : '최고 ' + num(meta.hi[S.ci] || score)} · ${S.course.name}</small></div></div>
-    <div class="cells"><div><b>${S.right}/${total}</b>단어 ${acc}%</div><div><b>${S.bestCombo}</b>최고 연속</div><div><b>${num(S.kills)}</b>처치</div><div><b>${S.bossKills}/3</b>보스</div><div><b>${mm}:${ss}</b>생존</div><div><b style="color:#ffd75e">+${gold}</b>골드</div></div>
+  panel(`<div class="panel"><h1>${win ? '🎉 CLEAR!' : '💀 GAME OVER'}</h1>
+    <div class="score"><span class="grade" style="color:${gr[2]};border-color:${gr[2]}">${gr[1]}</span><div><b>${num(score)}</b><small>${isNew ? '🏆 신기록!' : S.only ? '리벤지 매치' : '최고 ' + num(meta.hi[S.ci] || score)} · ${S.course.name}</small></div></div>
+    <div class="cells"><div><b>${S.right}/${total}</b>명중 ${acc}%</div><div><b>${S.bestCombo}</b>최고 콤보</div><div><b>${num(S.kills)}</b>처치</div><div><b>${S.bossKills}/3</b>보스</div><div><b>${mm}:${ss}</b>생존</div><div><b style="color:#ffd75e">+${gold}</b>골드</div></div>
     ${daily ? `<p style="color:#ffd75e">🔥 ${meta.streak}일 연속 출석! 보너스 +${daily} 골드</p>` : ''}
-    <p>${tiers}${S.newMastered ? ` · <span style="color:#8ef0a0">새로 익힌 단어 +${S.newMastered}</span>` : ''}</p>
-    ${S.missedAll.length ? `<p>틀렸던 단어 (누르면 발음) — 오답 노트에 저장됨</p><div class="wrong-list">${S.missedAll.map(w => `<div data-en="${w.en}"><b>${w.en}</b> ${w.ko}</div>`).join('')}</div>` : total ? '<p>틀린 단어 없이 마쳤어요!</p>' : ''}
+    <p>${tiers}${S.newMastered ? ` · <span style="color:#8ef0a0">새로 정복 +${S.newMastered}</span>` : ''}</p>
+    ${S.missedAll.length ? `<p>놓친 단어 (누르면 발음) · 리벤지 목록에 추가</p><div class="wrong-list">${S.missedAll.map(w => `<div data-en="${w.en}"><b>${w.en}</b> ${w.ko}</div>`).join('')}</div>` : total ? '<p>퍼펙트! 하나도 안 놓쳤다</p>' : ''}
     <div class="row"><button id="again">한 판 더!</button><button id="share">📸 자랑하기</button><button id="home">처음으로</button></div></div>`);
   const learned = TIERS.reduce((n, t) => n + t.words.filter(isMastered).length, 0), allW = TIERS.reduce((n, t) => n + t.words.length, 0);
   const card = { learned, allW, newM: S.newMastered, win, score, gr, isNew, course: S.course.name, right: S.right, total, acc, combo: S.bestCombo, kills: S.kills, boss: S.bossKills, time: mm + ':' + ss, level: S.level };
@@ -855,7 +859,7 @@ function draw(now) {
   g.fillStyle = S.boss ? '#ff7b8a' : '#fff'; g.fillText(S.boss ? 'BOSS' : `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}`, W / 2 + 20, 22);
   g.fillStyle = '#dfe6ff'; g.fillText('⏸', W - 32, 24);
   g.font = 'bold 19px sans-serif'; g.textAlign = 'left'; g.fillStyle = '#ffd75e'; g.fillText(`Lv.${S.level}`, 10, 54); g.fillStyle = '#fff'; g.fillText(`★ ${num(S.score)}`, 78, 54);
-  g.textAlign = 'right'; g.fillStyle = '#dfe6ff'; g.fillText(`${S.combo >= 2 ? '🔥' + S.combo + '연속  ' : ''}단어 ${S.right}/${S.right + S.wrong}${W > 700 ? '  처치 ' + S.kills : ''}${muted ? ' 🔇' : ''}`, W - 12, 54);
+  g.textAlign = 'right'; g.fillStyle = '#dfe6ff'; g.fillText(`${S.combo >= 2 ? '🔥' + S.combo + '콤보  ' : ''}명중 ${S.right}/${S.right + S.wrong}${W > 700 ? '  처치 ' + S.kills : ''}${muted ? ' 🔇' : ''}`, W - 12, 54);
   g.fillStyle = '#1c2748'; g.fillRect(0, 72, W, 8); g.fillStyle = '#5ee0ff'; g.fillRect(0, 72, W * Math.min(1, S.xp / S.need), 8);
   g.textAlign = 'center';
   if (S.boss) { // 보스 체력
@@ -880,7 +884,7 @@ function draw(now) {
   g.fillStyle = full ? '#ffd75e' : '#2a2f5c'; g.beginPath(); g.arc(sb.x, sb.y, sb.r - 4 + pulse, 0, 7); g.fill();
   g.strokeStyle = full ? '#fff6c8' : '#8f7bff'; g.lineWidth = 8; g.beginPath(); g.arc(sb.x, sb.y, sb.r + pulse, -1.571, -1.571 + k * 6.283); g.stroke();
   g.fillStyle = full ? '#201400' : '#cfd3ff'; g.font = 'bold 26px sans-serif'; g.fillText('⚡', sb.x, sb.y - 10);
-  g.font = 'bold 16px sans-serif'; g.fillText(full ? '단어 주문!' : `${Math.floor(k * 100)}%`, sb.x, sb.y + 22);
+  g.font = 'bold 16px sans-serif'; g.fillText(full ? '주문 발동!' : `${Math.floor(k * 100)}%`, sb.x, sb.y + 22);
 
   if (touch.id !== null) { // 조이스틱
     g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 3; g.beginPath(); g.arc(touch.ox, touch.oy, 60, 0, 7); g.stroke();
