@@ -12,3 +12,12 @@
 | backgrounds/ws_ground.png | generate_image 1024×576 | top-down ancient magic library stone floor, navy/teal flagstones, glowing runes, moss (dpxl 0.6) | 21 | 없음 |
 | backgrounds/ws_title.png | generate_image 1024×576 | dpxl diorama of a magic library hall at night, wizard student facing ink monsters | 41 | 없음 |
 | bgm/bgm_battle.mp3 | music 80초, 140bpm, A minor | energetic 16-bit chiptune battle theme, adventurous fantasy | 314068609 | ffmpeg mp3 128k |
+| sprites/bull.png | generate_image 640² | 잉크로 된 황소 보스(첫 보스) | 51 | pixelize 96, remove_bg |
+| sprites/owl.png | generate_image 640² | 부엉이 사서 보스(두 번째 보스) | 52 | pixelize 96, remove_bg |
+| sprites/imp.png | generate_image 640² | 원거리 공격을 하는 주황색 임프 | 53 | pixelize 64, remove_bg |
+| sprites/chest.png | generate_image 640² | 보물 상자 | 54 | pixelize 48, remove_bg |
+| bgm/bgm_title.mp3 | music | 타이틀 화면용 곡 | 648177438 | ffmpeg mp3 |
+| bgm/bgm_boss.mp3 | music | 보스전용 곡 | 1883005737 | ffmpeg mp3 |
+| sfx/sfx_*.mp3 (13개) | sfx | shoot, kill, gem, correct, wrong, levelup, hurt, boss, win, lose, nova, chest, warn | - | ffmpeg 무음 제거, 모노 96k |
+
+bull·owl·imp·chest와 효과음의 정확한 프롬프트 문구는 기록해 두지 못했다. 다시 만들 때는 위 요지와 `docs/art-direction.md`의 접미사를 쓴다.
