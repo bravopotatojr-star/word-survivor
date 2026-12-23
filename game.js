@@ -129,7 +129,10 @@ function pos(ko) {
 }
 
 // 판 사이에 남는 것: 골드, 영구 강화, 코스별 최고 기록
-let meta = { gold: 0, up: { hp: 0, atk: 0, xp: 0 }, best: {} };
+let meta = { gold: 0, up: { hp: 0, atk: 0, xp: 0 }, best: {}, hi: {} };
+const GRADES = [[26000, 'S', '#ffd75e'], [19000, 'A', '#ff7b8a'], [12000, 'B', '#5ee0ff'], [6000, 'C', '#8ef0a0'], [0, 'D', '#cfd8ff']];
+const gradeOf = sc => GRADES.find(q => sc >= q[0]);
+const num = n => n.toLocaleString('en-US');
 try { meta = Object.assign(meta, JSON.parse(localStorage.getItem('ws_meta') || '{}')); } catch (e) {}
 const SHOP = [
   { k: 'hp', n: '❤️ 튼튼한 로브', d: '최대 체력 +10' },
@@ -216,7 +219,7 @@ function newGame(ci, only) {
     course: only ? { name: '오답 복습' } : COURSES[ci], ci, only, paused: false, over: false, time: 0, kills: 0,
     level: 1, xp: 0, need: 8, lvCd: 0, fireT: 0, combo: 0, bestCombo: 0, shake: 0, stop: 0, fever: 0, novaT: 0,
     right: 0, wrong: 0, tierStat: TIERS.map(() => ({ r: 0, w: 0 })), missed: [], review: [], asked: new Set(), qn: 0, recent: [],
-    charge: 0, chargeNeed: 30, newMastered: 0, chestsOpened: 0, bossKills: 0, bossLog: [], missedAll: [],
+    charge: 0, chargeNeed: 30, newMastered: 0, chestsOpened: 0, bossKills: 0, score: 0, bossLog: [], missedAll: [],
     spawnAcc: SPAWN.map(() => 0), rings: RINGS.slice(), bosses: BOSSES.slice(), warn: null, boss: null, arena: null,
     p: { x: 0, y: 0, r: 14, hp: 100 + meta.up.hp * 10, maxHp: 100 + meta.up.hp * 10, speed: 195, dmg: 2 * (1 + meta.up.atk * 0.1), rate: 0.42, shots: 1, pierce: 0, magnet: 125, inv: 0, orbit: 0, aoe: 0, face: 1, walk: 0 },
     enemies: [], bullets: [], eb: [], zones: [], gems: [], chests: [], texts: [], fx: [],
@@ -271,7 +274,9 @@ function applyAnswer(w, ok, fast) {
   S.asked.add(w.en); S.lastW = w; S.recent.push(ok); if (S.recent.length > 10) S.recent.shift();
   const ts = S.tierStat[w.tier];
   if (ok) {
-    S.right++; ts.r++; S.combo++; S.p.hp = Math.min(S.p.maxHp, S.p.hp + 6); // 정답은 곧 회복 S.bestCombo = Math.max(S.bestCombo, S.combo);
+    S.right++; ts.r++; S.combo++; S.bestCombo = Math.max(S.bestCombo, S.combo);
+    S.p.hp = Math.min(S.p.maxHp, S.p.hp + 6); // 정답은 곧 회복
+    S.score += Math.round((100 + w.tier * 50) * (1 + Math.min(S.combo, 10) * 0.1)) + (fast ? 50 : 0); // 어려운 단어·연속 정답일수록 고득점
     S.missed = S.missed.filter(m => m !== w);
     if (!was && isMastered(w)) S.newMastered++;
     if (S.combo % 3 === 0) S.p.hp = Math.min(S.p.maxHp, S.p.hp + 10);
@@ -385,7 +390,7 @@ function title() {
   const seen = Object.keys(stats).length;
   panel(`<div class="panel"><h1>워드 서바이버</h1><p>영단어의 힘으로 도서관의 괴물들을 물리쳐라!</p>
     <p><b>드래그</b>(또는 WASD)로 이동 · 공격은 자동<br>적을 잡아 게이지가 차면 <b>⚡단어 주문</b></p>
-    <div class="opts col" style="margin-top:10px">${COURSES.map((c, i) => `<button><b>${i + 1}</b>${c.name}${meta.best[i] ? ` <small>최고 기록 ${meta.best[i]}</small>` : ''}</button>`).join('')}</div>
+    <div class="opts col" style="margin-top:10px">${COURSES.map((c, i) => `<button><b>${i + 1}</b>${c.name}${meta.hi && meta.hi[i] ? ` <small>최고 ${num(meta.hi[i])}점</small>` : ''}</button>`).join('')}</div>
     <div class="row"><button id="tb1">📖 단어장<small>${seen}/${all} 만남</small></button><button id="tb2">❌ 오답 노트<small>${wrongNote().length}개</small></button><button id="tb3" class="gold">💰 상점<small>${meta.gold} 골드</small></button></div>
     <p style="font-size:.8em">익힌 단어 ${m}개 · 소리 ${muted ? '꺼짐' : '켜짐'} (M)</p></div>`);
   const NT = TIERS.length;
@@ -434,6 +439,33 @@ function openChest() {
   els.forEach((el, i) => setTimeout(() => { el.classList.add('on'); sfx('gem'); }, 350 + i * 320));
   setTimeout(() => { const go = document.getElementById('go'); if (!go) return; go.disabled = false; go.onclick = () => { resume(); burst(); }; onKey = k => { if (k === 'Enter' || k === ' ') { resume(); burst(); } }; }, 500 + els.length * 320);
 }
+// 자랑용 기록 카드: 이미지 한 장으로 만들어 공유(안 되면 저장)한다
+function shareCard(c) {
+  const k = document.createElement('canvas'); k.width = 1080; k.height = 1350; const x = k.getContext('2d'); x.imageSmoothingEnabled = false;
+  const bgI = IMG.title;
+  if (bgI) { const sc = Math.max(1080 / bgI.width, 1350 / bgI.height); x.drawImage(bgI, (1080 - bgI.width * sc) / 2, (1350 - bgI.height * sc) / 2, bgI.width * sc, bgI.height * sc); }
+  const gd = x.createLinearGradient(0, 0, 0, 1350); gd.addColorStop(0, 'rgba(8,10,28,.72)'); gd.addColorStop(0.5, 'rgba(8,10,28,.86)'); gd.addColorStop(1, 'rgba(8,10,28,.95)'); x.fillStyle = gd; x.fillRect(0, 0, 1080, 1350);
+  x.strokeStyle = c.gr[2]; x.lineWidth = 8; x.strokeRect(36, 36, 1008, 1278);
+  const T = (s, px, y, col, font, al) => { x.font = font; x.textAlign = al || 'center'; x.textBaseline = 'middle'; x.fillStyle = col; x.fillText(s, px, y); };
+  T('워드 서바이버', 540, 130, '#ffd75e', 'bold 84px sans-serif');
+  T(`${c.course} · ${c.win ? '도서관을 지켰다!' : c.time + ' 생존'}`, 540, 215, '#dfe6ff', 'bold 40px sans-serif');
+  if (IMG.hero) x.drawImage(IMG.hero, 110, 290, 256, 256);
+  if (IMG.boss) x.drawImage(IMG.boss, 690, 270, 288, 288);
+  x.beginPath(); x.arc(540, 420, 130, 0, 7); x.fillStyle = 'rgba(8,10,28,.85)'; x.fill(); x.lineWidth = 10; x.strokeStyle = c.gr[2]; x.stroke();
+  T(c.gr[1], 540, 428, c.gr[2], 'bold 190px sans-serif');
+  T(num(c.score), 540, 680, '#fff', 'bold 170px sans-serif');
+  T(c.isNew ? '🏆 신기록!' : 'SCORE', 540, 790, c.isNew ? '#ffd75e' : '#9fb0e8', 'bold 44px sans-serif');
+  const cells = [[`${c.right}/${c.total}`, `단어 정답 ${c.acc}%`], [c.combo + '연속', '최고 연속 정답'], [num(c.kills), '처치한 괴물'], [c.boss + '/3', '보스 격파'], [c.time, '생존 시간'], ['Lv.' + c.level, '도달 레벨']];
+  cells.forEach((q, i) => { const cx = 200 + (i % 3) * 340, cy = 900 + Math.floor(i / 3) * 160; x.fillStyle = 'rgba(40,50,100,.7)'; x.fillRect(cx - 150, cy - 70, 300, 140); T(q[0], cx, cy - 18, '#fff', 'bold 58px sans-serif'); T(q[1], cx, cy + 38, '#b9c6f5', '30px sans-serif'); });
+  T(`📖 지금까지 익힌 단어 ${num(c.learned)} / ${num(c.allW)}${c.newM ? '  (+' + c.newM + ')' : ''}`, 540, 1205, '#8ef0a0', 'bold 38px sans-serif');
+  T('영단어로 싸우는 생존 액션 · 너는 몇 점?', 540, 1268, '#ffd75e', 'bold 32px sans-serif');
+  k.toBlob(async b => {
+    const f = new File([b], 'word-survivor-score.png', { type: 'image/png' });
+    try { if (navigator.canShare && navigator.canShare({ files: [f] })) return await navigator.share({ files: [f], title: '워드 서바이버', text: `워드 서바이버 ${c.course} ${num(c.score)}점 (${c.gr[1]}등급)! 너는 몇 점?` }); } catch (e) { if (e.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; a.click();
+  });
+  return k;
+}
 function end(win, quit) {
   S.over = true; S.paused = true; clearInterval(quizTimer);
   Object.values(bgm).forEach(a => a && a.pause());
@@ -442,18 +474,25 @@ function end(win, quit) {
   const total = S.right + S.wrong, acc = total ? Math.round(S.right / total * 100) : 0;
   const mm = Math.floor(S.time / 60), ss = String(Math.floor(S.time % 60)).padStart(2, '0');
   const gold = Math.floor(S.kills / 8) + S.right * 2 + S.bossKills * 15 + (win ? 40 : 0);
+  if (win) S.score += 3000 + Math.round(S.p.hp) * 10;
+  const score = S.score, gr = gradeOf(score); meta.hi = meta.hi || {};
+  const isNew = !S.bot && !S.only && score > (meta.hi[S.ci] || 0);
   if (!S.bot) {
+    if (isNew) meta.hi[S.ci] = score;
     meta.gold += gold;
     if (!S.only) { const rec = win ? `클리어 ${mm}:${ss}` : `${mm}:${ss}`, old = meta.best[S.ci]; if (!old || (win && !old.startsWith('클리어')) || (win === old.startsWith('클리어') && (win ? rec < old : rec > old))) meta.best[S.ci] = rec; }
     store('ws_meta', meta);
   }
   const tiers = TIERS.map((t, i) => { const s = S.tierStat[i]; return s.r + s.w ? `<span style="color:${t.color}">${t.name} ${s.r}/${s.r + s.w}</span>` : ''; }).filter(Boolean).join(' · ');
   panel(`<div class="panel"><h1>${win ? '🎉 도서관을 지켰다!' : '💀 쓰러졌습니다'}</h1>
-    <p class="stat">${S.course.name} · ${mm}:${ss} · 처치 ${S.kills} · 보스 ${S.bossKills}/3 · Lv.${S.level}</p>
-    <p class="stat">단어 ${S.right}/${total} (${acc}%) · 최고 ${S.bestCombo}연속 · <span style="color:#ffd75e">+${gold} 골드</span></p>
-    <p>${tiers}</p>
+    <div class="score"><span class="grade" style="color:${gr[2]};border-color:${gr[2]}">${gr[1]}</span><div><b>${num(score)}</b><small>${isNew ? '🏆 신기록!' : S.only ? '복습 판' : '최고 ' + num(meta.hi[S.ci] || score)} · ${S.course.name}</small></div></div>
+    <div class="cells"><div><b>${S.right}/${total}</b>단어 ${acc}%</div><div><b>${S.bestCombo}</b>최고 연속</div><div><b>${num(S.kills)}</b>처치</div><div><b>${S.bossKills}/3</b>보스</div><div><b>${mm}:${ss}</b>생존</div><div><b style="color:#ffd75e">+${gold}</b>골드</div></div>
+    <p>${tiers}${S.newMastered ? ` · <span style="color:#8ef0a0">새로 익힌 단어 +${S.newMastered}</span>` : ''}</p>
     ${S.missedAll.length ? `<p>틀렸던 단어 (누르면 발음) — 오답 노트에 저장됨</p><div class="wrong-list">${S.missedAll.map(w => `<div data-en="${w.en}"><b>${w.en}</b> ${w.ko}</div>`).join('')}</div>` : total ? '<p>틀린 단어 없이 마쳤어요!</p>' : ''}
-    <div class="row"><button id="again">한 판 더!</button><button id="home">처음으로</button></div></div>`);
+    <div class="row"><button id="again">한 판 더!</button><button id="share">📸 자랑하기</button><button id="home">처음으로</button></div></div>`);
+  const learned = TIERS.reduce((n, t) => n + t.words.filter(isMastered).length, 0), allW = TIERS.reduce((n, t) => n + t.words.length, 0);
+  const card = { learned, allW, newM: S.newMastered, win, score, gr, isNew, course: S.course.name, right: S.right, total, acc, combo: S.bestCombo, kills: S.kills, boss: S.bossKills, time: mm + ':' + ss, level: S.level };
+  document.getElementById('share').onclick = () => shareCard(card);
   ui.querySelectorAll('.wrong-list div').forEach(d => d.onclick = () => speak(d.dataset.en));
   const ci = S.ci, only = S.only, again = () => only ? title() : newGame(ci);
   document.getElementById('again').onclick = again; document.getElementById('home').onclick = title;
@@ -511,7 +550,7 @@ function hit(e, dmg) {
   if (S.texts.length < 40) S.texts.push({ x: e.x + (Math.random() - .5) * 16, y: e.y - e.r, t: 0.5, s: String(Math.max(1, Math.round(dmg))), c: dmg >= 10 ? '#ffd75e' : '#fff' });
   if (e.boss) S.charge = Math.min(S.chargeNeed, S.charge + dmg / e.maxHp * 22); // 보스를 때려도 주문이 찬다
   if (e.hp > 0) return;
-  S.kills++; S.charge = Math.min(S.chargeNeed, S.charge + (e.elite ? 3 : 1));
+  S.kills++; S.score += e.boss ? (e.final ? 3000 : 1500) : e.elite ? 30 : 10; S.charge = Math.min(S.chargeNeed, S.charge + (e.elite ? 3 : 1));
   sfx('kill', 70); puff(e, e.boss ? 46 : e.elite ? 14 : 6);
   if (e.boss) {
     S.bossKills++; S.shake = 0.5; S.stop = 0.12; S.boss = null; S.arena = null; S.eb.length = 0; S.zones.length = 0; S.calm = 5;
@@ -804,8 +843,8 @@ function draw(now) {
   const left = Math.max(0, GOAL - t);
   g.fillStyle = S.boss ? '#ff7b8a' : '#fff'; g.fillText(S.boss ? 'BOSS' : `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}`, W / 2 + 20, 22);
   g.fillStyle = '#dfe6ff'; g.fillText('⏸', W - 32, 24);
-  g.font = 'bold 19px sans-serif'; g.textAlign = 'left'; g.fillStyle = '#ffd75e'; g.fillText(`Lv.${S.level}`, 10, 54);
-  g.textAlign = 'right'; g.fillStyle = '#dfe6ff'; g.fillText(`${S.combo >= 2 ? '🔥' + S.combo + '연속  ' : ''}단어 ${S.right}/${S.right + S.wrong}  처치 ${S.kills}${muted ? ' 🔇' : ''}`, W - 12, 54);
+  g.font = 'bold 19px sans-serif'; g.textAlign = 'left'; g.fillStyle = '#ffd75e'; g.fillText(`Lv.${S.level}`, 10, 54); g.fillStyle = '#fff'; g.fillText(`★ ${num(S.score)}`, 78, 54);
+  g.textAlign = 'right'; g.fillStyle = '#dfe6ff'; g.fillText(`${S.combo >= 2 ? '🔥' + S.combo + '연속  ' : ''}단어 ${S.right}/${S.right + S.wrong}${W > 700 ? '  처치 ' + S.kills : ''}${muted ? ' 🔇' : ''}`, W - 12, 54);
   g.fillStyle = '#1c2748'; g.fillRect(0, 72, W, 8); g.fillStyle = '#5ee0ff'; g.fillRect(0, 72, W * Math.min(1, S.xp / S.need), 8);
   g.textAlign = 'center';
   if (S.boss) { // 보스 체력
@@ -889,7 +928,7 @@ window.__sim = (accuracy = 0.7, ci = 0, useSpell = true) => {
     const low = S.p.hp < S.p.maxHp * 0.25; if (low && !wasLow) lows++; wasLow = low;
     if (n % 900 === 0 && !S.over) log.push({ t: Math.round(S.time), hp: Math.round(S.p.hp), lv: S.level, enemies: S.enemies.length, boss: S.boss ? Math.round(S.boss.hp) : 0 });
   }
-  const r = { win: S.bossKills === 3, time: Math.round(S.time), level: S.level, kills: S.kills, bossKills: S.bossKills, quizzes: S.right + S.wrong, right: S.right, tiers, maxEnemies: maxE, lowHpMoments: lows, hp: Math.round(S.p.hp), bossSec: S.bossLog, casts: S.casts || 0, log };
+  const r = { win: S.bossKills === 3, time: Math.round(S.time), level: S.level, kills: S.kills, bossKills: S.bossKills, quizzes: S.right + S.wrong, right: S.right, tiers, maxEnemies: maxE, lowHpMoments: lows, hp: Math.round(S.p.hp), score: S.score, bossSec: S.bossLog, casts: S.casts || 0, log };
   S.over = true; stats = save; muted = m; title();
   return r;
 };
