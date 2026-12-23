@@ -1,0 +1,660 @@
+abolish:폐지하다
+accelerate:가속하다
+adversity:역경
+aesthetic:미적인
+affirm:단언하다
+aggregate:총합
+alienate:소외시키다
+allocate:할당하다
+ambiguous:모호한
+amplify:증폭하다
+analogy:유추
+anonymous:익명의
+arbitrary:임의의
+articulate:분명히 말하다
+aspiration:열망
+assimilate:동화하다
+autonomy:자율성
+benevolent:자비로운
+breakthrough:돌파구
+coherent:조리 있는
+collaborate:공동 작업하다
+commodity:상품
+compatible:양립할 수 있는
+compel:강요하다
+complement:보완하다
+comply:준수하다
+conform:순응하다
+conscience:양심
+consensus:합의
+contaminate:오염시키다
+contemplate:숙고하다
+contempt:경멸
+correlate:상관관계가 있다
+counterpart:상대방
+credibility:신뢰성
+criterion:기준
+cultivate:경작하다
+deceive:속이다
+deduce:연역하다
+deliberate:고의적인
+depict:묘사하다
+deteriorate:악화되다
+deviate:벗어나다
+dilemma:진퇴양난
+discard:폐기하다
+discrepancy:불일치
+disguise:변장하다
+disperse:흩어지다
+dispose:처분하다
+disrupt:방해하다
+doctrine:교리
+elaborate:정교한
+eloquent:유창한
+embody:구현하다
+empathy:공감
+empirical:경험적인
+endeavor:노력하다
+entail:수반하다
+equivalent:동등한
+eradicate:근절하다
+erode:침식하다
+ethical:윤리적인
+evoke:불러일으키다
+exert:발휘하다
+explicit:명시적인
+feasible:실현 가능한
+fluctuate:변동하다
+foster:육성하다
+fragile:깨지기 쉬운
+futile:헛된
+hierarchy:계층
+hinder:저해하다
+hostile:적대적인
+humility:겸손
+illusion:환상
+immense:막대한
+impair:손상시키다
+implicit:암묵적인
+impulse:충동
+incorporate:포함시키다
+induce:유도하다
+indulge:탐닉하다
+inferior:열등한
+ingenious:독창적인
+innate:타고난
+integrity:진실성
+intricate:복잡하게 얽힌
+intrinsic:본질적인
+intuition:직관
+manipulate:조종하다
+mediate:중재하다
+metaphor:은유
+misconception:오해
+notion:개념
+nurture:양육하다
+obscure:불분명한
+obsolete:쓸모없게 된
+paradox:역설
+persist:지속되다
+plausible:그럴듯한
+pragmatic:실용적인
+precede:선행하다
+predominant:우세한
+prevail:만연하다
+profound:심오한
+prolong:장기화하다
+prone:경향이 있는
+provoke:도발하다
+reconcile:화해시키다
+refine:정제하다
+relevant:관련 있는
+resilient:회복력 있는
+retain:보유하다
+scrutinize:면밀히 조사하다
+skeptical:회의적인
+spontaneous:자발적인
+subjective:주관적인
+subtle:미묘한
+superficial:피상적인
+susceptible:영향받기 쉬운
+tangible:유형의
+tentative:잠정적인
+trivial:사소한
+undermine:약화시키다
+versatile:다재다능한
+vigorous:활발한
+yield:산출하다
+accountability:책무성
+acquisition:획득
+adolescence:청소년기
+advent:도래
+affinity:친밀감
+allegiance:충성
+altruism:이타주의
+ambivalence:양가감정
+anecdote:일화
+anomaly:변칙
+antibiotic:항생제
+apathy:무관심
+apparatus:기구
+aptitude:적성
+archive:기록 보관소
+artifact:인공물
+ascent:상승
+aversion:혐오감
+backlash:반발
+bias:편견
+biodiversity:생물 다양성
+blueprint:청사진
+bureaucracy:관료제
+catastrophe:대재앙
+causality:인과 관계
+censorship:검열
+clarity:명료성
+coalition:연합
+coercion:강압
+cognition:인지
+collision:충돌
+complacency:자기만족
+compulsion:강박
+conception:구상
+configuration:배열
+congestion:혼잡
+connotation:함축
+contention:논쟁
+continuum:연속체
+convergence:수렴
+conviction:확신
+cortex:피질
+cue:단서
+decay:부패
+deficit:적자
+deforestation:삼림 벌채
+delusion:망상
+density:밀도
+deterrent:억제책
+diagnosis:진단
+dichotomy:이분법
+diffusion:확산
+disposition:성향
+disparity:격차
+dissent:반대 의견
+distraction:주의 산만
+drawback:결점
+ecosystem:생태계
+emission:배출
+enlightenment:계몽
+entity:실체
+epidemic:유행병
+equilibrium:평형
+equity:공정
+excess:과잉
+exemption:면제
+expenditure:지출
+expertise:전문 지식
+extinction:멸종
+fallacy:오류
+famine:기근
+fatigue:피로
+fertility:비옥함
+fidelity:충실함
+flaw:결함
+foresight:선견지명
+fraction:분수
+framework:틀
+friction:마찰
+gratification:만족감
+grievance:불만
+habitat:서식지
+heritage:문화유산
+hindsight:뒤늦은 깨달음
+hypocrisy:위선
+ideology:이념
+immunity:면역
+implication:함의
+inclination:의향
+indifference:냉담
+inequality:불평등
+inertia:관성
+infrastructure:기반 시설
+inhabitant:거주자
+initiative:주도권
+innovation:혁신
+inquiry:탐구
+intake:섭취
+interference:간섭
+irony:반어
+irrigation:관개
+jurisdiction:관할권
+legacy:유산
+legislation:입법
+liability:법적 책임
+literacy:문해력
+longevity:장수
+magnitude:규모
+malnutrition:영양실조
+mechanism:기제
+metabolism:신진대사
+migration:이주
+momentum:추진력
+monopoly:독점
+morale:사기
+mortality:사망률
+mutation:돌연변이
+narrative:서사
+norm:규범
+novelty:참신함
+nuance:미묘한 차이
+nuisance:골칫거리
+obligation:의무
+obsession:집착
+offspring:자손
+organism:유기체
+outbreak:발발
+outlook:전망
+paradigm:패러다임
+parasite:기생충
+peril:위험
+pesticide:살충제
+plight:곤경
+predator:포식자
+predecessor:전임자
+prejudice:선입견
+premise:전제
+prestige:위신
+privilege:특권
+proficiency:숙달
+propaganda:선전
+proposition:명제
+prosperity:번영
+proximity:근접성
+rationale:근거
+realm:영역
+reciprocity:호혜성
+recession:불황
+redundancy:중복
+referendum:국민 투표
+regime:정권
+rehabilitation:재활
+remedy:치료법
+remnant:잔재
+reservoir:저수지
+restraint:자제
+revenue:수익
+rhetoric:수사학
+rigor:엄격함
+ritual:의식
+scarcity:희소성
+scope:범위
+sediment:퇴적물
+sentiment:정서
+setback:차질
+shortcoming:단점
+solidarity:연대
+solitude:고독
+sovereignty:주권
+specimen:표본
+stake:이해관계
+stance:입장
+stereotype:고정관념
+stigma:오명
+subsidy:보조금
+surplus:잉여
+surveillance:감시
+symmetry:대칭
+symptom:증상
+synthesis:합성
+tariff:관세
+temperament:기질
+terrain:지형
+testimony:증언
+threshold:한계점
+tolerance:관용
+trait:특성
+trajectory:궤적
+transaction:거래
+transition:전환
+transparency:투명성
+turmoil:혼란
+upheaval:격변
+utility:효용
+validity:타당성
+variable:변수
+velocity:속도
+verdict:평결
+vicinity:부근
+virtue:미덕
+vocation:천직
+abstain:삼가다
+accommodate:수용하다
+adhere:고수하다
+administer:관리하다
+afflict:고통을 주다
+aggravate:악화시키다
+alleviate:완화하다
+allude:넌지시 말하다
+ascribe:탓으로 돌리다
+assert:주장하다
+attain:달성하다
+augment:증대시키다
+avert:방지하다
+bestow:수여하다
+bolster:북돋우다
+breach:위반하다
+cease:중단하다
+circulate:순환하다
+cite:인용하다
+clarify:명확히 하다
+commence:개시하다
+compile:편찬하다
+compress:압축하다
+comprise:구성되다
+concede:시인하다
+condemn:비난하다
+confer:협의하다
+confine:가두다
+consolidate:공고히 하다
+convert:전환하다
+convey:전달하다
+curb:억제하다
+deem:여기다
+defer:미루다
+defy:반항하다
+degrade:저하시키다
+denounce:맹비난하다
+deplete:고갈시키다
+deploy:배치하다
+designate:지정하다
+detect:감지하다
+deter:단념시키다
+devastate:황폐화하다
+devise:고안하다
+differentiate:차별화하다
+dilute:희석하다
+discern:분간하다
+disclose:공개하다
+discriminate:차별하다
+dismiss:묵살하다
+displace:몰아내다
+dissolve:용해하다
+divert:딴 데로 돌리다
+elicit:이끌어 내다
+embed:끼워 넣다
+embrace:포용하다
+emit:내뿜다
+encompass:아우르다
+endorse:승인하다
+endure:견디다
+enforce:시행하다
+enrich:풍요롭게 하다
+envision:마음에 그리다
+evade:회피하다
+excel:뛰어나다
+exemplify:예시가 되다
+expel:추방하다
+extract:추출하다
+fabricate:날조하다
+flourish:번창하다
+forge:위조하다
+formulate:공식화하다
+fulfill:이행하다
+grasp:파악하다
+hamper:지장을 주다
+harness:활용하다
+impede:가로막다
+implant:심다
+incur:초래하다
+infer:추론하다
+inflict:가하다
+infringe:침해하다
+inherit:물려받다
+initiate:착수하다
+inject:주입하다
+inspect:점검하다
+instill:불어넣다
+linger:오래 머물다
+magnify:확대하다
+mandate:명령하다
+merge:합병하다
+mimic:흉내 내다
+mitigate:경감하다
+mobilize:동원하다
+negate:무효화하다
+offset:상쇄하다
+omit:생략하다
+originate:비롯되다
+outweigh:더 중대하다
+overlook:간과하다
+oversee:감독하다
+overwhelm:압도하다
+penetrate:관통하다
+perish:소멸하다
+perpetuate:영속시키다
+pervade:스며들다
+ponder:곰곰이 생각하다
+presume:짐작하다
+proclaim:선포하다
+procrastinate:꾸물거리다
+proliferate:급증하다
+propel:나아가게 하다
+recede:물러나다
+rectify:바로잡다
+refute:반박하다
+regulate:규제하다
+relinquish:포기하다
+replicate:복제하다
+repress:억압하다
+resent:분개하다
+reside:거주하다
+restore:복원하다
+retrieve:되찾다
+revise:개정하다
+revive:되살리다
+segregate:분리하다
+simulate:모의실험하다
+soar:치솟다
+specify:명시하다
+speculate:추측하다
+stabilize:안정시키다
+subside:가라앉다
+suffice:충분하다
+supplement:보충하다
+surpass:능가하다
+suspend:일시 정지하다
+terminate:종결하다
+thrive:번성하다
+transcend:초월하다
+transmit:전송하다
+trigger:촉발하다
+undertake:떠맡다
+unify:통일하다
+uphold:떠받치다
+utilize:이용하다
+verify:검증하다
+violate:어기다
+wither:시들다
+withstand:버티다
+abrupt:갑작스러운
+absurd:터무니없는
+acute:급성의
+adjacent:인접한
+adverse:불리한
+affluent:부유한
+ample:넉넉한
+arid:건조한
+auditory:청각의
+authentic:진짜의
+barren:불모의
+candid:솔직한
+chronic:만성의
+collective:집단의
+competent:역량 있는
+comprehensive:포괄적인
+compulsory:의무적인
+concise:간결한
+concrete:구체적인
+conscientious:성실한
+consecutive:연속적인
+conspicuous:눈에 띄는
+contagious:전염성의
+counterintuitive:직관에 반하는
+cumulative:누적되는
+detrimental:해로운
+devoid:결여된
+discrete:별개의
+disproportionate:불균형한
+dormant:휴면 중인
+drastic:과감한
+dubious:의심스러운
+durable:내구성 있는
+eccentric:별난
+egalitarian:평등주의의
+eligible:자격이 있는
+elusive:파악하기 힘든
+eminent:저명한
+erratic:변덕스러운
+erroneous:잘못된
+exotic:이국적인
+exquisite:매우 아름다운
+extrinsic:외재적인
+feeble:연약한
+finite:유한한
+formidable:만만찮은
+frugal:검소한
+genuine:진정한
+hazardous:위험한
+heterogeneous:이질적인
+homogeneous:동질적인
+hypothetical:가상의
+identical:동일한
+imminent:임박한
+impartial:공평한
+imperative:긴요한
+incessant:끊임없는
+indigenous:토종의
+indispensable:필수 불가결한
+infinite:무한한
+innumerable:무수한
+intact:온전한
+intermittent:간헐적인
+intimate:친밀한
+irrelevant:무관한
+irreversible:되돌릴 수 없는
+latent:숨어 있는
+lenient:너그러운
+linear:선형의
+lucrative:수익성 좋은
+mandatory:강제적인
+marginal:주변부의
+meticulous:꼼꼼한
+moderate:적당한
+monetary:화폐의
+monotonous:단조로운
+mundane:일상적인
+mutual:상호 간의
+naive:순진한
+negligible:무시해도 될
+oblivious:의식하지 못하는
+optimal:최적의
+overt:공공연한
+partial:부분적인
+perpetual:영구적인
+preliminary:예비의
+prevalent:널리 퍼진
+prior:사전의
+prominent:두드러진
+prudent:신중한
+radical:급진적인
+relentless:가차 없는
+renowned:명성 있는
+rigid:경직된
+robust:튼튼한
+rudimentary:기초적인
+sedentary:앉아서 지내는
+simultaneous:동시의
+sole:유일한
+sophisticated:세련된
+sparse:드문드문한
+spatial:공간의
+static:정적인
+subordinate:종속된
+subsequent:그다음의
+substantial:실질적인
+tactile:촉각의
+temporal:시간의
+terrestrial:육지의
+thorough:철저한
+toxic:유독한
+transient:일시적인
+turbulent:격동의
+ubiquitous:어디에나 있는
+unanimous:만장일치의
+unprecedented:전례 없는
+vague:막연한
+viable:생존 가능한
+vicious:잔인한
+volatile:휘발성의
+wary:경계하는
+accordingly:그에 따라
+allegedly:주장에 따르면
+approximately:대략
+arguably:거의 틀림없이
+barely:가까스로
+coincidentally:우연히
+collectively:집단적으로
+comparatively:비교적
+consequently:결과적으로
+conversely:반대로
+correspondingly:상응하여
+deliberately:고의로
+essentially:근본적으로
+excessively:과도하게
+exclusively:오로지
+explicitly:명시적으로
+hence:그러므로
+implicitly:암묵적으로
+inadvertently:무심코
+incidentally:부수적으로
+increasingly:점점 더
+indefinitely:무기한으로
+inevitably:필연적으로
+inherently:본질적으로
+instantaneously:즉각적으로
+intuitively:직관적으로
+invariably:예외 없이
+ironically:아이러니하게
+likewise:마찬가지로
+literally:문자 그대로
+markedly:현저하게
+merely:단지
+namely:즉
+nonetheless:그럼에도
+notoriously:악명 높게
+objectively:객관적으로
+overly:지나치게
+paradoxically:역설적으로
+permanently:영구히
+predominantly:대부분
+presumably:짐작건대
+primarily:주로
+readily:손쉽게
+respectively:각각
+seemingly:겉보기에
+simultaneously:동시에
+solely:오직
+steadily:꾸준히
+strictly:엄격히
+strikingly:눈에 띄게
+subsequently:그 후에
+substantially:상당히
+swiftly:신속하게
+temporarily:일시적으로
+thereby:그것에 의해
+thoroughly:철저히
+ultimately:궁극적으로
+unconsciously:무의식적으로
+utterly:완전히
+vastly:엄청나게
+virtually:사실상
+wholly:전적으로
