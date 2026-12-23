@@ -91,7 +91,7 @@ function music(k) {
   curBgm = next;
   if (next && !muted && !(S && S.bot)) next.play().catch(() => {});
 }
-function toggleMute() { muted = !muted; if (curBgm) muted ? curBgm.pause() : curBgm.play().catch(() => {}); }
+function toggleMute() { muted = !muted; if (curBgm) muted ? curBgm.pause() : curBgm.play().catch(() => {}); const b = document.getElementById('pm'); if (b) b.textContent = '소리 ' + (muted ? '켜기' : '끄기'); }
 const hasVoice = () => { try { return speechSynthesis.getVoices().some(v => v.lang.startsWith('en')); } catch (e) { return false; } };
 function speak(text) {
   if (muted) return;
@@ -120,19 +120,19 @@ const wrongNote = () => TIERS.flatMap(t => t.words).filter(w => stats[w.en] && s
 // 품사를 뜻의 어미로 추정한다. 보기를 같은 품사로 맞춰 어미만 보고 찍는 것을 막는다.
 const NOUN_N = new Set('합의 회의 논의 정의 동의 주의 강의 항의 결의 호의 성의 의의 심의 토의 편의 문의 건의 고의 유의 창의 예의 함의 제한 권한 기한 무한 극한 원한 행운 불운 기운 어른 소문 마은'.split(' '));
 const ADJ_X = new Set('엄청난 뛰어난 어린 긴 찬 먼 흰 젊은 낡은 늙은 아주 큰 올바른 게으른 다른 빠른 이른 바른 마른 푸른 둥근 가난한'.split(' '));
-const ADV_KO = /(적으로|히|없이|같이|많이|멀리|빨리|널리|달리|별로|주로|서로|스스로|따로|바로|실제로|대개|오직|아마도|이미|일찍|특히|점차|대신에|결코|아마|거의|매우|자주|항상|종종|마침내|갑자기|곧|때때로|그러나|따라서|대체로|오히려|비록|즉시|이제|아직|다시|함께|훨씬|전혀|꽤|단지|여전히|불구하고|에는|게도|어쩌면|어쨌든|보통|결국|약간|다소|대략|게다가|가끔|나중에|최근에|그동안에|겉보기에|어떻게든|앞으로|위층으로|해외로|심지어|정말로|그러므로|어디에나|어딘가에|한 번|두 번|앞서|떨어져|소리 내어|큰 소리로|점점 더|요즘에는|마찬가지로)$/;
+const ADV_KO = /(적으로|히|없이|같이|많이|멀리|빨리|널리|달리|별로|주로|서로|스스로|따로|바로|실제로|대개|오직|아마도|이미|일찍|특히|점차|대신에|결코|아마|거의|매우|자주|항상|종종|마침내|갑자기|곧|때때로|그러나|따라서|대체로|오히려|비록|즉시|이제|아직|다시|함께|훨씬|전혀|꽤|단지|여전히|불구하고|에는|게도|어쩌면|어쨌든|보통|결국|약간|다소|대략|게다가|가끔|나중에|최근에|그동안에|겉보기에|어떻게든|앞으로|위층으로|해외로|심지어|정말로|그러므로|어디에나|어딘가에|한 번|두 번|앞서|떨어져|소리 내어|큰 소리로|점점 더|요즘에는|마찬가지로|않으면)$/;
 function pos(ko, en = '') {
   const last = ko.split(' ').pop();
   if (NOUN_N.has(ko) || NOUN_N.has(last) || /(주의|양난|무게|가게|날개|번개|지우개|베개|안개|조개)$/.test(ko)) return 'n';
   if (/다$/.test(ko)) return 'v';
-  const adj = ADJ_X.has(ko) || (/(적인|한|운|는|은|된|른|픈|싼|쓴|짠|큰|쁜|난|의|린|긴|든|빈|진|힌|찬|먼)$/.test(ko) && !/(재난|가난|피난|비난|고난|수난|사진|지진|추진|승진|촉진|행진|기린|교수진)$/.test(ko));
+  const adj = ADJ_X.has(ko) || /(혼자|사실| 중)인$/.test(ko) || (/(적인|한|운|는|은|된|른|픈|싼|쓴|짠|큰|쁜|난|의|린|긴|든|빈|진|힌|찬|먼)$/.test(ko) && !/(재난|가난|피난|비난|고난|수난|사진|지진|추진|승진|촉진|행진|기린|교수진)$/.test(ko));
   if (ADV_KO.test(ko) || (/ly$/.test(en) && !/(poly|maly)$/.test(en) && !adj) || (/게$/.test(ko) && !adj)) return 'd';
   return adj ? 'a' : 'n';
 }
 
 // 판 사이에 남는 것: 골드, 영구 강화, 코스별 최고 기록
 let meta = { gold: 0, up: { hp: 0, atk: 0, xp: 0 }, best: {}, hi: {} };
-const GRADES = [[26000, 'S', '#ffd75e'], [19000, 'A', '#ff7b8a'], [12000, 'B', '#5ee0ff'], [6000, 'C', '#8ef0a0'], [0, 'D', '#cfd8ff']];
+const GRADES = [[32000, 'S', '#ffd75e'], [23000, 'A', '#ff7b8a'], [14000, 'B', '#5ee0ff'], [7000, 'C', '#8ef0a0'], [0, 'D', '#cfd8ff']];
 const gradeOf = sc => GRADES.find(q => sc >= q[0]);
 const num = n => n.toLocaleString('en-US');
 const dayStr = off => { const d = new Date(Date.now() + off * 864e5); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
@@ -187,10 +187,10 @@ cv.addEventListener('pointerup', endTouch); cv.addEventListener('pointercancel',
 
 // ---------- 판 진행표 ----------
 const ENEMIES = {
-  slime: { k: 'slime', r: 15, hp: 2, speed: 72, dmg: 10, size: 50, c: '#ff3fd0' },
+  slime: { k: 'slime', r: 15, hp: 2, speed: 72, dmg: 8, size: 50, c: '#ff3fd0' },
   bat: { k: 'bat', r: 13, hp: 2, speed: 128, dmg: 9, size: 58, c: '#8a4fd8' },
   imp: { k: 'imp', r: 14, hp: 5, speed: 72, dmg: 5, size: 54, c: '#ff8a1e', ranged: true },   // 거리를 두고 잉크를 쏜다
-  golem: { k: 'golem', r: 24, hp: 20, speed: 46, dmg: 20, size: 84, c: '#b0603a' },
+  golem: { k: 'golem', r: 24, hp: 20, speed: 46, dmg: 17, size: 84, c: '#b0603a' },
 };
 // 스폰 줄: from~to 초 동안 분당 a마리에서 b마리로 늘어난다. n은 한 번에 나오는 무리 크기.
 const SPAWN = [
@@ -199,7 +199,7 @@ const SPAWN = [
   { k: 'imp', from: 100, to: 300, a: 8, b: 26, n: 1 },
   { k: 'golem', from: 150, to: 300, a: 6, b: 22, n: 1 },
 ];
-const RINGS = [125, 215];  // 포위 링이 나오는 시각
+const RINGS = [140, 228];  // 포위 링이 나오는 시각
 // 보스: 3초 예고 → 잡몹 정리 → 결계 안에서 싸움. 마지막 보스를 잡으면 승리.
 const BOSSES = [
   { at: 85, k: 'bull', name: '잉크 황소', r: 40, hp: 170, speed: 66, dmg: 17, size: 170, c: '#ff9a3c', tip: '돌진 선이 보이면 옆으로 피하세요' },
@@ -279,8 +279,8 @@ function applyAnswer(w, ok, fast) {
   const ts = S.tierStat[w.tier];
   if (ok) {
     S.right++; ts.r++; S.combo++; S.bestCombo = Math.max(S.bestCombo, S.combo);
-    S.p.hp = Math.min(S.p.maxHp, S.p.hp + 8); // 정답은 곧 회복
-    S.score += Math.round((100 + w.tier * 50) * (1 + Math.min(S.combo, 10) * 0.1)) + (fast ? 50 : 0); // 어려운 단어·연속 정답일수록 고득점
+    S.p.hp = Math.min(S.p.maxHp, S.p.hp + 10); // 정답은 곧 회복
+    S.score += Math.round((200 + w.tier * 100) * (1 + Math.min(S.combo, 10) * 0.1)) + (fast ? 50 : 0); // 어려운 단어·연속 정답일수록 고득점
     S.missed = S.missed.filter(m => m !== w);
     if (!was && isMastered(w)) S.newMastered++;
     if (S.combo % 3 === 0) S.p.hp = Math.min(S.p.maxHp, S.p.hp + 10);
@@ -368,7 +368,7 @@ function togglePause() {
   panel(S.userPause ? `<div class="panel"><h1>일시정지</h1><div class="opts col"><button id="pc">계속하기</button><button id="pm">소리 ${muted ? '켜기' : '끄기'}</button><button id="pq">그만두기</button></div></div>` : '');
   if (!S.userPause) { onKey = null; return; }
   document.getElementById('pc').onclick = togglePause;
-  document.getElementById('pm').onclick = e => { toggleMute(); e.currentTarget.textContent = '소리 ' + (muted ? '켜기' : '끄기'); };
+  document.getElementById('pm').onclick = toggleMute;
   document.getElementById('pq').onclick = () => end(false, true);
   onKey = k => { if (k === 'Escape' || k.toLowerCase() === 'p') togglePause(); };
 }
@@ -489,7 +489,7 @@ function end(win, quit) {
     if (!S.only) { const rec = win ? `클리어 ${mm}:${ss}` : `${mm}:${ss}`, old = meta.best[S.ci]; if (!old || (win && !old.startsWith('클리어')) || (win === old.startsWith('클리어') && (win ? rec < old : rec > old))) meta.best[S.ci] = rec; }
     store('ws_meta', meta);
   }
-  const tiers = TIERS.map((t, i) => { const s = S.tierStat[i]; return s.r + s.w ? `<span style="color:${t.color}">${t.name} ${s.r}/${s.r + s.w}</span>` : ''; }).filter(Boolean).join(' · ');
+  const tiers = TIERS.map((t, i) => { const s = S.tierStat[i]; return s.r + s.w ? `<span style="color:${t.color};white-space:nowrap">${t.name} ${s.r}/${s.r + s.w}</span>` : ''; }).filter(Boolean).join(' · ');
   panel(`<div class="panel"><h1>${win ? '🎉 도서관을 지켰다!' : '💀 쓰러졌습니다'}</h1>
     <div class="score"><span class="grade" style="color:${gr[2]};border-color:${gr[2]}">${gr[1]}</span><div><b>${num(score)}</b><small>${isNew ? '🏆 신기록!' : S.only ? '복습 판' : '최고 ' + num(meta.hi[S.ci] || score)} · ${S.course.name}</small></div></div>
     <div class="cells"><div><b>${S.right}/${total}</b>단어 ${acc}%</div><div><b>${S.bestCombo}</b>최고 연속</div><div><b>${num(S.kills)}</b>처치</div><div><b>${S.bossKills}/3</b>보스</div><div><b>${mm}:${ss}</b>생존</div><div><b style="color:#ffd75e">+${gold}</b>골드</div></div>
@@ -499,12 +499,13 @@ function end(win, quit) {
     <div class="row"><button id="again">한 판 더!</button><button id="share">📸 자랑하기</button><button id="home">처음으로</button></div></div>`);
   const learned = TIERS.reduce((n, t) => n + t.words.filter(isMastered).length, 0), allW = TIERS.reduce((n, t) => n + t.words.length, 0);
   const card = { learned, allW, newM: S.newMastered, win, score, gr, isNew, course: S.course.name, right: S.right, total, acc, combo: S.bestCombo, kills: S.kills, boss: S.bossKills, time: mm + ':' + ss, level: S.level };
-  document.getElementById('share').onclick = () => shareCard(card);
+  document.getElementById('share').onclick = e => { const b = e.currentTarget; if (b.disabled) return; b.disabled = true; b.textContent = '만드는 중…'; setTimeout(() => { shareCard(card); setTimeout(() => { b.disabled = false; b.textContent = '📸 자랑하기'; }, 1500); }, 30); };
   ui.querySelectorAll('.wrong-list div').forEach(d => d.onclick = () => speak(d.dataset.en));
   const ci = S.ci, only = S.only, again = () => { const n = only && wrongNote(); only ? (n.length >= 4 ? newGame(0, n) : title()) : newGame(ci); };
   document.getElementById('again').onclick = again; document.getElementById('home').onclick = title;
   onKey = null;
-  setTimeout(() => { onKey = k => { if (k === 'Enter') again(); else if (k === 'Escape') title(); }; }, 600);
+  const me = S;
+  setTimeout(() => { if (S === me && document.getElementById('again')) onKey = k => { if (k === 'Enter') again(); else if (k === 'Escape') title(); }; }, 600);
 }
 
 // ---------- 갱신 ----------
@@ -515,7 +516,7 @@ function spawnAt(t, x, y, mul = 1, elite) {
   if (elite) { e.size *= 1.35; e.r *= 1.3; e.dmg *= 1.3; }
   S.enemies.push(e); return e;
 }
-function spawnRing(t, n, dist, mul) { const ry = Math.min(dist * 1.5, H / 2 + 30); for (let i = 0; i < n; i++) { const a = i / n * 6.283; spawnAt(t, S.p.x + Math.cos(a) * dist, S.p.y + Math.sin(a) * ry, mul); } }
+function spawnRing(t, n, dist, mul) { const ry = Math.max(dist, H / 2 + 30); for (let i = 0; i < n; i++) { const a = i / n * 6.283; spawnAt(t, S.p.x + Math.cos(a) * dist, S.p.y + Math.sin(a) * ry, mul); } }
 const hpMul = () => 1 + S.time / 60 * 0.45;
 function director(dt) {
   const t = S.time, p = S.p;
@@ -533,7 +534,7 @@ function director(dt) {
     }
   });
   if (S.rings.length && t >= S.rings[0] && !S.boss && !S.warn && !(S.calm > 0)) {
-    S.rings.shift(); spawnRing(ENEMIES.slime, 26, Math.min(W, H) / 2 + 20, hpMul()); sfx('warn');
+    S.rings.shift(); spawnRing(ENEMIES.slime, 26, W / 2 + 30, hpMul()); sfx('warn');
     S.texts.push({ hud: true, y: H * 0.3, t: 2.2, s: '⚠ 포위당했다! 뚫고 나가자', c: '#ff7b8a', big: true });
   }
   // 보스: 예고 3초 → 잡몹 정리 → 결계
@@ -546,7 +547,7 @@ function director(dt) {
       S.enemies = [];
       const a = Math.random() * 6.283, e = spawnAt(b, p.x + Math.cos(a) * 280, p.y + Math.sin(a) * 280, 1);
       e.boss = true; e.cd = 2.5; e.cd2 = 5; e.state = 'chase';
-      S.boss = e; S.arena = { x: p.x, y: p.y, r: Math.min(W, H) / 2 - 8 }; S.bossT0 = S.time; S.shake = 0.3; sfx('boss');
+      S.boss = e; S.arena = { x: p.x, y: p.y, r: H > W ? W / 2 - 8 : H / 2 - 46 }; S.bossT0 = S.time; S.shake = 0.3; sfx('boss');
     }
   }
 }
@@ -757,7 +758,7 @@ function draw(now) {
     return;
   }
   const p = S.p, t = S.time;
-  const sh = Math.min(S.shake, 0.3) * 20, ar = S.arena, tx = ar ? ar.x : p.x, ty = ar ? clamp(p.y, ar.y - 150, ar.y + 150) : p.y;
+  const sh = Math.min(S.shake, 0.3) * 20, ar = S.arena, tx = ar ? ar.x : p.x, ty = ar ? (H > W ? clamp(p.y, ar.y - 150, ar.y + 150) : ar.y - 38) : p.y;
   if (S.camX == null || Math.hypot(tx - S.camX, ty - S.camY) > 900) { S.camX = tx; S.camY = ty; }
   S.camX += (tx - S.camX) * (ar ? 0.1 : 0.35); S.camY += (ty - S.camY) * (ar ? 0.1 : 0.35);
   const cx = S.camX - W / 2 + (Math.random() - .5) * sh, cy = S.camY - H / 2 + (Math.random() - .5) * sh;
