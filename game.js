@@ -455,18 +455,18 @@ function shareCard(c) {
   const gd = x.createLinearGradient(0, 0, 0, 1350); gd.addColorStop(0, 'rgba(8,10,28,.72)'); gd.addColorStop(0.5, 'rgba(8,10,28,.86)'); gd.addColorStop(1, 'rgba(8,10,28,.95)'); x.fillStyle = gd; x.fillRect(0, 0, 1080, 1350);
   x.strokeStyle = c.gr[2]; x.lineWidth = 8; x.strokeRect(36, 36, 1008, 1278);
   const T = (s, px, y, col, font, al) => { x.font = font; x.textAlign = al || 'center'; x.textBaseline = 'middle'; x.fillStyle = col; x.fillText(s, px, y); };
-  T('WORD SURVIVOR', 540, 130, '#ffd75e', 'bold 96px sans-serif');
-  T(`${c.course} · ${c.win ? 'CLEAR!' : c.time + ' 생존'}`, 540, 215, '#dfe6ff', 'bold 40px sans-serif');
+  T('WORD SURVIVOR', 540, 130, '#ffd75e', F(96));
+  T(`${c.course} · ${c.win ? 'CLEAR!' : c.time + ' 생존'}`, 540, 215, '#dfe6ff', F(40));
   if (IMG.hero) x.drawImage(IMG.hero, 110, 290, 256, 256);
   if (IMG.boss) x.drawImage(IMG.boss, 690, 270, 288, 288);
   x.beginPath(); x.arc(540, 420, 130, 0, 7); x.fillStyle = 'rgba(8,10,28,.85)'; x.fill(); x.lineWidth = 10; x.strokeStyle = c.gr[2]; x.stroke();
-  T(c.gr[1], 540, 428, c.gr[2], 'bold 190px sans-serif');
-  T(num(c.score), 540, 680, '#fff', 'bold 170px sans-serif');
-  T(c.isNew ? '🏆 신기록!' : 'SCORE', 540, 790, c.isNew ? '#ffd75e' : '#9fb0e8', 'bold 44px sans-serif');
+  T(c.gr[1], 540, 428, c.gr[2], F(190));
+  T(num(c.score), 540, 680, '#fff', F(170));
+  T(c.isNew ? '🏆 신기록!' : 'SCORE', 540, 790, c.isNew ? '#ffd75e' : '#9fb0e8', F(44));
   const cells = [[`${c.right}/${c.total}`, `명중률 ${c.acc}%`], [c.combo + '콤보', '최고 콤보'], [num(c.kills), '처치한 괴물'], [c.boss + '/3', '보스 격파'], [c.time, '생존 시간'], ['Lv.' + c.level, '도달 레벨']];
-  cells.forEach((q, i) => { const cx = 200 + (i % 3) * 340, cy = 900 + Math.floor(i / 3) * 160; x.fillStyle = 'rgba(40,50,100,.7)'; x.fillRect(cx - 150, cy - 70, 300, 140); T(q[0], cx, cy - 18, '#fff', 'bold 58px sans-serif'); T(q[1], cx, cy + 38, '#b9c6f5', '30px sans-serif'); });
-  T(`🏆 정복한 단어 ${num(c.learned)} / ${num(c.allW)}${c.newM ? '  (+' + c.newM + ')' : ''}`, 540, 1205, '#8ef0a0', 'bold 38px sans-serif');
-  T('5분 생존 액션 · 너는 몇 점?', 540, 1268, '#ffd75e', 'bold 32px sans-serif');
+  cells.forEach((q, i) => { const cx = 200 + (i % 3) * 340, cy = 900 + Math.floor(i / 3) * 160; x.fillStyle = 'rgba(40,50,100,.7)'; x.fillRect(cx - 150, cy - 70, 300, 140); T(q[0], cx, cy - 18, '#fff', F(58)); T(q[1], cx, cy + 38, '#b9c6f5', F(30)); });
+  T(`🏆 정복한 단어 ${num(c.learned)} / ${num(c.allW)}${c.newM ? '  (+' + c.newM + ')' : ''}`, 540, 1205, '#8ef0a0', F(38));
+  T('5분 생존 액션 · 너는 몇 점?', 540, 1268, '#ffd75e', F(32));
   k.toBlob(async b => {
     const f = new File([b], 'word-survivor-score.png', { type: 'image/png' });
     try { if (navigator.canShare && navigator.canShare({ files: [f] })) return await navigator.share({ files: [f], title: 'WORD SURVIVOR', text: `WORD SURVIVOR ${c.course} ${num(c.score)}점 (${c.gr[1]}등급)! 너는 몇 점?` }); } catch (e) { if (e.name === 'AbortError') return; }
@@ -745,13 +745,15 @@ function ground(cx, cy) { // 좌우·상하로 뒤집어 가며 이어 붙여 �
   }
 }
 function glow(x, y, r, color, a) { g.globalAlpha = a; g.fillStyle = color; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.globalAlpha = 1; }
+const BODY_FONT = '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif', DISP_FONT = '"Black Han Sans", ' + BODY_FONT;
+function F(px) { return px >= 24 ? px + 'px ' + DISP_FONT : '700 ' + px + 'px ' + BODY_FONT; }
 function label(s, x, y, color, font) { g.font = font; g.lineWidth = 4; g.strokeStyle = 'rgba(0,0,0,.85)'; g.strokeText(s, x, y); g.fillStyle = color; g.fillText(s, x, y); }
 function arrow(tx, ty, color, mark) { // 화면 밖 목표를 가리키는 화살표
   const p = S.p, a = Math.atan2(ty - p.y, tx - p.x), m = 46, x = clamp(W / 2 + Math.cos(a) * 1e4, m, W - m), y = clamp(H / 2 + Math.sin(a) * 1e4, m + 70, H - m - 60);
   const k = Math.min((x - W / 2) / (Math.cos(a) * 1e4 || 1), (y - H / 2) / (Math.sin(a) * 1e4 || 1));
   const ax = W / 2 + Math.cos(a) * 1e4 * Math.abs(k), ay = H / 2 + Math.sin(a) * 1e4 * Math.abs(k);
   g.save(); g.translate(clamp(ax, m, W - m), clamp(ay, m + 70, H - m - 60)); g.rotate(a); g.fillStyle = color; g.beginPath(); g.moveTo(16, 0); g.lineTo(-10, -11); g.lineTo(-10, 11); g.fill(); g.restore();
-  g.font = '18px sans-serif'; g.fillStyle = '#fff'; g.fillText(mark, clamp(ax, m, W - m) - Math.cos(a) * 26, clamp(ay, m + 70, H - m - 60) - Math.sin(a) * 26);
+  g.font = F(18); g.fillStyle = '#fff'; g.fillText(mark, clamp(ax, m, W - m) - Math.cos(a) * 26, clamp(ay, m + 70, H - m - 60) - Math.sin(a) * 26);
 }
 
 function draw(now) {
@@ -808,10 +810,10 @@ function draw(now) {
     if (e.state === 'cast') { // 탄막 예고: 붉은 고리가 조여 든다
       const k = e.st / 0.8; glow(e.x, e.y, e.r + 40, '#ff4040', 0.25 + (1 - k) * 0.25);
       g.strokeStyle = '#ff5c6f'; g.lineWidth = 5; g.beginPath(); g.arc(e.x, e.y, e.r + 20 + k * 90, 0, 7); g.stroke();
-      label('!', e.x, e.y - e.size / 2 - 14, '#ff5c6f', 'bold 34px sans-serif');
+      label('!', e.x, e.y - e.size / 2 - 14, '#ff5c6f', F(34));
     }
     sprite(e.k, e.x, e.y + bob, e.size, e.x > p.x, e.flash > 0, e.boss ? '#ff5060' : e.elite ? '#ffd75e' : '#cfe0ff');
-    if (e.stun > 0) label('💫', e.x, e.y - e.size / 2 - 10, '#fff', '22px sans-serif');
+    if (e.stun > 0) label('💫', e.x, e.y - e.size / 2 - 10, '#fff', F(22));
     if (!e.boss && e.hp < e.maxHp) { const w = e.r * 2, y = e.y - e.size / 2 - 6; g.fillStyle = '#000'; g.fillRect(e.x - w / 2 - 1, y - 1, w + 2, 6); g.fillStyle = e.elite ? '#ffd75e' : '#ff5c6f'; g.fillRect(e.x - w / 2, y, w * Math.max(0, e.hp) / e.maxHp, 4); }
   }
   for (let k = 0; k < p.orbit; k++) { // 회전하는 책
@@ -837,7 +839,7 @@ function draw(now) {
     g.strokeStyle = nv ? `rgba(140,220,255,${1 - k})` : `rgba(255,215,94,${1 - k})`; g.lineWidth = 16 * (1 - k) + 2; g.beginPath(); g.arc(p.x, p.y, k * R, 0, 7); g.stroke();
     if (nv) { g.fillStyle = `rgba(200,240,255,${0.3 * (1 - k)})`; g.fillRect(cx - 20, cy - 20, W + 40, H + 40); }
   }
-  for (const x of S.texts) if (!x.hud) { g.globalAlpha = Math.min(1, x.t * 3); label(x.s, x.x, x.y, x.c, x.big ? 'bold 24px sans-serif' : 'bold 18px sans-serif'); }
+  for (const x of S.texts) if (!x.hud) { g.globalAlpha = Math.min(1, x.t * 3); label(x.s, x.x, x.y, x.c, x.big ? F(24) : F(18)); }
   g.globalAlpha = 1;
 
   // ----- 화면 고정 요소 -----
@@ -853,38 +855,38 @@ function draw(now) {
   g.fillStyle = 'rgba(5,8,20,.8)'; g.fillRect(0, 0, W, 72);
   const hw = Math.min(230, W * 0.38);
   g.fillStyle = '#40161c'; g.fillRect(10, 8, hw, 26); g.fillStyle = '#ff5c6f'; g.fillRect(10, 8, hw * Math.max(0, p.hp) / p.maxHp, 26);
-  g.font = 'bold 18px sans-serif'; g.fillStyle = '#fff'; g.fillText(`${Math.ceil(p.hp)} / ${p.maxHp}`, 10 + hw / 2, 22);
-  g.font = 'bold 28px sans-serif';
+  g.font = F(18); g.fillStyle = '#fff'; g.fillText(`${Math.ceil(p.hp)} / ${p.maxHp}`, 10 + hw / 2, 22);
+  g.font = F(28);
   const left = Math.max(0, GOAL - t);
   g.fillStyle = S.boss ? '#ff7b8a' : '#fff'; g.fillText(S.boss ? 'BOSS' : `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}`, W / 2 + 20, 22);
   g.fillStyle = '#dfe6ff'; g.fillText('⏸', W - 32, 24);
-  g.font = 'bold 19px sans-serif'; g.textAlign = 'left'; g.fillStyle = '#ffd75e'; g.fillText(`Lv.${S.level}`, 10, 54); g.fillStyle = '#fff'; g.fillText(`★ ${num(S.score)}`, 78, 54);
+  g.font = F(19); g.textAlign = 'left'; g.fillStyle = '#ffd75e'; g.fillText(`Lv.${S.level}`, 10, 54); g.fillStyle = '#fff'; g.fillText(`★ ${num(S.score)}`, 78, 54);
   g.textAlign = 'right'; g.fillStyle = '#dfe6ff'; g.fillText(`${S.combo >= 2 ? '🔥' + S.combo + '콤보  ' : ''}명중 ${S.right}/${S.right + S.wrong}${W > 700 ? '  처치 ' + S.kills : ''}${muted ? ' 🔇' : ''}`, W - 12, 54);
   g.fillStyle = '#1c2748'; g.fillRect(0, 72, W, 8); g.fillStyle = '#5ee0ff'; g.fillRect(0, 72, W * Math.min(1, S.xp / S.need), 8);
   g.textAlign = 'center';
   if (S.boss) { // 보스 체력
     const b = S.boss, bw = W - 60;
     g.fillStyle = 'rgba(5,8,20,.8)'; g.fillRect(26, 88, bw + 8, 34); g.fillStyle = '#3a1450'; g.fillRect(30, 92, bw, 26); g.fillStyle = b.c; g.fillRect(30, 92, bw * Math.max(0, b.hp) / b.maxHp, 26);
-    label(b.name, W / 2, 106, '#fff', 'bold 19px sans-serif');
+    label(b.name, W / 2, 106, '#fff', F(19));
   }
   if (S.warn) { // 보스 예고
     const b = S.warn.b, a = 0.5 + Math.sin(now / 90) * 0.3;
     g.fillStyle = `rgba(160,0,30,${a * 0.5})`; g.fillRect(0, H * 0.3 - 54, W, 108);
-    label('⚠ WARNING ⚠', W / 2, H * 0.3 - 28, '#ff7b8a', 'bold 30px sans-serif');
-    label(b.name + ' 등장!', W / 2, H * 0.3 + 6, '#fff', 'bold 24px sans-serif');
-    label(b.tip, W / 2, H * 0.3 + 38, '#ffd75e', 'bold 20px sans-serif');
+    label('⚠ WARNING ⚠', W / 2, H * 0.3 - 28, '#ff7b8a', F(30));
+    label(b.name + ' 등장!', W / 2, H * 0.3 + 6, '#fff', F(24));
+    label(b.tip, W / 2, H * 0.3 + 38, '#ffd75e', F(20));
   }
-  for (const x of S.texts) if (x.hud) { g.globalAlpha = Math.min(1, x.t * 2); label(x.s, W / 2, x.y, x.c, 'bold 24px sans-serif'); }
+  for (const x of S.texts) if (x.hud) { g.globalAlpha = Math.min(1, x.t * 2); label(x.s, W / 2, x.y, x.c, F(24)); }
   g.globalAlpha = 1;
-  if (fev) label(`🔥 FEVER ${Math.ceil(S.fever)}`, W / 2, 150, '#ffd75e', 'bold 24px sans-serif');
+  if (fev) label(`🔥 FEVER ${Math.ceil(S.fever)}`, W / 2, 150, '#ffd75e', F(24));
 
   // 단어 주문 버튼(오른쪽 아래, 엄지 위치)
   const sb = spellBtn(), full = S.charge >= S.chargeNeed, k = S.charge / S.chargeNeed, pulse = full ? Math.sin(now / 120) * 4 : 0;
   g.fillStyle = 'rgba(5,8,20,.7)'; g.beginPath(); g.arc(sb.x, sb.y, sb.r + 6 + pulse, 0, 7); g.fill();
   g.fillStyle = full ? '#ffd75e' : '#2a2f5c'; g.beginPath(); g.arc(sb.x, sb.y, sb.r - 4 + pulse, 0, 7); g.fill();
   g.strokeStyle = full ? '#fff6c8' : '#8f7bff'; g.lineWidth = 8; g.beginPath(); g.arc(sb.x, sb.y, sb.r + pulse, -1.571, -1.571 + k * 6.283); g.stroke();
-  g.fillStyle = full ? '#201400' : '#cfd3ff'; g.font = 'bold 26px sans-serif'; g.fillText('⚡', sb.x, sb.y - 10);
-  g.font = 'bold 16px sans-serif'; g.fillText(full ? '주문 발동!' : `${Math.floor(k * 100)}%`, sb.x, sb.y + 22);
+  g.fillStyle = full ? '#201400' : '#cfd3ff'; g.font = F(26); g.fillText('⚡', sb.x, sb.y - 10);
+  g.font = F(16); g.fillText(full ? '주문 발동!' : `${Math.floor(k * 100)}%`, sb.x, sb.y + 22);
 
   if (touch.id !== null) { // 조이스틱
     g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 3; g.beginPath(); g.arc(touch.ox, touch.oy, 60, 0, 7); g.stroke();
