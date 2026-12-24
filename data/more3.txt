@@ -70,7 +70,6 @@ futile:형:소용없는;무익한
 hierarchy:명:위계;서열
 hinder:동:방해하다;지체시키다
 hostile:형:반대하는;냉대하는
-humility:명:겸허;겸양
 illusion:명:착각;오해
 immense:형:거대한;엄청난
 impair:동:약화시키다;해치다
@@ -107,7 +106,6 @@ prone:형:~하기 쉬운;엎드린
 provoke:동:유발하다;화나게 하다
 reconcile:동:조화시키다;받아들이다
 refine:동:개선하다;세련되게 하다
-relevant:형:적절한;의미 있는
 resilient:형:탄력 있는;잘 회복하는
 retain:동:유지하다;간직하다
 scrutinize:동:자세히 살피다;검토하다
@@ -124,7 +122,7 @@ undermine:동:훼손하다;밑을 파다
 versatile:형:다용도의;다방면의
 vigorous:형:격렬한;원기 왕성한
 yield:동/명:굴복하다;수확량
-accountability:명:책임;설명 책임
+accountability:명:책무;설명 책임
 acquisition:명:습득;인수
 adolescence:명:사춘기;청춘
 advent:명:출현;등장
@@ -159,7 +157,7 @@ complacency:명:안주;자기도취
 compulsion:명:강요;충동
 conception:명:개념;임신
 configuration:명:배치;구성
-congestion:명:체증;울혈
+congestion:명:체증;코막힘
 connotation:명:숨은 뜻;어감
 contention:명:주장;다툼
 continuum:명:연속;연속선
@@ -167,7 +165,6 @@ convergence:명:한 점으로 모임;융합
 conviction:명:유죄 판결;신념
 cortex:명:대뇌 피질;겉껍질
 cue:명/동:신호;신호를 주다
-decay:명/동:부식;썩다
 deficit:명:부족;결손
 deforestation:명:숲 파괴;산림 개간
 delusion:명:착각;기만
@@ -219,12 +216,10 @@ inertia:명:무기력;타성
 infrastructure:명:사회 기반 시설;하부 구조
 inhabitant:명:주민;서식 동물
 initiative:명:계획;진취성
-innovation:명:쇄신;새로운 방법
 inquiry:명:문의;조사
 intake:명:흡입;섭취량
-interference:명:참견;방해
-irony:명:아이러니;역설
-irrigation:명:물을 댐;세척
+irony:명:비꼼;역설
+irrigation:명:물 대기;농업용수 공급
 jurisdiction:명:사법권;관할 구역
 legacy:명:물려받은 것;과거의 잔재
 legislation:명:법률;법령
@@ -235,7 +230,6 @@ magnitude:명:중요성;지진 규모
 malnutrition:명:영양 부족;영양 불량
 mechanism:명:기계 장치;구조
 metabolism:명:물질대사;대사 작용
-migration:명:이동;이민
 momentum:명:가속도;운동량
 monopoly:명:전매;독차지
 morale:명:의욕;사기 진작
@@ -244,7 +238,7 @@ mutation:명:변화;변종
 narrative:명/형:이야기;이야기체의
 norm:명:표준;일반적인 것
 novelty:명:새로움;진기한 물건
-nuance:명:뉘앙스;미세한 차이
+nuance:명:어감;미세한 차이
 nuisance:명:성가신 존재;폐
 obligation:명:책임;의무감
 obsession:명:강박 관념;집념
@@ -252,8 +246,8 @@ offspring:명:자식;새끼
 organism:명:생물;유기적 조직체
 outbreak:명:발생;창궐
 outlook:명:관점;경치
-paradigm:명:전형적 예;이론의 틀
-parasite:명:기생 동물;식객
+paradigm:명:전형적 예;사고방식
+parasite:명:기생 동물;빌붙는 사람
 peril:명:위험;위태로움
 pesticide:명:농약;구충제
 plight:명:역경;궁지
@@ -266,7 +260,6 @@ privilege:명/동:특전;특권을 주다
 proficiency:명:능숙함;실력
 propaganda:명:선전 활동;허위 선전
 proposition:명:제안;사업 계획
-prosperity:명:번창;부유
 proximity:명:가까움;인접
 rationale:명:이유;논리적 근거
 realm:명:분야;왕국
@@ -293,7 +286,7 @@ shortcoming:명:결점;부족한 점
 solidarity:명:결속;단결
 solitude:명:외로움;혼자 있음
 sovereignty:명:자주권;통치권
-specimen:명:견본;샘플
+specimen:명:견본;시료
 stake:명:말뚝;지분
 stance:명:태도;자세
 stereotype:명/동:틀에 박힌 생각;정형화하다
@@ -383,7 +376,7 @@ embed:동:박다;깊이 새겨 두다
 embrace:동/명:껴안다;포옹
 emit:동:방출하다;내다
 encompass:동:포함하다;둘러싸다
-endorse:동:지지하다;배서하다
+endorse:동:지지하다;보증하다
 endure:동:참다;지속되다
 enforce:동:집행하다;강요하다
 enrich:동:부유하게 하다;질을 높이다
@@ -428,7 +421,7 @@ overlook:동:못 보고 넘어가다;내려다보다
 oversee:동:관리하다;감시하다
 overwhelm:동:휩싸다;제압하다
 penetrate:동:침투하다;간파하다
-perish:동:죽다;사라지다
+perish:동:소멸하다;사라지다
 perpetuate:동:지속시키다;영구화하다
 pervade:동:만연하다;퍼지다
 ponder:동:숙고하다;깊이 생각하다
@@ -480,7 +473,7 @@ acute:형:극심한;예리한
 adjacent:형:가까운;이웃한
 adverse:형:부정적인;반대의
 affluent:형:부유한;유복한
-ample:형:충분한;풍만한
+ample:형:충분한;널찍한
 arid:형:메마른;무미건조한
 auditory:형:귀의;청각에 관한
 authentic:형:진품의;믿을 만한
@@ -507,7 +500,7 @@ dubious:형:미심쩍은;수상한
 durable:형:오래가는;튼튼한
 eccentric:형/명:괴짜의;괴짜
 egalitarian:형/명:평등한;평등주의자
-eligible:형:적격의;결혼 상대로 좋은
+eligible:형:적격의;~할 수 있는
 elusive:형:찾기 힘든;규정하기 어려운
 eminent:형:유명한;탁월한
 erratic:형:불규칙한;일정하지 않은
@@ -529,16 +522,14 @@ imminent:형:곧 닥칠;절박한
 impartial:형:편견 없는;치우치지 않은
 imperative:형/명:필수적인;명령
 incessant:형:쉴 새 없는;연이은
-indigenous:형:원산의;토착의
+indigenous:형:원산의;토종의
 indispensable:형:없어서는 안 될;필수적인
 infinite:형:끝없는;막대한
 innumerable:형:셀 수 없는;수많은
 intact:형:손상되지 않은;원래대로의
 intermittent:형:간간이 일어나는;단속적인
-intimate:형:사적인;깊은
-irrelevant:형:상관없는;부적절한
 irreversible:형:돌이킬 수 없는;불가역의
-latent:형:잠재적인;잠복의
+latent:형:숨어 있는;잠복의
 lenient:형:관대한;인정 많은
 linear:형:직선의;일직선의
 lucrative:형:돈이 되는;유리한
@@ -587,7 +578,7 @@ transient:형:순간적인;단기 체류의
 turbulent:형:요동치는;난기류의
 ubiquitous:형:아주 흔한;편재하는
 unanimous:형:합의된;의견이 같은
-unprecedented:형:유례없는;미증유의
+unprecedented:형:유례없는;처음 있는
 vague:형:애매한;희미한
 viable:형:성공 가능한;생존 가능한
 vicious:형:악랄한;악의적인
@@ -605,7 +596,6 @@ consequently:부:그 결과;따라서
 conversely:부:거꾸로;역으로
 correspondingly:부:그에 맞게;마찬가지로
 deliberately:부:일부러;신중하게
-essentially:부:본질적으로;기본적으로
 excessively:부:지나치게;너무
 exclusively:부:독점적으로;배타적으로
 explicitly:부:분명하게;노골적으로
@@ -622,16 +612,12 @@ intuitively:부:직감적으로;본능적으로
 invariably:부:언제나;변함없이
 ironically:부:역설적으로;반어적으로
 likewise:부:똑같이;또한
-literally:부:말 그대로;정말로
 markedly:부:두드러지게;뚜렷하게
 merely:부:그저;한낱
 namely:부:다시 말해;말하자면
 nonetheless:부:그렇지만;그래도
 notoriously:부:악명 높을 정도로;소문난 대로
-objectively:부:공정하게;편견 없이
-overly:부:너무;몹시
 paradoxically:부:모순되게도;반대로
-permanently:부:영원히;항구적으로
 predominantly:부:주로;압도적으로
 presumably:부:아마;추측건대
 readily:부:기꺼이;쉽게
@@ -639,14 +625,10 @@ respectively:부:제각기;따로따로
 seemingly:부:외견상;보기에는
 simultaneously:부:일제히;함께
 solely:부:단지;단독으로
-strictly:부:엄밀히;절대로
 strikingly:부:두드러지게;현저히
 subsequently:부:나중에;이어서
 substantially:부:대체로;실질적으로
-swiftly:부:재빨리;빠르게
 thereby:부:그로 인해;그렇게 함으로써
-thoroughly:부:완전히;빈틈없이
-ultimately:부:결국;마침내
 unconsciously:부:자기도 모르게;무심결에
 utterly:부:순전히;아주
 vastly:부:대단히;크게

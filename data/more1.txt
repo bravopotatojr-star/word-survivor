@@ -53,7 +53,7 @@ efficient:형:능률적인;유능한
 emergency:명:응급;긴급 상황
 emphasize:동:역설하다;두드러지게 하다
 enable:동:할 수 있게 하다;허용하다
-entire:형:완전한;온
+entire:형:완전한;온전한
 essential:형/명:본질적인;필수품
 establish:동:세우다;확립하다
 exist:동:있다;살아가다
@@ -93,7 +93,7 @@ predict:동:예언하다;내다보다
 prefer:동:더 좋아하다;택하다
 pressure:명:압박;기압
 promote:동:승진시키다;홍보하다
-react:동:반발하다;화학 반응하다
+react:동:반발하다;대응하다
 recommend:동:권하다;권고하다
 rely:동:믿다;기대다
 resource:명:자산;재원
@@ -128,7 +128,7 @@ annoy:동:성가시게 하다;귀찮게 하다
 annual:형:연례의;일 년의
 appeal:동/명:간청하다;매력
 apply:동:적용하다;바르다
-appoint:동:지명하다;약속을 정하다
+appoint:동:지명하다;정하다
 architect:명:설계자;설계한 사람
 arrange:동:준비하다;정리하다
 arrest:동/명:구속하다;체포
@@ -175,7 +175,7 @@ cancel:동:무효로 하다;철회하다
 candidate:명:지원자;응시자
 capture:동/명:붙잡다;포착하다
 casual:형:평상복의;무심한
-category:명:부류;카테고리
+category:명:부류;분류
 cease:동:그치다;끝나다
 ceremony:명:식;예식
 chase:동/명:쫓다;추격
@@ -223,7 +223,7 @@ current:형/명:흐름;해류
 custom:명:풍습;습관
 debate:명/동:논쟁;토론하다
 debt:명:부채;신세
-decade:명:10년간;십년
+decade:명:10년간;연대
 declare:동:선포하다;신고하다
 decorate:동:꾸미다;훈장을 주다
 defeat:동/명:이기다;패배
@@ -246,7 +246,7 @@ detect:동:발견하다;감지하다
 dig:동:캐다;탐구하다
 digest:동/명:이해하다;요약
 direct:형/동:지시하다;감독하다
-disabled:형:불구가 된;고장 난
+disabled:형:몸이 불편한;고장 난
 disadvantage:명:불리한 점;약점
 disappoint:동:낙담시키다;기대를 저버리다
 discourage:동:단념시키다;의욕을 꺾다
@@ -285,7 +285,7 @@ eventually:부:마침내;드디어
 evil:형/명:나쁜;악
 examine:동:검사하다;진찰하다
 exceed:동:넘다;능가하다
-exception:명:제외;이의
+exception:명:제외;특례
 excuse:명/동:핑계;용서하다
 exhaust:동/명:다 써버리다;배기가스
 exhibition:명:전시;전람회
@@ -385,7 +385,7 @@ inherit:동:물려받다;유전되다
 innocent:형:순진한;결백한
 inspect:동:검사하다;시찰하다
 inspire:동:고무하다;격려하다
-install:동:장치하다;취임시키다
+install:동:깔다;장치하다
 instance:명:예;경우
 instant:형/명:즉각적인;순간
 instinct:명:직감;본성
@@ -400,7 +400,7 @@ interfere:동:방해하다;참견하다
 internal:형:체내의;국내의
 interrupt:동:방해하다;중단시키다
 invest:동:쏟다;들이다
-investigate:동:조사하다;연구하다
+investigate:동:수사하다;연구하다
 item:명:물품;품목
 journey:명/동:여행;여행하다
 justice:명:공정;사법
@@ -474,8 +474,8 @@ official:형/명:공무원;관리
 operate:동:수술하다;운영하다
 oppose:동:맞서다;대항하다
 option:명:선택;선택권
-orbit:명/동:세력권;궤도를 돌다
-organ:명:장기;오르간
+orbit:명/동:영향권;궤도를 돌다
+organ:명:장기;건반 악기
 origin:명:출신;근원
 overall:형/부:종합적인;대체로
 owe:동:신세 지다;~의 덕분이다
@@ -495,7 +495,7 @@ period:명:시대;마침표
 permanent:형:영원한;종신의
 permit:동/명:허락하다;허가증
 personality:명:성격;유명인
-persuade:동:설득해서 ~하게 하다;납득시키다
+persuade:동:납득시키다;구슬리다
 physical:형:육체의;물리적인
 pile:명/동:쌓아 올리다;많음
 plain:형/명:평범한;평원
@@ -557,7 +557,7 @@ ray:명:빛;한 줄기
 reality:명:실제;실재
 rear:명/동:후방;기르다
 reasonable:형:합리적인;적당한
-recall:동/명:기억해 내다;리콜
+recall:동/명:기억해 내다;회수
 receipt:명:수령;받음
 recent:형:근래의;새로운
 recover:동:되찾다;회수하다
@@ -590,14 +590,14 @@ resident:명/형:주민;거주하는
 resist:동:반대하다;참다
 respond:동:대답하다;반응하다
 restore:동:되찾다;회복시키다
-retire:동:물러나다;잠자리에 들다
+retire:동:물러나다;퇴직하다
 revenge:명/동:앙갚음;복수하다
 review:동/명:복습하다;비평
 revolution:명:변혁;회전
 reward:명/동:대가;보답하다
 risk:명/동:위험성;~을 걸다
 rival:명/동:맞수;~에 필적하다
-rob:동:훔치다;빼앗다
+rob:동:털다;빼앗다
 role:명:배역;구실
 root:명/동:근원;뿌리내리다
 rough:형:대략적인;힘든
@@ -635,7 +635,7 @@ signal:명/동:신호를 보내다;징후
 silence:명/동:고요;침묵시키다
 sincere:형:진실한;성실한
 sink:동/명:침몰하다;싱크대
-site:명:현장;웹사이트
+site:명/동:현장;위치시키다
 slave:명:종;노예처럼 일하는 사람
 slight:형/동:사소한;무시하다
 slip:동/명:빠져나가다;실수
@@ -669,7 +669,7 @@ stiff:형:딱딱한;결리는
 stir:동/명:자극하다;소동
 stock:명/동:주식;비축하다
 storage:명:보관;저장고
-strategy:명:계획;병법
+strategy:명:계획;작전
 stream:명/동:시내;흐르다
 strength:명:강점;세기
 stretch:동/명:뻗다;기간
@@ -740,7 +740,7 @@ ultimate:형:최후의;최고의
 union:명:조합;결합
 unique:형:유일한;특별한
 unite:동:통합하다;연합하다
-universe:명:우주;세계
+universe:명:만물;세계
 upset:형/동:화난;뒤엎다
 urban:형:도회지의;시내의
 urge:동/명:재촉하다;충동
@@ -756,7 +756,7 @@ violate:동:어기다;침해하다
 violent:형:격렬한;난폭한
 virtue:명:선행;장점
 visible:형:가시적인;명백한
-vision:명:비전;환상
+vision:명:미래상;환상
 vivid:형:선명한;강렬한
 volume:명:음량;책 한 권
 vote:동/명:투표;표
@@ -768,7 +768,7 @@ weapon:명:병기;무기류
 weed:명/동:풀;잡초를 뽑다
 weigh:동:무게가 나가다;따져 보다
 welfare:명:행복;복리
-wheat:명:소맥;밀가루 원료
+wheat:명:밀알;밀 곡물
 whisper:동/명:소곤거리다;귓속말
 widespread:형:광범위한;보급된
 willing:형:자발적인;흔쾌한
@@ -792,7 +792,7 @@ moreover:부:더욱이;또한
 therefore:부:따라서;그래서
 nevertheless:부:그런데도;그래도
 meanwhile:부:한편;그 사이에
-apparently:부:보아하니;분명히
+apparently:부:보아하니;듣자 하니
 definitely:부:분명히;틀림없이
 properly:부:적절히;올바르게
 increasingly:부:갈수록;더욱더
@@ -813,7 +813,7 @@ demonstrate:동:보여주다;시위하다
 interpret:동:통역하다;이해하다
 empire:명:왕국;거대 조직
 infection:명:전염병;전염
-bacteria:명:박테리아;미생물
+bacteria:명:미생물;병균
 cell:명:감방;휴대전화
 chemistry:명:화학 반응;궁합
 core:명/형:중심;핵심적인
@@ -840,3 +840,6 @@ ripe:형:여문;적절한 때가 된
 gloomy:형:어두운;비관적인
 elegant:형:품위 있는;멋진
 wealthy:형:재산이 많은;풍부한
+jealous:형:시기하는;선망하는
+telescope:명/동:망원 렌즈;압축하다
+biology:명:생명 활동;생물학 분야

@@ -70,7 +70,6 @@ futile:헛된
 hierarchy:계층
 hinder:저해하다
 hostile:적대적인
-humility:겸손
 illusion:환상
 immense:막대한
 impair:손상시키다
@@ -107,7 +106,6 @@ prone:경향이 있는
 provoke:도발하다
 reconcile:화해시키다
 refine:정제하다
-relevant:관련 있는
 resilient:회복력 있는
 retain:보유하다
 scrutinize:면밀히 조사하다
@@ -124,7 +122,7 @@ undermine:약화시키다
 versatile:다재다능한
 vigorous:활발한
 yield:산출하다
-accountability:책무성
+accountability:책임
 acquisition:획득
 adolescence:청소년기
 advent:도래
@@ -167,7 +165,6 @@ convergence:수렴
 conviction:확신
 cortex:피질
 cue:단서
-decay:부패
 deficit:적자
 deforestation:삼림 벌채
 delusion:망상
@@ -219,10 +216,8 @@ inertia:관성
 infrastructure:기반 시설
 inhabitant:거주자
 initiative:주도권
-innovation:혁신
 inquiry:탐구
 intake:섭취
-interference:간섭
 irony:반어
 irrigation:관개
 jurisdiction:관할권
@@ -235,7 +230,6 @@ magnitude:규모
 malnutrition:영양실조
 mechanism:기제
 metabolism:신진대사
-migration:이주
 momentum:추진력
 monopoly:독점
 morale:사기
@@ -252,7 +246,7 @@ offspring:자손
 organism:유기체
 outbreak:발발
 outlook:전망
-paradigm:패러다임
+paradigm:이론의 틀
 parasite:기생충
 peril:심각한 위험
 pesticide:살충제
@@ -266,7 +260,6 @@ privilege:특권
 proficiency:숙달
 propaganda:선전
 proposition:명제
-prosperity:번영
 proximity:근접성
 rationale:근거
 realm:영역
@@ -428,7 +421,7 @@ overlook:간과하다
 oversee:감독하다
 overwhelm:압도하다
 penetrate:관통하다
-perish:소멸하다
+perish:죽다
 perpetuate:영속시키다
 pervade:스며들다
 ponder:곰곰이 생각하다
@@ -529,16 +522,14 @@ imminent:임박한
 impartial:공평한
 imperative:긴요한
 incessant:끊임없는
-indigenous:토종의
+indigenous:토착의
 indispensable:필수 불가결한
 infinite:무한한
 innumerable:무수한
 intact:온전한
 intermittent:간헐적인
-intimate:친밀한
-irrelevant:무관한
 irreversible:되돌릴 수 없는
-latent:숨어 있는
+latent:잠재적인
 lenient:너그러운
 linear:선형의
 lucrative:수익성 좋은
@@ -605,7 +596,6 @@ consequently:결과적으로
 conversely:반대로
 correspondingly:상응하여
 deliberately:고의로
-essentially:근본적으로
 excessively:과도하게
 exclusively:오로지
 explicitly:명시적으로
@@ -620,18 +610,14 @@ inherently:본질적으로
 instantaneously:즉각적으로
 intuitively:직관적으로
 invariably:예외 없이
-ironically:아이러니하게
+ironically:얄궂게도
 likewise:마찬가지로
-literally:문자 그대로
 markedly:현저하게
 merely:단지
 namely:즉
 nonetheless:그럼에도
 notoriously:악명 높게
-objectively:객관적으로
-overly:지나치게
 paradoxically:역설적으로
-permanently:영구히
 predominantly:대부분
 presumably:짐작건대
 readily:손쉽게
@@ -639,14 +625,10 @@ respectively:각각
 seemingly:겉보기에
 simultaneously:동시에
 solely:오직
-strictly:엄격히
 strikingly:눈에 띄게
 subsequently:그 후에
 substantially:상당히
-swiftly:신속하게
 thereby:그것에 의해
-thoroughly:철저히
-ultimately:궁극적으로
 unconsciously:무의식적으로
 utterly:완전히
 vastly:엄청나게

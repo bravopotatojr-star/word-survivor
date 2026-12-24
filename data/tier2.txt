@@ -282,7 +282,6 @@ appliance:가전제품
 artifact:유물
 asset:자산
 astronomy:천문학
-biology:생물학
 boundary:경계
 carbon:탄소
 catastrophe:대재앙
@@ -382,7 +381,6 @@ storage:저장
 surplus:잉여
 suspect:용의자
 sympathy:동정
-telescope:망원경
 tenant:세입자
 terrain:지형
 thermometer:온도계
@@ -391,7 +389,7 @@ transaction:거래
 treaty:조약
 triumph:승리
 tuition:수업료
-vaccine:백신
+vaccine:예방 주사
 vapor:증기
 vegetation:초목
 vessel:선박
@@ -663,7 +661,6 @@ intellectual:지적인
 intense:강렬한
 intensive:집중적인
 internal:내부의
-jealous:질투하는
 keen:예리한
 liberal:진보적인
 literal:문자 그대로의
@@ -807,3 +804,21 @@ steadily:꾸준히
 temporarily:일시적으로
 primarily:주로
 concise:간결한
+relevant:관련 있는
+irrelevant:무관한
+ultimately:궁극적으로
+literally:문자 그대로
+essentially:근본적으로
+permanently:영구히
+thoroughly:철저히
+strictly:엄격히
+objectively:객관적으로
+overly:지나치게
+swiftly:신속하게
+prosperity:번영
+humility:겸손
+interference:간섭
+migration:이주
+decay:부패
+innovation:혁신
+intimate:친밀한

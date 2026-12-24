@@ -219,7 +219,7 @@ company:회사
 contest:대회
 corner:모퉁이
 cost:비용
-couple:부부
+couple:한 쌍
 cousin:사촌
 customer:고객
 danger:위험
@@ -627,7 +627,7 @@ equal:평등한
 expensive:비싼
 fair:공정한
 false:거짓의
-final:마지막의
+final:최종의
 flat:평평한
 foolish:어리석은
 free:자유로운

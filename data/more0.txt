@@ -45,7 +45,7 @@ practice:동/명:연습;관행
 problem:명:골칫거리;난제
 quiet:형:고요한;말이 없는
 remember:동:기억해 내다;잊지 않다
-science:명:과학 기술;학문
+science:명:학문;자연 과학
 season:명/동:철;양념하다
 special:형:특수한;전문의
 strong:형:튼튼한;진한
@@ -54,7 +54,7 @@ travel:동/명:여행;이동하다
 understand:동:알다;알아듣다
 vacation:명:휴가;휴일
 visit:동/명:방문;찾아가다
-weather:명:기상;일기
+weather:명/동:기상;견뎌 내다
 weekend:명:주말 휴가;토요일과 일요일
 wonderful:형:멋진;놀라운
 worry:동/명:걱정;괴롭히다
@@ -140,7 +140,7 @@ especially:부:특별히;유난히
 evidence:명:근거;흔적
 expect:동:예상하다;기다리다
 familiar:형:잘 아는;친숙한
-generation:명:발생;생산
+generation:명:발생;생성
 imagine:동:생각하다;짐작하다
 influence:명/동:영향을 주다;세력
 instead:부:그 대신;오히려
@@ -219,14 +219,14 @@ company:명:동료;함께 있음
 contest:명/동:경쟁;겨루다
 corner:명:구석;모서리
 cost:명/동:비용이 들다;대가
-couple:명:한 쌍;두어 개
+couple:명:부부;두어 개
 cousin:명:친척;사촌 형제
 customer:명:손님;단골
 danger:명:위험 요소;위협
 death:명:사망;종말
 degree:명:학위;도
 desert:명/동:황무지;버리다
-dessert:명:디저트;단 음식
+dessert:명:단것;식후 음식
 detail:명:자세한 내용;세부
 diary:명:일지;수첩
 dictionary:명:단어집;용어 사전
@@ -236,12 +236,12 @@ education:명:교육학;학식
 effect:명:결과;영향
 electricity:명:전력;전류
 energy:명:기운;활력
-engineer:명:엔지니어;공학자
+engineer:명/동:공학자;설계하다
 entrance:명:입장;입학
 event:명:사건;경기 종목
 exam:명:고사;검사
 exit:명/동:나가다;퇴장
-factory:명:제조소;생산 시설
+factory:명:제조 공장;생산 시설
 fact:명:실제;진상
 farmer:명:농민;농장주
 fault:명:결점;책임
@@ -271,11 +271,11 @@ honesty:명:솔직함;성실
 hospital:명:의원;진료소
 human:명/형:인간의;사람
 idea:명:발상;의견
-island:명:작은 섬;고립된 곳
+island:명:고립된 곳;안전지대
 job:명:일;직업
 journey:명:여행;여행길
 joy:명:즐거움;환희
-kingdom:명:영역;계
+kingdom:명:영역;분야
 lake:명:호;연못
 law:명:법률;법칙
 leader:명:대표;선두
@@ -319,7 +319,7 @@ shape:명/동:형태;만들다
 sight:명:광경;시야
 sign:명/동:서명하다;징후
 skill:명:기술;능력
-soldier:명:병사;군인
+soldier:명:병사;전사
 space:명:우주;자리
 speech:명:말;화법
 spirit:명:영혼;기분
@@ -361,12 +361,12 @@ uniform:명/형:교복;균일한
 visitor:명:손님;관광객
 wing:명:부속 건물;진영
 writer:명:저자;글쓴이
-pet:명:애완동물;귀여운 사람
+pet:명/동:애완동물;쓰다듬다
 bowl:명:사발;한 그릇
 blanket:명:이불;뒤덮은 것
 coin:명/동:주화;만들어 내다
 pocket:명/형:호주머니;소형의
-roof:명:옥상;천장
+roof:명:옥상;거처
 stone:명:돌멩이;보석
 sand:명:모래사장;모래알
 soil:명:토양;땅
@@ -394,7 +394,7 @@ magazine:명:정기 간행물;주간지
 newspaper:명:신문지;신문사
 passenger:명:탑승객;여객
 pilot:명:비행사;안내인
-nurse:명/동:간호하다;보모
+nurse:명/동:간호하다;돌보다
 lawyer:명:법률가;변호인
 scientist:명:과학 연구자;학자
 president:명:회장;총장
@@ -402,7 +402,7 @@ teenager:명:청소년;10대 소년
 classmate:명:급우;동급생
 stadium:명:운동장;구장
 theater:명:영화관;연극
-restaurant:명:음식점;레스토랑
+restaurant:명:음식점;외식 장소
 clerk:명:직원;사무원
 crowd:명/동:무리;몰려들다
 member:명:회원;일원
@@ -410,12 +410,12 @@ sentence:명/동:형벌;선고하다
 grammar:명:어법;문법책
 report:명/동:보도하다;보고
 schedule:명/동:예정;시간표
-interview:명/동:인터뷰;면담
+interview:명/동:면담;회견
 advertisement:명:선전;광고문
 product:명:생산물;결과물
 sale:명:할인 판매;매출
 discount:명/동:할인하다;무시하다
-wallet:명:돈지갑;반지갑
+wallet:명:돈지갑;전자 지갑
 mystery:명:불가사의;추리 소설
 legend:명:전설적인 인물;범례
 monster:명:괴수;거대한 것
@@ -453,7 +453,7 @@ cure:동/명:치료법;낫게 하다
 decorate:동:꾸미다;훈장을 주다
 defend:동:지키다;변호하다
 delay:동/명:지연;늦추다
-design:동/명:디자인;고안하다
+design:동/명:도안;고안하다
 dig:동:캐다;파내다
 discuss:동:논의하다;의논하다
 divide:동:분할하다;나눗셈하다
@@ -587,7 +587,7 @@ shoot:동:촬영하다;슛하다
 supply:동/명:공급;보급품
 treat:동/명:치료하다;한턱
 vote:동/명:투표;표
-wipe:동:훔치다;지우다
+wipe:동:닦아 내다;지우다
 able:형:유능한;능력 있는
 absent:형:없는;멍한
 active:형:적극적인;활발한
@@ -598,7 +598,7 @@ asleep:형:자고 있는;저린
 awake:형/동:깨다;자지 않는
 awful:형:지독한;형편없는
 basic:형:기초적인;근본적인
-blind:형/명:블라인드;맹목적인
+blind:형/동:맹목적인;눈멀게 하다
 bored:형:싫증 난;따분한
 boring:형:따분한;재미없는
 brave:형:용기 있는;씩씩한
@@ -627,7 +627,7 @@ equal:형/동:같은;~와 같다
 expensive:형:값비싼;고가의
 fair:형/명:박람회;타당한
 false:형:틀린;가짜의
-final:형/명:결승전;최종의
+final:형/명:결승전;기말고사
 flat:형/명:납작한;아파트
 foolish:형:바보 같은;미련한
 free:형:무료의;한가한
@@ -673,7 +673,7 @@ sleepy:형:졸음이 오는;조용한
 smart:형:영리한;말쑥한
 smooth:형:순조로운;부드러운
 soft:형:푹신한;온화한
-sour:형:신;상한
+sour:형:신맛 나는;상한
 spicy:형:양념 맛이 강한;자극적인
 strange:형:낯선;기묘한
 stupid:형:어리석은;바보 같은
@@ -725,7 +725,7 @@ wooden:형:목재의;뻣뻣한
 golden:형:금으로 된;귀중한
 upset:형/동:화가 난;뒤엎다
 abroad:부:외국에서;널리
-almost:부:대부분;하마터면
+almost:부:거의 다;하마터면
 anyway:부:아무튼;그래도
 carefully:부:조심스럽게;신중히
 certainly:부:확실히;물론

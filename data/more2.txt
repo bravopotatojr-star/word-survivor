@@ -73,7 +73,7 @@ illustrate:동:삽화를 넣다;예를 들어 설명하다
 implement:동/명:시행하다;도구
 imply:동:함축하다;내포하다
 impose:동:강요하다;지우다
-incentive:명:동기;인센티브
+incentive:명:동기;보상금
 inevitable:형:피할 수 없는;필연적인
 inherent:형:고유의;타고난
 inhibit:동:방해하다;금하다
@@ -146,11 +146,11 @@ density:명:농도;밀집도
 depression:명:불경기;낙담
 destination:명:행선지;도착지
 destiny:명:숙명;운
-disability:명:무능;불리한 조건
+disability:명:신체적 제약;불리한 조건
 discrimination:명:구별;식별력
 district:명:지역;지구
 document:명/동:서류;기록하다
-drought:명:가물;부족
+drought:명:물 부족;결핍
 election:명:선출;투표
 element:명:원소;성분
 emission:명:방출;배기가스
@@ -221,7 +221,7 @@ poverty:명:빈곤;부족
 predator:명:약탈자;육식 동물
 prejudice:명/동:선입견;편견을 갖게 하다
 principle:명:원리;신념
-priority:명:우선권;먼저임
+priority:명:우선권;최우선 과제
 privilege:명:특전;영광
 procedure:명:순서;수술
 profession:명:직업;전문 직종
@@ -282,7 +282,6 @@ appliance:명:기기;기구
 artifact:명:인공물;공예품
 asset:명:재산;강점
 astronomy:명:천문;별 연구
-biology:명:생명 활동;생물학 분야
 boundary:명:한계;경계선
 carbon:명:탄소 원소;숯
 catastrophe:명:재앙;큰 실패
@@ -320,7 +319,7 @@ fertilizer:명:거름;퇴비
 flaw:명:흠;결함
 formula:명:방식;분유
 fraction:명:일부;조각
-friction:명:불화;알력
+friction:명:불화;갈등
 geography:명:지리;지형
 geometry:명:기하;도형
 grief:명:비통;비탄
@@ -382,7 +381,6 @@ storage:명:보관;저장고
 surplus:명/형:흑자;과잉의
 suspect:명/동:혐의자;의심하다
 sympathy:명:공감;위문
-telescope:명/동:망원 렌즈;끼워 넣다
 tenant:명:임차인;소작인
 terrain:명:지역;땅
 thermometer:명:체온계;척도
@@ -391,11 +389,11 @@ transaction:명:매매;처리
 treaty:명:협정;조약문
 triumph:명/동:대성공;승리하다
 tuition:명:등록금;수업
-vaccine:명:예방 주사;백신 접종약
+vaccine:명:접종약;면역 주사
 vapor:명:수증기;김
 vegetation:명:식물;식생
 vessel:명:그릇;혈관
-veteran:명/형:베테랑;노련한
+veteran:명/형:고참;노련한
 voyage:명/동:여행;항해하다
 workforce:명:노동 인구;전 직원
 worship:명/동:예배;숭배하다
@@ -663,7 +661,6 @@ intellectual:형/명:지능의;지식인
 intense:형:격렬한;열정적인
 intensive:형:집약적인;철저한
 internal:형:체내의;국내의
-jealous:형:시기하는;선망하는
 keen:형:열망하는;날카로운
 liberal:형/명:자유주의의;자유주의자
 literal:형:직역의;글자의
@@ -807,3 +804,21 @@ steadily:부:착실히;끊임없이
 temporarily:부:잠시;임시로
 primarily:부:우선;본래
 concise:형:간명한;짧은
+relevant:형:적절한;의미 있는
+irrelevant:형:상관없는;부적절한
+ultimately:부:결국;마침내
+literally:부:말 그대로;정말로
+essentially:부:본질적으로;기본적으로
+permanently:부:영원히;항구적으로
+thoroughly:부:완전히;빈틈없이
+strictly:부:엄밀히;절대로
+objectively:부:공정하게;편견 없이
+overly:부:너무;몹시
+swiftly:부:재빨리;빠르게
+prosperity:명:번창;부유
+humility:명:겸허;겸양
+interference:명:참견;방해
+migration:명:이동;이민
+decay:명/동:부식;썩다
+innovation:명:쇄신;새로운 방법
+intimate:형:사적인;깊은

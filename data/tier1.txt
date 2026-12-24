@@ -400,7 +400,7 @@ interfere:간섭하다
 internal:내부의
 interrupt:끼어들다
 invest:투자하다
-investigate:수사하다
+investigate:조사하다
 item:항목
 journey:여정
 justice:정의
@@ -740,7 +740,7 @@ ultimate:궁극적인
 union:연합
 unique:독특한
 unite:단결하다
-universe:온 우주
+universe:우주
 upset:속상한
 urban:도시의
 urge:촉구하다
@@ -841,3 +841,6 @@ ripe:익은
 gloomy:우울한
 elegant:우아한
 wealthy:부유한
+jealous:질투하는
+telescope:망원경
+biology:생물학
