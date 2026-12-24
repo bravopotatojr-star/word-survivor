@@ -23,6 +23,12 @@ function layout() { // 판 도중에는 해상도를 바꾸지 않고 배율만 
   wrap.style.transform = `scale(${Math.min(innerWidth / W, innerHeight / H)})`;
 }
 addEventListener('resize', layout);
+function rotateGuard() {
+  const on = TOUCH && innerWidth > innerHeight && Math.min(innerWidth, innerHeight) < 520;
+  document.getElementById('rot').style.display = on ? 'flex' : 'none';
+  if (on && S && !S.over && !S.paused) togglePause();
+}
+addEventListener('resize', rotateGuard);
 
 const rnd = a => a[Math.floor(Math.random() * a.length)];
 function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -58,7 +64,7 @@ function outlined(k, color) {
 }
 const loading = Promise.all([
   ...['hero', 'slime', 'bat', 'imp', 'golem', 'bull', 'owl', 'boss', 'chest'].map(k => loadImg(k, `assets/sprites/${k}.png`)),
-  loadImg('ground', 'assets/backgrounds/ws_ground.png'), loadImg('title', 'assets/backgrounds/ws_title.png'),
+  loadImg('ground', 'assets/backgrounds/ws_ground.webp'), loadImg('title', 'assets/backgrounds/ws_title.webp'),
 ]);
 
 // ---------- 소리: 파일이 있으면 파일, 없으면 합성음 ----------
@@ -90,7 +96,7 @@ function sfx(n, gap = 0) {
   } catch (e) {}
 }
 const bgm = {};
-[['title', .4], ['battle', .26], ['boss', .3]].forEach(([k, v]) => { const a = new Audio(`assets/bgm/bgm_${k}.mp3`); a.loop = true; a.volume = v; bgm[k] = a; });
+[['title', .4], ['battle', .26], ['boss', .3]].forEach(([k, v]) => { const a = new Audio(); a.preload = 'none'; a.src = `assets/bgm/bgm_${k}.mp3`; a.loop = true; a.volume = v; bgm[k] = a; }); // 곡은 처음 틀 때 내려받는다
 function music(k) {
   const next = bgm[k];
   if (curBgm === next && !next.paused) return;
@@ -187,8 +193,10 @@ const reanchor = () => { touch.ox = touch.cx; touch.oy = touch.cy; touch.dx = to
 const toLocal = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
 const spellBtn = () => ({ x: W - 70, y: H - 92, r: 52 });
 cv.addEventListener('pointerdown', e => {
-  if (!S || S.over || S.paused) return;
+  if (!S || S.over) return;
   const [x, y] = toLocal(e), b = spellBtn();
+  if (S.userPause && x > W - 76 && y < 76) return togglePause();
+  if (S.paused || touch.id !== null) return; // 이미 조종 중이면 둘째 손가락은 무시한다
   if (Math.hypot(x - b.x, y - b.y) < b.r + 10 && S.charge >= S.chargeNeed) return castSpell(); // 덜 찼을 때는 그 자리에서도 이동
   if (x > W - 76 && y < 76) return togglePause();
   touch.id = e.pointerId; touch.cx = x; touch.cy = y; reanchor();
@@ -331,7 +339,7 @@ function quiz() {
   const r = Math.random(), mode = hasVoice() && !muted && r < 0.12 && !NO_LISTEN.has(w.en) ? 'listen' : r < 0.6 ? 'toKo' : 'toEn';
   const opts = shuffle([w, ...distractors(w)]), tier = TIERS[w.tier];
   const qText = mode === 'listen' ? '<span id="rp" style="cursor:pointer">🔊 <span style="font-size:.5em">듣고 뜻 고르기 (눌러서 다시 듣기)</span></span>' : mode === 'toKo' ? w.en : w.ko;
-  panel(`<div class="panel"><div class="tag">${revenge ? '🔁 리벤지 찬스! 맞히면 보상 2배<br>' : ''}LEVEL ${S.level}! 맞히면 강화 선택</div>
+  panel(`<div class="panel${revenge ? ' revp' : ''}">${revenge ? '<div class="revb">🔁 리벤지 찬스 · 보상 2배</div>' : ''}<div class="tag">LEVEL ${S.level}! 맞히면 강화 선택</div>
     <div class="tier" style="color:${tier.color};border-color:${tier.color}">${tier.name}${S.combo >= 2 ? ` · 🔥 ${S.combo}콤보` : ''}</div>
     <div class="q">${qText}</div>${optButtons(opts, mode === 'toEn')}
     <div class="bar"><i id="tb"></i></div><div id="fb"></div></div>`, true);
@@ -357,7 +365,7 @@ function quiz() {
       if (btns[i]) btns[i].classList.add('no');
       fb.style.color = '#ff9aa5';
       const gu = grit();
-      fb.innerHTML = `${i < 0 ? '타임 오버!' : '빗나갔다!'} <b>${w.en}</b> = ${w.ko}${opts[i] ? `<br><span style="color:#b9c3e6;font-size:.8em">내가 고른 건 ${opts[i].en} = ${opts[i].ko}</span>` : ''}<br><span style="color:#b9c3e6;font-size:.75em">${gu ? '💪 근성 강화: ' + gu.n : '강화 없음'} · 🔁 곧 리벤지 찬스! 맞히면 2배</span><br><button id="go" disabled style="margin-top:8px">계속</button>`;
+      fb.innerHTML = `${i < 0 ? '타임 오버!' : '빗나갔다!'} <b>${w.en}</b> = ${w.ko}${opts[i] ? `<br><span style="color:#b9c3e6;font-size:.8em">내가 고른 건 ${opts[i].en} = ${opts[i].ko}</span>` : ''}<br><span style="color:#b9c3e6;font-size:.75em">${gu ? '💪 근성 강화: ' + gu.n : '강화 없음'} · 🔁 곧 리벤지 찬스! 맞히면 2배</span><button id="go" class="wide" disabled>계속</button>`;
       const go = document.getElementById('go');
       setTimeout(() => { if (!go.isConnected) return; go.disabled = false; go.onclick = resume; onKey = k => { if (k === 'Enter') resume(); }; }, 900); // 정답을 읽을 시간
     }
@@ -433,11 +441,12 @@ function burst() { S.burstT = 0.35; for (const e of S.enemies) { const d = Math.
 function togglePause() {
   if (S.paused && !S.userPause) return;
   S.userPause = !S.userPause; S.paused = S.userPause; touch.id = null;
-  panel(S.userPause ? `<div class="panel"><h1>일시정지</h1><div class="opts col"><button id="pc">계속하기</button><button id="pm">소리 ${muted ? '켜기' : '끄기'}</button><button id="pq">그만두기</button></div></div>` : '');
+  panel(S.userPause ? `<div class="panel"><h1>일시정지</h1><div class="opts col"><button id="pc">계속하기</button><button id="pm">소리 ${muted ? '켜기' : '끄기'}</button><button id="pq" style="margin-top:22px">그만두기</button></div></div>` : '');
   if (!S.userPause) { onKey = null; return; }
   document.getElementById('pc').onclick = togglePause;
   document.getElementById('pm').onclick = toggleMute;
-  document.getElementById('pq').onclick = () => end(false, true);
+  const pq = document.getElementById('pq'); let sure = 0;
+  pq.onclick = () => { if (performance.now() - sure < 2500) return end(false, true); sure = performance.now(); pq.textContent = '정말 그만둘까? 한 번 더'; pq.classList.add('no'); };
   onKey = k => { if (k === 'Escape' || k.toLowerCase() === 'p') togglePause(); };
 }
 
@@ -475,7 +484,8 @@ function title() {
     <p>${TOUCH ? '<b>화면을 끌어서</b> 이동' : '<b>드래그</b> 또는 WASD로 이동'} · 공격은 자동<br>게이지가 차면 <b>⚡필살 주문</b>으로 쓸어버려</p>
     <div class="opts col" style="margin-top:10px">${COURSES.map((c, i) => `<button><b>${i + 1}</b>${c.name}<small>${COURSE_TAG[i]}${meta.hi && meta.hi[i] ? ` · 최고 ${num(meta.hi[i])}점` : ''}</small></button>`).join('')}</div>
     <div class="row"><button id="tb1">📖 도감<small>${seen}/${all} 발견</small></button><button id="tb2">🔁 리벤지<small>${wrongNote().length}개</small></button><button id="tb3" class="gold">💰 상점<small>${meta.gold} 골드</small></button></div>
-    <p style="font-size:.8em">${streakNow() ? `🔥 ${streakNow()}일 연속${meta.day === dayStr(0) ? '' : ' (오늘 한 판이면 유지)'} · ` : ''}정복한 단어 ${m}개 · <u id="snd" style="cursor:pointer">${muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'}</u></p>
+    <p>${streakNow() ? `🔥 ${streakNow()}일 연속${meta.day === dayStr(0) ? '' : ' (오늘 한 판이면 유지)'} · ` : ''}정복한 단어 ${m}개</p>
+    <button id="snd" class="mini">${muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'}</button>
     <p class="copy">© 2026 Gamjas</p></div>`);
   document.getElementById('snd').onclick = () => { toggleMute(); title(); };
   const NT = TIERS.length;
@@ -488,13 +498,15 @@ function title() {
 // 단어장. 마지막 탭은 오답 노트(틀린 단어 모음)이며, 그 단어만으로 복습 판을 시작할 수 있다.
 function wordbook(ti) {
   const NT = TIERS.length, note = ti === NT, words = note ? wrongNote() : TIERS[ti].words;
-  const row = w => { const s = stats[w.en]; return `<div class="${isMastered(w) ? 'm' : s && s.w > s.c ? 'x' : s ? '' : 'u'}" data-en="${w.en}"><b>${w.en}</b> ${s ? w.ko : '???'}${s ? ` <i>${note ? '놓침 ' + s.w : s.c + '/' + (s.c + s.w)}</i>` : ''}</div>`; };
+  const row = w => { const s = stats[w.en]; return `<div class="${isMastered(w) ? 'm' : s && s.w > s.c ? 'x' : s ? '' : 'u'}" data-en="${w.en}"><b>${isMastered(w) ? '★ ' : s && s.w > s.c ? '✗ ' : ''}${w.en}</b> ${s ? w.ko : '???'}${s ? ` <i>${note ? '놓침 ' + s.w : s.c + '/' + (s.c + s.w)}</i>` : ''}</div>`; };
   const seen = words.filter(w => stats[w.en]).length, won = words.filter(isMastered).length;
   panel(`<div class="panel wide"><div class="tabs">${TIERS.map((x, i) => `<button class="${i === ti ? 'on' : ''}" style="color:${x.color}">${x.name}</button>`).join('')}<button class="${note ? 'on' : ''}" style="color:#ff9aa5">리벤지</button><button>닫기</button></div>
     ${note ? '' : `<div class="prog"><i style="width:${seen / words.length * 100}%"></i><i class="w" style="width:${won / words.length * 100}%"></i><span>발견 ${seen} · 정복 ${won} / ${words.length}</span></div>`}
     <div class="book">${words.length ? words.map(row).join('') : '<p>갚아 줄 단어가 없다. 깔끔!</p>'}</div>
     <p>${note ? `아직 못 갚은 단어 ${words.length}개 · 한 번 맞히면 목록에서 사라진다` : '초록: 정복 · 빨강: 천적 · ???: 아직 못 만난 단어'} · 누르면 발음</p>
-    ${note && words.length >= 4 ? '<button id="rev">이 단어들로 리벤지 매치</button>' : ''}</div>`);
+    ${note ? (words.length >= 4 ? '<button id="rev" class="wide">이 단어들로 리벤지 매치</button>' : `<button class="wide" disabled>리벤지 매치는 4개부터 (지금 ${words.length}개)</button>`) : ''}
+    <button id="bk" class="wide">닫기</button></div>`);
+  document.getElementById('bk').onclick = title;
 
   const bs = [...ui.querySelectorAll('.tabs button')];
   bs.forEach((b, i) => b.onclick = () => i <= NT ? wordbook(i) : title());
@@ -877,7 +889,7 @@ function draw(now) {
     return;
   }
   const p = S.p, t = S.time;
-  const sh = Math.min(S.shake, 0.3) * 20, ar = S.arena, tx = ar ? ar.x : p.x, ty = ar ? (H > W ? clamp(p.y, ar.y - 150, ar.y + 150) : ar.y - 38) : p.y;
+  const sh = Math.min(S.shake, 0.3) * 20, ar = S.arena, tx = ar ? ar.x : p.x, ty = (ar ? (H > W ? clamp(p.y, ar.y - 150, ar.y + 150) : ar.y - 38) : p.y) + (S.paused && H > W && ui.className === 'low' ? H * 0.24 : 0);
   if (S.camX == null || Math.hypot(tx - S.camX, ty - S.camY) > 900) { S.camX = tx; S.camY = ty; }
   S.camX += (tx - S.camX) * (ar ? 0.1 : 0.35); S.camY += (ty - S.camY) * (ar ? 0.1 : 0.35);
   const cx = S.camX - W / 2 + (Math.random() - .5) * sh, cy = S.camY - H / 2 + (Math.random() - .5) * sh;
@@ -983,13 +995,14 @@ function draw(now) {
   g.fillStyle = 'rgba(5,8,20,.8)'; g.fillRect(0, 0, W, 72);
   const hw = Math.min(230, W * 0.38);
   g.fillStyle = '#40161c'; g.fillRect(10, 8, hw, 26); g.fillStyle = '#ff5c6f'; g.fillRect(10, 8, hw * Math.max(0, p.hp) / p.maxHp, 26);
-  g.font = F(18); g.fillStyle = '#fff'; g.fillText(`${Math.ceil(p.hp)} / ${p.maxHp}`, 10 + hw / 2, 22);
+  label(`${Math.ceil(p.hp)} / ${p.maxHp}`, 10 + hw / 2, 22, '#fff', F(18));
   g.font = F(28);
   const left = Math.max(0, GOAL - t);
   g.fillStyle = S.boss ? '#ff7b8a' : '#fff'; g.fillText(S.boss ? 'BOSS' : `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}`, W / 2 + 20, 22);
-  g.fillStyle = '#dfe6ff'; g.fillText('⏸', W - 32, 24);
+  g.fillStyle = 'rgba(255,255,255,.14)'; g.beginPath(); g.arc(W - 36, 36, 24, 0, 7); g.fill();
+  g.fillStyle = '#eef2ff'; g.fillRect(W - 44, 26, 6, 20); g.fillRect(W - 34, 26, 6, 20);
   g.font = F(19); g.textAlign = 'left'; g.fillStyle = '#ffd75e'; g.fillText(`Lv.${S.level}`, 10, 54); g.fillStyle = '#fff'; g.fillText(`★ ${num(S.score)}`, 78, 54);
-  g.textAlign = 'right'; g.fillStyle = '#dfe6ff'; g.fillText(`${S.combo >= 2 ? '🔥' + S.combo + '콤보  ' : ''}명중 ${S.right}/${S.right + S.wrong}${W > 700 ? '  처치 ' + S.kills : ''}${muted ? ' 🔇' : ''}`, W - 12, 54);
+  g.textAlign = 'right'; g.fillStyle = '#dfe6ff'; g.fillText(`${S.combo >= 2 ? '🔥' + S.combo + '콤보  ' : ''}명중 ${S.right}/${S.right + S.wrong}${W > 700 ? '  처치 ' + S.kills : ''}${muted ? ' 🔇' : ''}`, W - 70, 54); // 오른쪽 끝은 일시정지 버튼 자리
   g.fillStyle = '#1c2748'; g.fillRect(0, 72, W, 8); g.fillStyle = '#5ee0ff'; g.fillRect(0, 72, W * Math.min(1, S.xp / S.need), 8);
   g.textAlign = 'center';
   if (S.boss) { // 보스 체력
@@ -1034,7 +1047,7 @@ function loop(now) {
   requestAnimationFrame(loop);
 }
 layout();
-loading.then(() => { title(); requestAnimationFrame(loop); });
+loading.then(() => { title(); rotateGuard(); requestAnimationFrame(loop); });
 
 // ---------- 자동 플레이 테스트 (콘솔에서 __sim(정답률, 코스) 호출) ----------
 // 화면 없이 한 판을 끝까지 돌려 난이도와 출제 분포를 확인한다. 실제 플레이와 같은 update/applyAnswer를 쓰고, 학습 기록과 골드는 건드리지 않는다.

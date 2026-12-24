@@ -9,8 +9,8 @@
 | sprites/bat.png | generate_image 640² | purple bat made of folded torn paper pages, red glowing eyes | 32 | pixelize 64, remove_bg |
 | sprites/golem.png | generate_image 640² | bulky golem built from stacked old leather books, orange glowing eyes | 33 | pixelize 64, remove_bg |
 | sprites/boss.png | generate_image 640² | giant cursed grimoire book with a single huge red eye, purple aura, chains | 34 | pixelize 96, remove_bg |
-| backgrounds/ws_ground.png | generate_image 1024×576 | top-down ancient magic library stone floor, navy/teal flagstones, glowing runes, moss (dpxl 0.6) | 21 | 없음 |
-| backgrounds/ws_title.png | generate_image 1024×576 | dpxl diorama of a magic library hall at night, wizard student facing ink monsters | 41 | 없음 |
+| backgrounds/ws_ground.webp | generate_image 1024×576 | top-down ancient magic library stone floor, navy/teal flagstones, glowing runes, moss (dpxl 0.6) | 21 | 없음 |
+| backgrounds/ws_title.webp | generate_image 1024×576 | dpxl diorama of a magic library hall at night, wizard student facing ink monsters | 41 | 없음 |
 | bgm/bgm_battle.mp3 | music 80초, 140bpm, A minor | energetic 16-bit chiptune battle theme, adventurous fantasy | 314068609 | ffmpeg mp3 128k |
 | sprites/bull.png | generate_image 640² | 잉크로 된 황소 보스(첫 보스) | 51 | pixelize 96, remove_bg |
 | sprites/owl.png | generate_image 640² | 부엉이 사서 보스(두 번째 보스) | 52 | pixelize 96, remove_bg |
@@ -27,3 +27,4 @@ bull·owl·imp·chest와 효과음의 정확한 프롬프트 문구는 기록해
 - Black Han Sans, Noto Sans KR(500/700/900) — Google Fonts에서 받은 woff2 조각 212개 + fonts.css. 둘 다 SIL Open Font License 1.1.
 - 다시 받을 때: Google Fonts css2 주소(family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900)의 woff2를 모두 받아 fonts.css의 주소를 파일명으로 바꾼다.
 - 서체 라이선스 전문: assets/fonts/OFL-BlackHanSans.txt, OFL-NotoSansKR.txt (google/fonts 저장소의 OFL.txt 그대로). 전체 저작권 표기는 루트의 LICENSE.
+- 배경 두 장은 내려받는 크기를 줄이려고 WebP(품질 84)로 바꿔 넣었다(PNG 1.8MB → 91KB). 원본 PNG는 git 기록에 있다.
