@@ -88,13 +88,13 @@ const VOL = { shoot: .16, kill: .32, gem: .3, hurt: .7, correct: .8, levelup: .6
 Object.keys(SYN).forEach(n => { const a = new Audio(); a.preload = 'auto'; a.addEventListener('canplaythrough', () => { snd[n] = a; }, { once: true }); a.src = `assets/sfx/sfx_${n}.mp3`; });
 // 필살 주문 외침(단계 1~3). 파일이 없으면 소리 없이 넘어간다.
 const shouts = [1, 2, 3].map(i => { const a = new Audio(`assets/voice/shout_${i}.mp3`); a.preload = 'auto'; return a; });
-function shout(lv) { if (muted || (S && S.bot)) return; const a = shouts[lv - 1].cloneNode(); a.volume = 1; a.play().catch(() => {}); }
+function shout(lv) { if (muted || (S && S.bot)) return; const a = shouts[lv - 1].cloneNode(); a.volume = 1; heard(a.play()); }
 function sfx(n, gap = 0) {
   if (muted || (S && S.bot)) return;
   const now = performance.now();
   if (gap && now - (lastPlay[n] || 0) < gap) return;
   lastPlay[n] = now;
-  if (snd[n]) { const a = snd[n].cloneNode(); a.volume = VOL[n] || .8; a.play().catch(() => {}); return; }
+  if (snd[n]) { const a = snd[n].cloneNode(); a.volume = VOL[n] || .8; heard(a.play()); return; }
   try {
     actx = actx || new AudioContext();
     const [type, f0, f1, d, v] = SYN[n], o = actx.createOscillator(), ga = actx.createGain(), t = actx.currentTime;
@@ -110,20 +110,40 @@ function music(k) {
   if (curBgm === next && !next.paused) return;
   Object.values(bgm).forEach(a => a && a !== next && a.pause());
   curBgm = next;
-  if (next && !muted && !(S && S.bot)) next.play().catch(() => {});
+  if (next && !muted && !(S && S.bot)) heard(next.play());
 }
-function toggleMute() { muted = !muted; if (curBgm) muted ? curBgm.pause() : curBgm.play().catch(() => {}); const b = document.getElementById('pm'); if (b) b.textContent = '소리 ' + (muted ? '켜기' : '끄기'); const t = document.getElementById('snd'); if (t) t.textContent = muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'; }
-let enVoice = null;
-const findVoice = () => { try { const vs = speechSynthesis.getVoices(); enVoice = vs.find(v => v.lang === 'en-US') || vs.find(v => v.lang.startsWith('en')) || null; } catch (e) {} };
+function toggleMute() { muted = !muted; if (!muted) listenOff = false; if (curBgm) muted ? curBgm.pause() : curBgm.play().catch(() => {}); const b = document.getElementById('pm'); if (b) b.textContent = '소리 ' + (muted ? '켜기' : '끄기'); const t = document.getElementById('snd'); if (t) t.textContent = muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'; }
+// ---------- 영어 음성 ----------
+// 기기에 깔린 목소리 가운데 사람 말소리에 가까운 것을 고른다. 장난용 목소리(로봇, 속삭임, 노래 등)는 쓰지 않는다.
+const VOICE_BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|junior|organ|pipe|princess|ralph|superstar|trinoids|whisper|wobble|zarvox|fred|kathy|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|novelty|espeak/i;
+const VOICE_GOOD = [/google us english/i, /samantha/i, /\b(ava|allison|evan|nicky|zoe)\b/i, /\b(aria|jenny|guy|michelle)\b/i, /\bzira\b/i, /google uk english female/i, /\b(daniel|karen|moira|tessa)\b/i, /\bdavid\b|\bmark\b/i];
+let enVoice = null, voiceOK = false, listenOff = false; // voiceOK: 이 기기에서 말하기가 실제로 시작된 적이 있다 / listenOff: 플레이어가 "안 들려"를 눌렀다
+const voiceScore = v => {
+  const lang = (v.lang || '').replace('_', '-').toLowerCase(), i = VOICE_GOOD.findIndex(r => r.test(v.name));
+  if (!lang.startsWith('en') || VOICE_BAD.test(v.name)) return -1;
+  return (lang === 'en-us' ? 100 : lang === 'en-gb' ? 60 : 30) + (i >= 0 ? 80 - i * 8 : 0) + (/natural|enhanced|premium|neural|online/i.test(v.name) ? 20 : 0);
+};
+const findVoice = () => { try { const vs = speechSynthesis.getVoices().map(v => [voiceScore(v), v]).filter(q => q[0] >= 0).sort((x, y) => y[0] - x[0]); enVoice = vs.length ? vs[0][1] : null; } catch (e) { enVoice = null; } };
 try { findVoice(); speechSynthesis.addEventListener('voiceschanged', findVoice); } catch (e) {}
-addEventListener('pointerdown', () => { try { speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch (e) {} }, { once: true }); // iOS: 첫 터치에서 말하기 잠금을 푼다
-const hasVoice = () => !!enVoice;
-function speak(text) {
-  if (muted) return;
+// 첫 터치에서 소리 없는 한 마디를 해 본다: iOS의 말하기 잠금이 풀리고, 말하기가 실제로 되는 기기인지도 알 수 있다
+addEventListener('pointerdown', () => { try { const u = new SpeechSynthesisUtterance('a'); u.lang = 'en-US'; u.volume = 0; if (enVoice) u.voice = enVoice; u.onstart = u.onend = () => { voiceOK = true; }; speechSynthesis.speak(u); } catch (e) {} }, { once: true });
+let audioOK = false; // 효과음이나 음악이 실제로 재생된 적이 있다(브라우저가 소리를 막고 있지 않다)
+const heard = p => { if (p && p.then) p.then(() => { audioOK = true; }, () => {}); };
+// 듣기 문제를 내도 되는가: 소리를 껐거나, 목소리가 없거나, 소리가 재생된 적이 없거나, "안 들려"를 눌렀으면 내지 않는다
+const canListen = () => !muted && !listenOff && !!enVoice && voiceOK && audioOK && !document.hidden;
+// 말하기. 1.5초 안에 시작되지 않거나 오류가 나면 fail을 부른다. again을 주면 다 읽은 뒤 잠깐 쉬고 한 번 더 읽는다(again()이 참일 때만).
+let speakSeq = 0;
+function speak(text, fail, again) {
+  if (muted) return fail && fail();
+  const seq = ++speakSeq;
   try {
-    const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.9; if (enVoice) u.voice = enVoice;
-    speechSynthesis.cancel(); setTimeout(() => { try { speechSynthesis.speak(u); } catch (e) {} }, 50); // cancel 직후의 speak는 씹힐 수 있다
-  } catch (e) {}
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.85; u.pitch = 1; u.volume = 1; if (enVoice) u.voice = enVoice;
+    let started = false; const bad = () => { if (!started) { started = true; voiceOK = false; fail && fail(); } };
+    u.onstart = () => { started = true; voiceOK = true; };
+    if (again) u.onend = () => setTimeout(() => { if (seq === speakSeq && again()) speak(text); }, 700); u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') bad(); };
+    speechSynthesis.cancel(); setTimeout(() => { try { speechSynthesis.speak(u); } catch (e) { bad(); } }, 50); // cancel 직후의 speak는 씹힐 수 있다
+    setTimeout(bad, 1500);
+  } catch (e) { fail && fail(); }
 }
 // 소리만으로는 가릴 수 없거나 읽는 법이 둘인 단어: 듣기 문제로 내지 않는다
 const NO_LISTEN = new Set('principal principle desert dessert wound bow tear lead record refuse produce suspect live read wind close present object minute'.split(' '));
@@ -375,15 +395,18 @@ const optButtons = (opts, toEn) => `<div class="opts">${opts.map((o, i) => `<but
 function quiz() {
   S.paused = true;
   const w = pickWord(), revenge = S.revenge, limit = S.qn <= 1 ? 15 : 10; // 첫 문제는 여유 있게
-  const r = Math.random(), mode = hasVoice() && !muted && r < 0.12 && !NO_LISTEN.has(w.en) ? 'listen' : r < 0.6 ? 'toKo' : 'toEn';
+  const r = Math.random(), mode = canListen() && r < 0.12 && !NO_LISTEN.has(w.en) ? 'listen' : r < 0.6 ? 'toKo' : 'toEn';
   const opts = shuffle([w, ...distractors(w)]), tier = TIERS[w.tier];
-  const qText = mode === 'listen' ? '<span id="rp" style="cursor:pointer">🔊 <span style="font-size:.5em">듣고 뜻 고르기 (눌러서 다시 듣기)</span></span>' : mode === 'toKo' ? w.en : w.ko;
+  const qText = mode === 'listen' ? '<span id="rp" style="cursor:pointer">🔊 <span style="font-size:.5em">두 번 들려준다 · 뜻 고르기 (눌러서 다시 듣기)</span></span><button id="nh" class="mini" style="display:block;margin:8px auto 0">🔇 안 들려 · 글자로 보기</button>' : mode === 'toKo' ? w.en : w.ko;
   panel(`<div class="panel${revenge ? ' revp' : ''}">${revenge ? '<div class="revb">🔁 리벤지 찬스 · 보상 2배</div>' : ''}<div class="tag">LEVEL ${S.level}! 맞히면 강화 선택</div>
     <div class="tier" style="color:${tier.color};border-color:${tier.color}">${tier.name}${S.combo >= 2 ? ` · 🔥 ${S.combo}콤보` : ''}</div>
     <div class="q">${qText}</div>${optButtons(opts, mode === 'toEn')}
     <div class="bar"><i id="tb"></i></div><div id="fb"></div></div>`, true);
-  if (mode !== 'toEn') speak(w.en);
-  const rp = document.getElementById('rp'); if (rp) rp.onclick = () => speak(w.en);
+  // 듣기 문제인데 소리가 안 나오면(말하기 실패, 또는 플레이어가 '안 들려'를 누름) 단어를 글자로 보여 준다
+  const reveal = () => { const q = ui.querySelector('.q'); if (q && document.getElementById('rp')) q.textContent = w.en; };
+  const twice = () => !done && !S.over && !!document.getElementById('rp'); // 듣기 문제는 두 번 읽어 준다
+  if (mode === 'listen') { speak(w.en, reveal, twice); document.getElementById('rp').onclick = () => speak(w.en, reveal, twice); document.getElementById('nh').onclick = () => { listenOff = true; reveal(); }; }
+  else if (mode === 'toKo') speak(w.en);
   const btns = [...ui.querySelectorAll('.opts button')], tb = document.getElementById('tb'), t0 = qnow();
   let done = false;
   const choose = i => {
@@ -410,7 +433,7 @@ function quiz() {
     }
   };
   btns.forEach((b, i) => b.onclick = () => choose(i));
-  onKey = k => { if (k >= '1' && k <= '4') choose(+k - 1); else if (k.toLowerCase() === 'r' && mode === 'listen') speak(w.en); };
+  onKey = k => { if (k >= '1' && k <= '4') choose(+k - 1); else if (k.toLowerCase() === 'r' && mode === 'listen') speak(w.en, null, twice); };
   clearInterval(quizTimer);
   quizTimer = setInterval(() => {
     const left = 1 - (qnow() - t0) / 1000 / limit;
