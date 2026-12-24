@@ -153,7 +153,7 @@ nutrient:영양소
 obligation:의무
 organism:유기체
 particle:입자
-peasant:소작농
+peasant:농민
 philosophy:철학
 physician:내과 의사
 predator:포식자
@@ -163,7 +163,7 @@ punishment:처벌
 radiation:방사선
 recession:불경기
 refugee:난민
-revenue:수익
+revenue:매출
 ritual:의례
 scarcity:희소성
 sculpture:조각품
@@ -193,7 +193,6 @@ courtesy:예의
 criminal:범죄자
 cuisine:요리
 curriculum:교육과정
-deadline:마감 기한
 defect:결함
 departure:출발
 deposit:예금
@@ -201,7 +200,6 @@ descendant:후손
 diagnosis:진단
 dialect:방언
 diplomat:외교관
-dormitory:기숙사
 ecosystem:생태계
 epidemic:유행병
 equation:방정식
@@ -212,7 +210,6 @@ flaw:결점
 formula:공식
 fraction:분수
 friction:마찰
-geography:지리학
 geometry:기하학
 hardship:고난
 hemisphere:반구
@@ -221,7 +218,6 @@ hygiene:위생
 infrastructure:기반 시설
 inquiry:문의
 interval:간격
-journalist:기자
 jury:배심원단
 lawsuit:소송
 legislation:입법
@@ -249,17 +245,14 @@ recipient:수령인
 remedy:치료법
 republic:공화국
 reservoir:저수지
-sibling:형제자매
 sphere:공 모양
 stereotype:고정관념
 surplus:잉여
 tenant:세입자
 terrain:지형
-thermometer:온도계
 transaction:거래
 treaty:조약
 tuition:수업료
-vaccine:예방 주사
 vapor:증기
 vegetation:초목
 vessel:선박
@@ -430,13 +423,11 @@ thus:따라서
 virtually:사실상
 beforehand:미리
 namely:즉
-instantly:즉시
 abruptly:돌연히
 regardless:상관없이
 utterly:완전히
 fairly:꽤
 subsequently:그 후에
-overseas:해외로
 steadily:꾸준히
 temporarily:일시적으로
 primarily:주로
@@ -459,3 +450,12 @@ migration:이주
 decay:부패
 innovation:혁신
 intimate:친밀한
+clarify:명확히 하다
+cite:인용하다
+omit:생략하다
+verify:검증하다
+soar:치솟다
+hazardous:위험한
+setback:차질
+drawback:단점
+collision:충돌

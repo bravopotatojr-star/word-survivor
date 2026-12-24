@@ -14,7 +14,7 @@ clean:형/동:청소하다;청결한
 climb:동/명:등반하다;기어오르다
 country:명:시골;국가
 culture:명:교양;문명
-decide:동:정하다;판정하다
+decide:동:정하다;결심하다
 different:형:여러 가지의;색다른
 difficult:형:힘든;까다로운
 early:부/형:이른;초기의
@@ -45,9 +45,9 @@ practice:동/명:연습;관행
 problem:명:골칫거리;난제
 quiet:형:고요한;말이 없는
 remember:동:기억해 내다;잊지 않다
-science:명:학문;자연 과학
+science:명:자연 과학;과학 지식
 season:명/동:철;양념하다
-special:형:특수한;전문의
+special:형:특수한;각별한
 strong:형:튼튼한;진한
 subject:명:주제;주어
 travel:동/명:여행;이동하다
@@ -55,7 +55,7 @@ understand:동:알다;알아듣다
 vacation:명:휴가;휴일
 visit:동/명:방문;찾아가다
 weather:명/동:기상;견뎌 내다
-weekend:명:주말 휴가;토요일과 일요일
+weekend:명:토요일과 일요일
 wonderful:형:멋진;놀라운
 worry:동/명:걱정;괴롭히다
 accept:동:수락하다;인정하다
@@ -63,7 +63,7 @@ advice:명:충고;권고
 allow:동:허용하다;~하게 두다
 ancient:형:아주 오래된;옛날의
 appear:동:~인 것 같다;등장하다
-avoid:동:회피하다;막다
+avoid:동:회피하다;삼가다
 behavior:명:태도;품행
 benefit:명/동:혜택;이익을 얻다
 celebrate:동:기념하다;경축하다
@@ -88,7 +88,7 @@ explain:동:해명하다;밝히다
 express:동/형:급행의;나타내다
 fail:동:낙제하다;~하지 못하다
 foreign:형:외래의;낯선
-government:명:정치;행정
+government:명:정권;행정
 habit:명:버릇;관습
 improve:동:향상시키다;나아지다
 increase:동/명:증가;늘리다
@@ -220,7 +220,7 @@ contest:명/동:경쟁;겨루다
 corner:명:구석;모서리
 cost:명/동:비용이 들다;대가
 couple:명:부부;두어 개
-cousin:명:친척;사촌 형제
+cousin:명:사촌 형제;사촌 자매
 customer:명:손님;단골
 danger:명:위험 요소;위협
 death:명:사망;종말
@@ -271,12 +271,12 @@ honesty:명:솔직함;성실
 hospital:명:의원;진료소
 human:명/형:인간의;사람
 idea:명:발상;의견
-island:명:고립된 곳;안전지대
+island:명:고립된 곳;외딴 곳
 job:명:일;직업
 journey:명:여행;여행길
 joy:명:즐거움;환희
-kingdom:명:영역;분야
-lake:명:호;호반
+kingdom:명:왕정;동식물의 계
+lake:명:호;못
 law:명:법률;법칙
 leader:명:대표;선두
 level:명/형:단계;평평한
@@ -300,7 +300,7 @@ palace:명:궁;대저택
 peace:명:평온;화해
 period:명:시대;마침표
 person:명:인물;개인
-planet:명:지구;천체
+planet:명:천체
 plant:명/동:공장;심다
 pleasure:명:기쁨;즐거운 일
 poem:명:운문;시 작품
@@ -316,7 +316,7 @@ scene:명:현장;풍경
 score:명/동:득점하다;악보
 secret:명/형:비밀의;비결
 shape:명/동:형태;만들다
-sight:명:광경;시야
+sight:명:시력;시야
 sign:명/동:서명하다;징후
 skill:명:기술;능력
 soldier:명:병사;전사
@@ -366,7 +366,7 @@ bowl:명:사발;한 그릇
 blanket:명:이불;뒤덮은 것
 coin:명/동:주화;만들어 내다
 pocket:명/형:호주머니;소형의
-roof:명:옥상;거처
+roof:명:옥상;덮개
 stone:명:돌멩이;보석
 sand:명:모래사장;모래알
 soil:명:토양;땅
@@ -380,8 +380,8 @@ tail:명:끝부분;뒷면
 seed:명:종자;근원
 root:명:근원;기원
 leaf:명:나뭇잎;한 장
-grass:명:풀;초원
-vegetable:명:야채;식물
+grass:명:잔디;초원
+vegetable:명:야채;채소류
 meat:명:육류;살코기
 flour:명:가루;곡물 가루
 recipe:명:요리법;비결
@@ -393,12 +393,12 @@ stamp:명/동:도장;짓밟다
 magazine:명:정기 간행물;주간지
 newspaper:명:신문지;신문사
 passenger:명:탑승객;여객
-pilot:명:비행사;안내인
+pilot:명:비행사
 nurse:명/동:간호하다;돌보다
 lawyer:명:법률가;변호인
 scientist:명:과학 연구자;학자
 president:명:회장;총장
-teenager:명:청소년;10대 소년
+teenager:명:청소년;10대
 classmate:명:급우;동급생
 stadium:명:운동장;구장
 theater:명:영화관;연극
@@ -572,7 +572,7 @@ chase:동/명:쫓다;추격
 crash:동/명:충돌;추락하다
 graduate:동/명:졸업생;학위를 받다
 manage:동:해내다;경영하다
-memorize:동:외우다;기억하다
+memorize:동:외우다;암기해 두다
 nod:동/명:고개를 끄덕이다;끄덕임
 pack:동/명:꾸러미;싸다
 publish:동:발행하다;발표하다
@@ -618,7 +618,7 @@ dangerous:형:위태로운;험한
 dead:형:생명이 없는;작동하지 않는
 deaf:형:귀먹은;들으려 하지 않는
 deep:형/부:깊이;짙은
-delicious:형:맛좋은;향긋한
+delicious:형:맛좋은;아주 맛있는
 dirty:형:불결한;비열한
 dry:형/동:건조한;말리다
 dull:형:지루한;무딘
@@ -669,7 +669,7 @@ shy:형:부끄러워하는;내성적인
 silent:형:조용한;말없는
 simple:형:간단한;소박한
 single:형:독신의;1인용의
-sleepy:형:졸음이 오는;조용한
+sleepy:형:졸음이 오는;활기 없는
 smart:형:영리한;말쑥한
 smooth:형:순조로운;부드러운
 soft:형:푹신한;온화한
@@ -724,7 +724,7 @@ successful:형:성공한;출세한
 wooden:형:목재의;뻣뻣한
 golden:형:금으로 된;귀중한
 upset:형/동:화가 난;뒤엎다
-abroad:부:외국에서;널리
+abroad:부:외국에서;외국으로
 almost:부:거의 다;하마터면
 anyway:부:아무튼;그래도
 carefully:부:조심스럽게;신중히
@@ -786,3 +786,10 @@ highly:부:높이;대단히
 deeply:부:몹시;매우
 fully:부:충분히;완벽하게
 partly:부:일부는;어느 정도
+biology:명:생물학 분야
+galaxy:명:은하계;은하수
+telescope:명/동:망원 렌즈;압축하다
+anniversary:명:주년;기념제
+jealous:형:시기하는;선망하는
+journalist:명:언론인;신문 기자
+geography:명:지리;지형

@@ -1382,7 +1382,7 @@ function update(dt) {
 
   S.lvCd -= dt;
   if (S.xp >= S.need && S.lvCd <= 0 && !S.paused && !S.over && !S.won && !S.warn && !S.boss) { // 보스전과 예고 중에는 미룬다
-    S.xp -= S.need; S.lvCd = S.time < 120 ? 11 : 8; // 초반에는 퀴즈가 덜 끼어든다 S.level++; const lq = Math.min(S.level, 15); S.need = Math.round(6 + S.level * 6 + lq * lq * 0.45); sfx('levelup');
+    S.xp -= S.need; S.lvCd = S.time < 120 ? 11 : 8; /* 초반에는 퀴즈가 덜 끼어든다 */ S.level++; const lq = Math.min(S.level, 15); S.need = Math.round(6 + S.level * 6 + lq * lq * 0.45); sfx('levelup');
     burst(); S.texts.push({ hud: true, y: H * 0.36, t: 0.9, s: 'LEVEL UP!', c: '#ffd75e', big: true });
     if (S.xp >= S.need) S.lvCd = 6; // 밀린 레벨업은 빨리 이어서
     if (S.autoQuiz) S.autoQuiz('level'); else S.quizIn = 0.4; // 충격파가 터지는 걸 보고 나서 문제가 뜬다

@@ -316,7 +316,7 @@ scene:장면
 score:점수
 secret:비밀
 shape:모양
-sight:시력
+sight:광경
 sign:표지판
 skill:솜씨
 soldier:군인
@@ -380,7 +380,7 @@ tail:꼬리
 seed:씨앗
 root:뿌리
 leaf:잎
-grass:잔디
+grass:풀
 vegetable:채소
 meat:고기
 flour:밀가루
@@ -480,7 +480,7 @@ hide:숨다
 hold:잡다
 hunt:사냥하다
 hurry:서두르다
-hurt:다치다
+hurt:다치게 하다
 join:가입하다
 keep:지키다
 knock:두드리다
@@ -693,7 +693,7 @@ wet:젖은
 wide:넓은
 wild:야생의
 wise:현명한
-worth:가치 있는
+worth:~의 가치가 있는
 wrong:틀린
 lovely:사랑스러운
 national:국가의
@@ -786,3 +786,10 @@ highly:매우
 deeply:깊이
 fully:완전히
 partly:부분적으로
+biology:생물학
+galaxy:은하
+telescope:망원경
+anniversary:기념일
+jealous:질투하는
+journalist:기자
+geography:지리학

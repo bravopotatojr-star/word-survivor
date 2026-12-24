@@ -4,7 +4,7 @@ adversity:명:고난;불운
 aesthetic:형/명:심미적인;미학
 affirm:동:확언하다;지지하다
 aggregate:명/형:합계;총계의
-alienate:동:멀어지게 하다;양도하다
+alienate:동:멀어지게 하다;등 돌리게 하다
 allocate:동:배분하다;배정하다
 ambiguous:형:애매한;불분명한
 amplify:동:확대하다;부연하다
@@ -93,7 +93,7 @@ notion:명:생각;관념
 nurture:동/명:기르다;양육
 obscure:형/동:잘 알려지지 않은;가리다
 obsolete:형:구식의;한물간
-paradox:명:모순;역설적인 사람
+paradox:명:모순;역설적 상황
 persist:동:고집하다;계속되다
 plausible:형:타당한 것 같은;말솜씨 좋은
 pragmatic:형:실제적인;현실적인
@@ -150,7 +150,6 @@ clarity:명:명확성;맑음
 coalition:명:연립 정부;동맹
 coercion:명:강제;위압
 cognition:명:인식;지각
-collision:명:부딪침;대립
 complacency:명:안주;자기도취
 compulsion:명:강요;충동
 conception:명:개념;임신
@@ -173,7 +172,6 @@ disposition:명:기질;배치
 disparity:명:차이;불균형
 dissent:명/동:이의;반대하다
 distraction:명:기분 전환;방해물
-drawback:명:단점;문제점
 enlightenment:명:깨우침;계몽주의
 entity:명:독립체;존재
 equilibrium:명:균형;마음의 평정
@@ -205,7 +203,7 @@ irrigation:명:물 대기;농업용수 공급
 jurisdiction:명:사법권;관할 구역
 legacy:명:물려받은 것;과거의 잔재
 liability:명:부채;불리한 점
-literacy:명:읽고 쓰는 능력;지식
+literacy:명:읽고 쓰는 능력;활용 능력
 longevity:명:오래 삶;수명
 malnutrition:명:영양 부족;영양 불량
 metabolism:명:물질대사;대사 작용
@@ -224,7 +222,7 @@ paradigm:명:전형적 예;사고방식
 parasite:명:기생 동물;빌붙는 사람
 peril:명:위험;위태로움
 plight:명:역경;궁지
-predecessor:명:전임자의 것;이전 모델
+predecessor:명:이전 것;이전 모델
 prestige:명:명성;명망
 proficiency:명:능숙함;실력
 propaganda:명:선전 활동;허위 선전
@@ -244,7 +242,6 @@ rigor:명:엄밀함;혹독함
 scope:명:여지;기회
 sediment:명:침전물;앙금
 sentiment:명:감정;감상
-setback:명:좌절;후퇴
 shortcoming:명:결점;부족한 점
 solidarity:명:결속;단결
 solitude:명:외로움;혼자 있음
@@ -288,8 +285,6 @@ bestow:동:주다;부여하다
 bolster:동/명:강화하다;받침대
 breach:동/명:어기다;위반
 circulate:동:퍼지다;유포하다
-cite:동:언급하다;예로 들다
-clarify:동:분명하게 하다;해명하다
 commence:동:시작하다;시작되다
 compile:동:엮다;수집하다
 compress:동:압박하다;요약하다
@@ -322,7 +317,6 @@ endorse:동:지지하다;보증하다
 enrich:동:부유하게 하다;질을 높이다
 envision:동:상상하다;구상하다
 evade:동:피하다;빠져나가다
-excel:동:능가하다;탁월하다
 exemplify:동:전형적인 예가 되다;예를 들다
 expel:동:퇴학시키다;배출하다
 fabricate:동:조작하다;제작하다
@@ -348,7 +342,6 @@ mitigate:동:완화하다;누그러뜨리다
 mobilize:동:결집하다;조직하다
 negate:동:부정하다;취소하다
 offset:동/명:벌충하다;상쇄하는 것
-omit:동:빠뜨리다;빼다
 originate:동:유래하다;시작하다
 outweigh:동:~보다 크다;능가하다
 oversee:동:관리하다;감시하다
@@ -372,7 +365,6 @@ reside:동:살다;존재하다
 retrieve:동:회수하다;검색하다
 segregate:동:차별하다;격리하다
 simulate:동:가장하다;흉내 내다
-soar:동:급증하다;높이 날다
 speculate:동:짐작하다;투기하다
 stabilize:동:안정되다;고정하다
 subside:동:진정되다;내려앉다
@@ -385,7 +377,6 @@ thrive:동:잘 자라다;번영하다
 transcend:동:넘어서다;능가하다
 undertake:동:착수하다;약속하다
 uphold:동:유지하다;옹호하다
-verify:동:확인하다;입증하다
 withstand:동:견뎌 내다;저항하다
 abrupt:형:퉁명스러운;가파른
 adjacent:형:가까운;이웃한
@@ -422,7 +413,6 @@ extrinsic:형:외적인;외부의
 feeble:형:허약한;미약한
 formidable:형:가공할;굉장한
 frugal:형:절약하는;소박한
-hazardous:형:위태로운;유해한
 heterogeneous:형:여러 종류의;잡다한
 homogeneous:형:균질의;같은 종류의
 hypothetical:형:가설의;가정의

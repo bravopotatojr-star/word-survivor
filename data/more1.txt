@@ -145,7 +145,7 @@ beg:동:구걸하다;빌다
 bend:동/명:굽히다;굽은 곳
 bet:명/동:돈을 걸다;확신하다
 blame:동/명:탓하다;책임
-bless:동:은총을 내리다;감사하다
+bless:동:은총을 내리다;신성하게 하다
 bold:형:용감한;굵은
 bond:명/동:결속;채권
 border:명/동:경계;접하다
@@ -435,14 +435,14 @@ personality:명:성격;유명인
 persuade:동:납득시키다;구슬리다
 physical:형:육체의;물리적인
 pile:명/동:쌓아 올리다;많음
-plain:형/명:평범한;평원
+plain:형/명:평원;분명한
 poison:명/동:독약;독살하다
 policy:명:방침;보험 증권
 polish:동/명:다듬다;광택제
 political:형:정치의;정략적인
 portion:명:부분;1인분
 portrait:명:인물 사진;묘사
-possess:동:가지다;지배하다
+possess:동:가지다;사로잡다
 postpone:동:미루다;늦추다
 poverty:명:빈곤;결핍
 precious:형:귀중한;값비싼
@@ -564,7 +564,7 @@ sort:명/동:유형;분류하다
 soul:명:넋;사람
 spare:형/동:예비의;아끼다
 species:명:종;종류
-specific:형:특정한;구체적인
+specific:형:특정한;명확한
 split:동/명:나누다;분열
 spoil:동:망치다;버릇없게 만들다
 stable:형/명:안정적인;마구간
@@ -593,7 +593,7 @@ sum:명/동:총액;요약하다
 summary:명:개요;요점
 superior:형/명:우수한;상사
 suppose:동:생각하다;추측하다
-surgery:명:외과;진료실
+surgery:명:외과;수술실
 surround:동:에워싸다;포위하다
 survey:명/동:조사;살피다
 suspect:명/동:의심하다;짐작하다
@@ -688,7 +688,7 @@ appropriate:형/동:알맞은;도용하다
 conduct:동/명:지휘하다;행동
 demonstrate:동:보여주다;시위하다
 interpret:동:통역하다;이해하다
-empire:명:왕국;거대 조직
+empire:명:제정;거대 기업
 infection:명:전염병;전염
 bacteria:명:미생물;병균
 cell:명:감방;휴대전화
@@ -703,7 +703,7 @@ insert:동/명:끼워 넣다;삽입물
 migrate:동:이동하다;철새가 이동하다
 propose:동:제안하다;청혼하다
 classic:형/명:일류의;명작
-concrete:형/명:실체가 있는;콘크리트
+concrete:형/명:구체적인;콘크리트
 elderly:형:나이 든;연세 드신
 polar:형:북극의;정반대의
 royal:형:국왕의;당당한
@@ -711,12 +711,15 @@ virtual:형:사실상의;실질적인
 alike:부/형:비슷하게;비슷한
 afterward:부:그 후에;뒤에
 collaborate:동:협력하다;함께 일하다
-galaxy:명:은하계;은하수
-anniversary:명:주년;기념제
 ripe:형:여문;적절한 때가 된
 gloomy:형:어두운;비관적인
 elegant:형:품위 있는;멋진
 wealthy:형:재산이 많은;풍부한
-jealous:형:시기하는;선망하는
-telescope:명/동:망원 렌즈;압축하다
-biology:명:생명 활동;생물학 분야
+dormitory:명:공동 침실;학생 숙소
+deadline:명:마감;기한
+sibling:명:형제;자매
+thermometer:명:체온계;척도
+vaccine:명:접종약;면역 주사
+overseas:부/형:외국으로;해외의
+instantly:부:즉각;곧바로
+excel:동:능가하다;탁월하다

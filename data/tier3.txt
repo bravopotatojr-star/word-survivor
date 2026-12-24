@@ -110,7 +110,7 @@ resilient:회복력 있는
 retain:보유하다
 scrutinize:면밀히 조사하다
 skeptical:회의적인
-spontaneous:자발적인
+spontaneous:즉흥적인
 subjective:주관적인
 subtle:미묘한
 superficial:피상적인
@@ -150,7 +150,6 @@ clarity:명료성
 coalition:연합
 coercion:강압
 cognition:인지
-collision:충돌
 complacency:자기만족
 compulsion:강박
 conception:구상
@@ -173,7 +172,6 @@ disposition:성향
 disparity:격차
 dissent:반대 의견
 distraction:주의 산만
-drawback:결점
 enlightenment:계몽
 entity:실체
 equilibrium:평형
@@ -244,7 +242,6 @@ rigor:엄격함
 scope:범위
 sediment:퇴적물
 sentiment:정서
-setback:차질
 shortcoming:단점
 solidarity:연대
 solitude:고독
@@ -288,8 +285,6 @@ bestow:수여하다
 bolster:북돋우다
 breach:위반하다
 circulate:순환하다
-cite:인용하다
-clarify:명확히 하다
 commence:개시하다
 compile:편찬하다
 compress:압축하다
@@ -322,7 +317,6 @@ endorse:승인하다
 enrich:풍요롭게 하다
 envision:마음에 그리다
 evade:회피하다
-excel:뛰어나다
 exemplify:예시가 되다
 expel:추방하다
 fabricate:날조하다
@@ -348,7 +342,6 @@ mitigate:경감하다
 mobilize:동원하다
 negate:무효화하다
 offset:상쇄하다
-omit:생략하다
 originate:비롯되다
 outweigh:더 중대하다
 oversee:감독하다
@@ -372,7 +365,6 @@ reside:거주하다
 retrieve:되찾다
 segregate:분리하다
 simulate:모의실험하다
-soar:치솟다
 speculate:추측하다
 stabilize:안정시키다
 subside:가라앉다
@@ -385,7 +377,6 @@ thrive:번성하다
 transcend:초월하다
 undertake:떠맡다
 uphold:지지하다
-verify:검증하다
 withstand:버티다
 abrupt:갑작스러운
 adjacent:인접한
@@ -398,7 +389,7 @@ barren:불모의
 candid:솔직한
 collective:집단의
 conscientious:성실한
-consecutive:연속적인
+consecutive:연이은
 conspicuous:눈에 띄는
 contagious:전염성의
 counterintuitive:직관에 반하는
@@ -422,10 +413,9 @@ extrinsic:외재적인
 feeble:연약한
 formidable:만만찮은
 frugal:검소한
-hazardous:위험한
 heterogeneous:이질적인
 homogeneous:동질적인
-hypothetical:가상의
+hypothetical:가설의
 imminent:임박한
 impartial:공평한
 imperative:긴요한
@@ -453,7 +443,7 @@ overt:공공연한
 partial:부분적인
 perpetual:영구적인
 preliminary:예비의
-prevalent:널리 퍼진
+prevalent:만연한
 prudent:신중한
 relentless:가차 없는
 renowned:명성 있는
@@ -506,7 +496,7 @@ paradoxically:역설적으로
 predominantly:대부분
 readily:손쉽게
 respectively:각각
-seemingly:겉보기에
+seemingly:외견상
 solely:오직
 strikingly:눈에 띄게
 substantially:상당히

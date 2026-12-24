@@ -330,7 +330,7 @@ independent:독립적인
 infant:유아
 infect:감염시키다
 inform:알리다
-ingredient:성분
+ingredient:재료
 inherit:상속받다
 innocent:무죄의
 inspect:점검하다
@@ -564,7 +564,7 @@ sort:종류
 soul:영혼
 spare:남는
 species:생물 종
-specific:명확한
+specific:구체적인
 split:쪼개다
 spoil:상하게 하다
 stable:안정된
@@ -704,7 +704,7 @@ insert:삽입하다
 migrate:이주하다
 propose:제의하다
 classic:고전적인
-concrete:구체적인
+concrete:실체가 있는
 elderly:연로한
 polar:극지의
 royal:왕실의
@@ -712,12 +712,15 @@ virtual:가상의
 alike:똑같이
 afterward:나중에
 collaborate:공동 작업하다
-galaxy:은하
-anniversary:기념일
 ripe:익은
 gloomy:우울한
 elegant:우아한
 wealthy:부유한
-jealous:질투하는
-telescope:망원경
-biology:생물학
+dormitory:기숙사
+deadline:마감 기한
+sibling:형제자매
+thermometer:온도계
+vaccine:예방 주사
+overseas:해외로
+instantly:즉시
+excel:뛰어나다

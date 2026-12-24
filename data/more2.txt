@@ -40,7 +40,7 @@ crucial:형:중대한;아주 중요한
 decline:동/명:거절하다;감소
 dedicate:동:바치다;전념하다
 deficiency:명:부족;결함
-deprive:동:박탈하다;허락하지 않다
+deprive:동:박탈하다;못 누리게 하다
 derive:동:끌어내다;얻다
 deserve:동:누릴 자격이 있다;마땅하다
 devote:동:헌신하다;쏟다
@@ -179,7 +179,7 @@ appliance:명:기기;기구
 artifact:명:인공물;공예품
 asset:명:재산;강점
 astronomy:명:천문;별 연구
-carbon:명:탄소 원소;숯
+carbon:명:탄소 원소;탄소 배출
 catastrophe:명:재앙;큰 실패
 chaos:명:무질서;혼란
 circulation:명:혈액 순환;발행 부수
@@ -193,7 +193,6 @@ courtesy:명:공손함;호의
 criminal:명/형:범인;범죄의
 cuisine:명:요리법;음식
 curriculum:명:교과 과정;이수 과목
-deadline:명:마감;기한
 defect:명/동:결점;망명하다
 departure:명:떠남;벗어남
 deposit:명/동:보증금;맡기다
@@ -201,7 +200,6 @@ descendant:명:자손;후예
 diagnosis:명:진찰;분석
 dialect:명:사투리;지방어
 diplomat:명:외교 전문가;사교적인 사람
-dormitory:명:공동 침실;학생 숙소
 ecosystem:명:생태 환경;생물과 환경
 epidemic:명/형:전염병;유행성의
 equation:명:등식;동일시
@@ -212,7 +210,6 @@ flaw:명:흠;결함
 formula:명:방식;분유
 fraction:명:일부;조각
 friction:명:불화;갈등
-geography:명:지리;지형
 geometry:명:기하;도형
 hardship:명:어려움;곤궁
 hemisphere:명:반구체;뇌의 반구
@@ -221,7 +218,6 @@ hygiene:명:청결;보건
 infrastructure:명:사회 기반 시설;하부 구조
 inquiry:명:조사;질문
 interval:명:틈;쉬는 시간
-journalist:명:언론인;신문 기자
 jury:명:심사위원단;배심
 lawsuit:명:고소;재판
 legislation:명:법률;법령
@@ -249,17 +245,14 @@ recipient:명:받는 사람;수상자
 remedy:명/동:해결책;바로잡다
 republic:명:공화제;공화 국가
 reservoir:명:저장소;축적
-sibling:명:형제;자매
 sphere:명:구;영역
 stereotype:명/동:틀에 박힌 생각;정형화하다
 surplus:명/형:흑자;과잉의
 tenant:명:임차인;소작인
 terrain:명:지역;땅
-thermometer:명:체온계;척도
 transaction:명:매매;처리
 treaty:명:협정;조약문
 tuition:명:등록금;수업
-vaccine:명:접종약;면역 주사
 vapor:명:수증기;김
 vegetation:명:식물;식생
 vessel:명:그릇;혈관
@@ -430,13 +423,11 @@ thus:부:이렇게;그러므로
 virtually:부:거의;가상으로
 beforehand:부:사전에;앞서
 namely:부:다시 말해;말하자면
-instantly:부:즉각;곧바로
 abruptly:부:갑자기;퉁명스럽게
 regardless:부:개의치 않고;어쨌든
 utterly:부:철저히;아주
 fairly:부:공정하게;상당히
 subsequently:부:그 뒤에;이어서
-overseas:부/형:외국으로;해외의
 steadily:부:착실히;끊임없이
 temporarily:부:잠시;임시로
 primarily:부:우선;본래
@@ -459,3 +450,12 @@ migration:명:이동;이민
 decay:명/동:부식;썩다
 innovation:명:쇄신;새로운 방법
 intimate:형:사적인;깊은
+clarify:동:분명하게 하다;해명하다
+cite:동:언급하다;예로 들다
+omit:동:빠뜨리다;빼다
+verify:동:확인하다;입증하다
+soar:동:급증하다;높이 날다
+hazardous:형:위태로운;유해한
+setback:명:좌절;후퇴
+drawback:명:결점;문제점
+collision:명:부딪침;대립
