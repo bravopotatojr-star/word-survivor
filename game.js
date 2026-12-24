@@ -503,13 +503,16 @@ const optButtons = (opts, toEn) => `<div class="opts">${opts.map((o, i) => `<but
 // 레벨업 문제: 한 문제를 맞히면 강화를 고른다. 틀리면 강화 없이 넘어가고, 그 단어는 곧 리벤지 찬스로 돌아온다.
 function quiz() {
   S.paused = true;
-  const w = pickWord(), revenge = S.revenge, limit = (S.qn <= 1 ? 18 : 12) + meta.up.think; // 첫 문제는 여유 있게
-  const r = Math.random(), mode = canListen() && r < 0.12 && !NO_LISTEN.has(w.en) ? 'listen' : r < 0.6 ? 'toKo' : 'toEn';
-  const opts = shuffle([w, ...distractors(w)]), tier = TIERS[w.tier];
+  const w = pickWord(), revenge = S.revenge; let limit = (S.qn <= 1 ? 18 : 12) + meta.up.think; // 첫 문제는 여유 있게
+  const r = Math.random(), canBuild = /^[a-z]{3,9}$/.test(w.en) && (revenge || box(w.en) >= 1 || S.asked.has(w.en)); // 조립은 한 번이라도 본 단어만
+  const mode = canBuild && Math.random() < (revenge ? 0.5 : 0.3) ? 'build' : canListen() && r < 0.12 && !NO_LISTEN.has(w.en) ? 'listen' : r < 0.6 ? 'toKo' : 'toEn';
+  if (mode === 'build') limit += 4;
+  const opts = mode === 'build' ? [w] : shuffle([w, ...distractors(w)]), tier = TIERS[w.tier];
+  const AZ = 'abcdefghijklmnopqrstuvwxyz', tiles = mode === 'build' ? shuffle([...w.en, ...shuffle([...AZ].filter(c => !w.en.includes(c))).slice(0, 2)]) : [];
   const qText = mode === 'listen' ? '<span id="rp" style="cursor:pointer">🔊<span style="display:block;font-size:.42em;line-height:1.3;font-weight:500">두 번 들려준다 · 누르면 다시</span></span><button id="nh" class="mini" style="display:block;margin:8px auto 0">🔇 안 들려 · 글자로 보기</button>' : mode === 'toKo' ? qEn(w) : qKo(w);
   panel(`<div class="panel${revenge ? ' revp' : ''}">${revenge ? '<div class="revb">🔁 리벤지 찬스 · 보상 2배</div>' : ''}<div class="tag">LEVEL ${S.level}! 맞히면 강화 선택</div>
     <div class="tier" style="color:${tier.color};border-color:${tier.color}">${tier.name}${S.combo >= 2 ? ` · 🔥 ${S.combo}콤보` : ''}</div>
-    <div class="q">${qText}</div>${optButtons(opts, mode === 'toEn')}
+    <div class="q">${mode === 'build' ? `${w.ko}<span style="display:block;font-size:.42em;line-height:1.3;font-weight:500">글자를 순서대로 눌러 완성 · 두 번 틀리면 끝</span>` : qText}</div>${mode === 'build' ? `<div class="slots">${[...w.en].map(() => '<i></i>').join('')}</div><div class="tiles">${tiles.map(c => `<button>${c}</button>`).join('')}</div>` : optButtons(opts, mode === 'toEn')}
     <div class="bar"><i id="tb"></i></div><div id="fb"></div></div>`, true);
   // 듣기 문제인데 소리가 안 나오면(말하기 실패, 또는 플레이어가 '안 들려'를 누름) 단어를 글자로 보여 준다
   const reveal = () => { const q = ui.querySelector('.q'); if (q && document.getElementById('rp')) q.textContent = w.en; };
@@ -524,8 +527,9 @@ function quiz() {
     done = true; clearInterval(quizTimer); onKey = null;
     const ok = opts[i] === w, fast = ok && qnow() - t0 < 3600 && S.combo >= 1; // 스피드 보너스는 연속 정답일 때만(빨리 찍기는 안 통한다)
     applyAnswer(w, ok, fast);
-    btns[opts.indexOf(w)].classList.add('ok');
-    if (mode === 'toEn') speak(w.en);
+    if (btns.length) btns[opts.indexOf(w)].classList.add('ok');
+    if (mode === 'build') { [...ui.querySelectorAll('.slots i')].forEach((el, k) => { el.textContent = w.en[k]; el.className = ok ? 'on' : k < got ? 'on' : 'miss'; }); ui.querySelectorAll('.tiles button').forEach(b => b.disabled = true); }
+    if (mode === 'toEn' || mode === 'build') speak(w.en);
     if (ok) {
       sfx('correct');
       fb.style.color = '#58e08f';
@@ -536,13 +540,22 @@ function quiz() {
       if (btns[i]) btns[i].classList.add('no');
       fb.style.color = '#ff9aa5';
       const gu = grit();
-      fb.innerHTML = `${i < 0 ? '타임 오버!' : '빗나갔다!'} <b>${w.en}</b> ${koFull(w)}${opts[i] ? `<br><span style="color:#b9c3e6;font-size:.8em">내가 고른 건 ${opts[i].en} = ${opts[i].ko}</span>` : ''}<br><span style="color:#b9c3e6;font-size:.75em">${gu ? '💪 근성 강화: ' + gu.n : '강화 없음'}${revenge ? '' : ' · 🔁 곧 리벤지 찬스! 맞히면 2배'}</span><button id="go" class="wide" disabled>계속</button>`;
+      fb.innerHTML = `${i === -1 ? '타임 오버!' : '빗나갔다!'} <b>${w.en}</b> ${koFull(w)}${opts[i] ? `<br><span style="color:#b9c3e6;font-size:.8em">내가 고른 건 ${opts[i].en} = ${opts[i].ko}</span>` : ''}<br><span style="color:#b9c3e6;font-size:.75em">${gu ? '💪 근성 강화: ' + gu.n : '강화 없음'}${revenge ? '' : ' · 🔁 곧 리벤지 찬스! 맞히면 2배'}</span><button id="go" class="wide" disabled>계속</button>`;
       const go = document.getElementById('go');
       setTimeout(() => { if (!go.isConnected) return; go.disabled = false; go.onclick = resume; onKey = k => { if (k === 'Enter') resume(); }; }, 900); // 정답을 읽을 시간
     }
   };
   btns.forEach((b, i) => b.onclick = () => choose(i));
-  onKey = k => { if (k >= '1' && k <= '4') choose(+k - 1); else if (k.toLowerCase() === 'r' && mode === 'listen') speak(w.en, null, twice); };
+  // 조립: 다음 글자를 맞게 누르면 칸이 찬다. 두 번 잘못 누르면 실패.
+  let got = 0, slips = 0;
+  const tb2 = [...ui.querySelectorAll('.tiles button')], tap = b => {
+    if (done || b.disabled || qnow() - t0 < 350) return;
+    if (b.textContent === w.en[got]) { b.disabled = true; const el = ui.querySelectorAll('.slots i')[got]; el.textContent = w.en[got]; el.className = 'on'; got++; sfx('gem'); if (got === w.en.length) choose(0); }
+    else { slips++; b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 300); sfx('wrong'); if (slips >= 2) choose(-2); }
+  };
+  tb2.forEach(b => b.onclick = () => tap(b));
+  if (mode === 'build') onKey = k => { const b = tb2.find(x => !x.disabled && x.textContent === k.toLowerCase()); if (b) tap(b); };
+  else onKey = k => { if (k >= '1' && k <= '4') choose(+k - 1); else if (k.toLowerCase() === 'r' && mode === 'listen') speak(w.en, null, twice); };
   clearInterval(quizTimer);
   quizTimer = setInterval(() => {
     const left = 1 - (qnow() - t0) / 1000 / limit;
