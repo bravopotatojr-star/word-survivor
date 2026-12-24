@@ -70,7 +70,7 @@ generate_image 1024×576 (dpxl 0.6)로 만든 뒤, 벽이 보이는 가장자리
 
 | 파일 | 도구 | 프롬프트 요지 / 대사 | seed | 후처리 |
 |---|---|---|---|---|
-| sprites/sifu.png | generate_image 640² (dpxl 1.0) | lean kung fu master, short black side-swept hair, yellow one-piece tracksuit with black side stripes, yellow sneakers, wooden nunchaku, low stance | 93 | pixelize 96, remove_bg |
+| sprites/sifu.png | generate_image 640² (dpxl 1.0) | fit kung fu master about 60, half bald (bald top, short black hair on sides and back), clean shaven, yellow one-piece tracksuit with black side stripes, yellow sneakers, wooden nunchaku, low stance | 93 | pixelize 96, remove_bg |
 | voice/sifu_1.mp3 | tts (English, 목소리 디자인) | "Knowing is not enough. We must apply." — deep resonant baritone, calm, slow dramatic delivery | 11 | 음량 1.6배, mp3 96k |
 | voice/sifu_2.mp3 | tts | "Willing is not enough. We must do." (같은 목소리 묘사) | 11 | 위와 같음 |
 | voice/sifu_kiai.mp3 | tts | 기합 "Whaaa-taaah!" — sharp explosive kung fu battle cry | 5 | 위와 같음 |
