@@ -65,3 +65,14 @@ generate_image 1024×576 (dpxl 0.6)로 만든 뒤, 벽이 보이는 가장자리
 | backgrounds/ws_ground3.webp | flooded overgrown library floor, dark green mossy flagstones, roots and mushrooms | 23 | crop 780×400, brightness −0.14, saturation 0.4 |
 | backgrounds/ws_ground4.webp | dark obsidian throne hall floor, black and crimson flagstones, glowing red cracks | 24 | crop 780×400, brightness +0.07, contrast 1.15 |
 | backgrounds/ws_ground5.webp | celestial observatory library floor, violet marble, golden star map inlaid | 25 | crop 760×390, brightness −0.08 |
+
+## 손님 보스: 🐉 엘 드라곤 사부 (「AMIGOS PARAÍSO」의 사부님)
+
+| 파일 | 도구 | 프롬프트 요지 / 대사 | seed | 후처리 |
+|---|---|---|---|---|
+| sprites/sifu.png | generate_image 640² (dpxl 1.0) | lean kung fu master, short black side-swept hair, yellow one-piece tracksuit with black side stripes, yellow sneakers, wooden nunchaku, low stance | 93 | pixelize 96, remove_bg |
+| voice/sifu_1.mp3 | tts (English, 목소리 디자인) | "Knowing is not enough. We must apply." — deep resonant baritone, calm, slow dramatic delivery | 11 | 음량 1.6배, mp3 96k |
+| voice/sifu_2.mp3 | tts | "Willing is not enough. We must do." (같은 목소리 묘사) | 11 | 위와 같음 |
+| voice/sifu_kiai.mp3 | tts | 기합 "Whaaa-taaah!" — sharp explosive kung fu battle cry | 5 | 위와 같음 |
+
+얼굴은 실존 인물을 본뜨지 않았고, 차림(검은 줄 노란 츄리닝·노란 운동화·쌍절곤)으로 옛 쿵푸 영화에 대한 오마주를 살렸다. 인용구는 괴테의 말.

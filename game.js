@@ -88,7 +88,7 @@ function loadDays() {
   });
 }
 const loading = Promise.all([
-  ...['hero', 'slime', 'bat', 'imp', 'golem', 'bull', 'owl', 'boss', 'worm', 'knight', 'dragon', 'chest', 'it_bomb', 'it_magnet', 'it_heart', 'it_clock', 'w_drone', 'w_rocket', 'w_boom'].map(k => loadImg(k, `assets/sprites/${k}.png`)),
+  ...['hero', 'slime', 'bat', 'imp', 'golem', 'bull', 'owl', 'boss', 'worm', 'knight', 'dragon', 'chest', 'it_bomb', 'it_magnet', 'it_heart', 'it_clock', 'w_drone', 'w_rocket', 'w_boom', 'sifu'].map(k => loadImg(k, `assets/sprites/${k}.png`)),
   loadImg('ground', 'assets/backgrounds/ws_ground.webp'), ...[2, 3, 4, 5].map(n => loadImg('ground' + n, `assets/backgrounds/ws_ground${n}.webp`)), loadImg('title', 'assets/backgrounds/ws_title.webp'),
   loadDays(),
 ]);
@@ -106,6 +106,9 @@ const VOL = { shoot: .16, kill: .32, gem: .3, hurt: .7, correct: .8, levelup: .6
 Object.keys(SYN).forEach(n => { const a = new Audio(); a.preload = 'auto'; a.addEventListener('canplaythrough', () => { snd[n] = a; }, { once: true }); a.src = `assets/sfx/sfx_${n}.mp3`; });
 // 필살 주문 외침(단계 1~3). 파일이 없으면 소리 없이 넘어간다.
 const shouts = [1, 2, 3].map(i => { const a = new Audio(`assets/voice/shout_${i}.mp3`); a.preload = 'auto'; return a; });
+// 사부님의 음성: 0 등장 인용구, 1 떠날 때 인용구, 2 기합
+const sifuVo = ['sifu_1', 'sifu_2', 'sifu_kiai'].map(n => { const a = new Audio(`assets/voice/${n}.mp3`); a.preload = 'auto'; return a; });
+function sifuSay(i) { if (muted || (S && S.bot)) return; const a = sifuVo[i].cloneNode(); a.volume = 1; heard(a.play()); if (i < 2 && curBgm && !curBgm.paused) { const m = curBgm; m.volume = m.base * 0.3; clearTimeout(m.duck); m.duck = setTimeout(() => { m.volume = m.base; }, i ? 4000 : 6000); } }
 function shout(lv) { if (muted || (S && S.bot)) return; const a = shouts[lv - 1].cloneNode(); a.volume = 1; heard(a.play()); }
 function sfx(n, gap = 0) {
   if (muted || (S && S.bot)) return;
@@ -244,6 +247,7 @@ const ACH = [
   { id: 'normal', n: 'NORMAL 정복자', d: 'NORMAL 클리어', ok: (S, win) => win && !S.only && S.ci === 1 },
   { id: 'evo3', n: '완전체', d: '한 판에 진화 3종', ok: S => S.p.storm && S.p.rain && S.p.lance },
   { id: 'perfect', n: '퍼펙트 클리어', d: '명중 90% 이상으로 클리어', ok: (S, win) => win && !S.only && S.right / Math.max(1, S.right + S.wrong) >= 0.9 },
+  { id: 'sifu', n: '청출어람', d: '사부님을 쓰러뜨리다', ok: S => S.sifuWin },
   { id: 'hard', n: 'HARD 지배자', d: 'HARD 클리어', ok: (S, win) => win && !S.only && S.ci === 2 },
 ];
 const topAch = () => { const a = ACH.filter(x => meta.ach[x.id]); return a.length ? a[a.length - 1].n : ''; };
@@ -323,6 +327,9 @@ const BOSSES = [
 ];
 // 첫 판은 늘 같은 셋으로 시작하고, 그 뒤로는 자리마다 무작위
 const hasPlayed = () => Object.keys(meta.hi).length > 0 || Object.keys(meta.ach).length > 0 || meta.streak > 0 || meta.gold > 0;
+// 손님: 「AMIGOS PARAÍSO」의 엘 드라곤 사부. 가끔 찾아와 60초 동안 한 수 겨루고 떠난다. 쓰러뜨리면 쌍절곤을 준다.
+const SIFU = { at: 1, k: 'sifu', name: '🐉 엘 드라곤 사부', r: 26, hp: 520, speed: 120, dmg: 16, size: 118, c: '#ffd400', guest: true };
+const SIFU_SEC = 60, SIFU_Q = ['Knowing is not enough; we must apply.', '아는 것만으로는 부족하다, 써먹어야 한다.', 'Willing is not enough; we must do.', '뜻만으로는 부족하다, 해내야 한다.'];
 const pickBosses = () => BOSSES.map(pair => pair[hasPlayed() ? Math.floor(Math.random() * pair.length) : 0]);
 // 강화가 모두 5단계에 이르면 고를 것이 없으므로, 그때를 위한 덤 보상
 const SPARE = [
@@ -362,12 +369,12 @@ const STAGES = [
 ];
 function newGame(ci, only, day, stage = 0) { // only: 이 단어들만 낸다(리벤지 매치). day: 그 단어들이 Day 묶음이면 그 번호(1부터)
   S = {
-    course: only ? { name: day ? `DAY ${day}` : '리벤지 매치' } : COURSES[ci], ci, only, day, stage, st: STAGES[stage], pools: [], paused: false, over: false, time: 0, kills: 0,
+    course: only ? { name: day ? `DAY ${day}` : '리벤지 매치' } : COURSES[ci], ci, only, day, stage, st: STAGES[stage], pools: [], sifuAt: only ? 0 : /[?&]sifu\b/.test(location.search) ? 20 : Math.random() < 0.15 ? 150 : 0, paused: false, over: false, time: 0, kills: 0,
     level: 1, xp: 0, need: 6, lvCd: 0, fireT: 0, combo: 0, bestCombo: 0, shake: 0, stop: 0, fever: 0, novaT: 0,
     right: 0, wrong: 0, tierStat: TIERS.map(() => ({ r: 0, w: 0 })), missed: [], review: [], asked: new Set(), qn: 0, recent: [],
     charge: 0, chargeNeed: 30, newMastered: 0, chestsOpened: 0, ups: {}, revLog: [], bossKills: 0, score: 0, bossLog: [], missedAll: [],
     spawnAcc: SPAWN.map(() => 0), rings: RINGS.slice(), bosses: day ? [] : pickBosses(), finalK: 'boss', warn: null, boss: null, arena: null,
-    p: { x: 0, y: 0, r: 14, hp: 100 + meta.up.hp * 10, maxHp: 100 + meta.up.hp * 10, speed: 195, dmg: 2 * (1 + meta.up.atk * 0.1), rate: 0.42, shots: 1, pierce: 0, magnet: 125, inv: 0, orbit: 0, aoe: 0, frost: 0, drone: 0, boom: 0, face: 1, walk: 0 },
+    p: { x: 0, y: 0, r: 14, hp: 100 + meta.up.hp * 10, maxHp: 100 + meta.up.hp * 10, speed: 195, dmg: 2 * (1 + meta.up.atk * 0.1), rate: 0.42, shots: 1, pierce: 0, magnet: 125, inv: 0, orbit: 0, aoe: 0, frost: 0, drone: 0, boom: 0, nun: 0, face: 1, walk: 0 },
     enemies: [], bullets: [], rockets: [], booms: [], eb: [], zones: [], gems: [], chests: [], items: [], itemT: 12, freeze: 0, texts: [], fx: [],
   };
   if (!only) S.texts.push({ hud: true, pop: true, y: H * 0.3 - 40, t: 2.6, t0: 2.6, s: 'STAGE ' + (stage + 1), c: '#ffd75e', big: true }, { hud: true, y: H * 0.3, t: 2.6, s: STAGES[stage].name + ' · ' + STAGES[stage].tag, c: '#fff' });
@@ -914,6 +921,9 @@ function director(dt) {
     const late = S.rings.length <= 2; S.rings.shift(); spawnRing(late ? ENEMIES.bat : ENEMIES.slime, 26, hpMul() * (late ? 1.5 : 1)); sfx('warn');
     S.texts.push({ hud: true, y: H * 0.3, t: 2.2, s: '⚠ 포위당했다! 뚫고 나가자', c: '#ff7b8a', big: true });
   }
+  if (S.sifuAt && t >= S.sifuAt && !S.bot && !S.boss && !S.warn && !(S.calm > 0) && (!S.bosses.length || S.bosses[0].at - t > SIFU_SEC + 12)) { // 다음 보스와 겹치지 않을 때만
+    S.sifuAt = 0; S.warn = { b: SIFU, t: 5.5 }; sfx('warn'); sifuSay(0);
+  }
   // Day 판의 왕: 그날 단어가 모두 한 번씩 나온 뒤에 등장한다
   if (S.day && !S.king && !S.boss && !S.warn && S.only.every(w => S.asked.has(w.en))) {
     S.king = true; const pair = BOSSES[BOSSES.length - 1], b = pair[Math.floor(Math.random() * pair.length)];
@@ -924,24 +934,35 @@ function director(dt) {
   if (S.warn) {
     S.warn.t -= dt;
     if (S.warn.t <= 0) {
-      const b = S.warn.b; S.warn = null; S.finalK = b.k;
+      const b = S.warn.b; S.warn = null; if (!b.guest) S.finalK = b.k; else { S.guestT = SIFU_SEC; sifuSay(2); }
       for (const e of S.enemies) { e.hp = 0; S.gems.push({ x: e.x, y: e.y, v: 1 }); puff(e, 5); } // 잡몹은 보석이 되어 사라진다
       S.enemies = [];
       const dps = p.dmg * p.shots / p.rate * (p.lance ? 1.5 : 1) + p.orbit * 3 * (p.storm ? 2.5 : 1) + (p.rain ? p.dmg * 2 : 0) + p.frost * 2 + p.drone * (p.dmg * 0.8 + 2) + p.boom * (p.dmg * 0.5 + 1), tough = clamp(dps * (b.final ? 30 : 18) / b.hp, 1, b.final ? 3.6 : 2.6); // 센 빌드에는 더 단단하게: 몇 초 만에 녹지 않도록
       const a = Math.random() * 6.283, e = spawnAt(b, p.x + Math.cos(a) * 280, p.y + Math.sin(a) * 280, tough);
-      e.boss = true; e.cd = 2.5; e.cd2 = 5; e.state = 'chase'; e.hp = e.maxHp = Math.round(e.hp * 1.25 * (1 + S.stage * 0.12)); e.dmg = Math.round(e.dmg * 1.15); // 보스 체력 +25%, 피해 +15%
+      e.boss = true; e.cd = 2.5; e.cd2 = 5; e.state = 'chase'; e.hp = e.maxHp = Math.round(e.hp * 1.25 * (1 + S.stage * 0.12)); if (b.guest) e.cd = 1.2; e.dmg = Math.round(e.dmg * 1.15); // 보스 체력 +25%, 피해 +15%
       S.boss = e; S.arena = { x: p.x, y: p.y, r: H > W ? W / 2 - 8 : H / 2 - 46 }; S.bossT0 = S.time; S.shake = 0.3; sfx('boss');
     }
   }
 }
 function puff(e, n) { for (let i = 0; i < n; i++) { const a = Math.random() * 7, v = 60 + Math.random() * 170; S.fx.push({ x: e.x, y: e.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0.5, c: e.c }); } }
+// 사부님과의 겨루기가 끝난다. won이면 쓰러뜨린 것(쌍절곤), 아니면 버틴 것(강화 하나).
+function sifuDone(e, won) {
+  const p = S.p; e.hp = 0; e.gone = true; S.boss = null; S.arena = null; S.eb.length = 0; S.zones.length = 0; S.calm = 4; S.bossFree = S.time + 8; S.guestT = 0;
+  puff(e, 30); S.fx.push({ x: e.x, y: e.y, ring: 220, t: 0.6, c: '#ffd400' }); sifuSay(1);
+  S.texts = S.texts.filter(x => !x.up);
+  S.texts.push({ hud: true, up: true, y: H * 0.3 - 44, t: 4, s: SIFU_Q[2], c: '#ffd400', big: false }, { hud: true, up: true, y: H * 0.3 - 18, t: 4, s: SIFU_Q[3], c: '#fff' });
+  if (won) { S.sifuWin = true; S.score += 2000; p.nun = 1; S.ups['🥢 쌍절곤'] = 1; S.shake = 0.5; S.stop = 0.25; S.texts.push({ hud: true, up: true, pop: true, y: H * 0.3 + 20, t: 4, t0: 4, s: '🥢 사부님이 쌍절곤을 주신다!', c: '#ffd75e', big: true }); S.upFx = { t: 1.6, t0: 1.6, c: '#ffd400', evo: true }; }
+  else { const u = applyUp(rnd(upgradeChoices(9))); S.texts.push({ hud: true, up: true, pop: true, y: H * 0.3 + 20, t: 4, t0: 4, s: '잘 버텼다 · ' + u.n, c: '#ffd75e', big: true }); S.upFx = { t: 1, t0: 1, c: u.c || '#ffd75e' }; }
+  for (const m of S.gems) m.pull = true; music('battle');
+}
 function hit(e, dmg) {
   if (e.hp <= 0) return;
   e.hp -= dmg; if (!e.boss) e.flash = 0.09; else if (e.flash < -0.22) e.flash = 0.05;
   if (S.texts.length < 40) S.texts.push({ x: e.x + (Math.random() - .5) * 16, y: e.y - e.r, t: 0.5, s: String(Math.max(1, Math.round(dmg))), c: dmg >= 10 ? '#ffd75e' : '#fff' });
   if (e.boss) S.charge = Math.min(S.chargeNeed, S.charge + dmg / e.maxHp * 22); // 보스를 때려도 주문이 찬다
   if (e.hp > 0) return;
-  S.kills++; S.score += e.boss ? (e.final ? 3000 : 1500) : e.elite ? 10 : e.fodder ? 1 : 2; S.charge = Math.min(S.chargeNeed, S.charge + (e.elite ? 3 : e.fodder ? 0.3 : 1));
+  S.kills++; S.score += e.guest ? 0 : e.boss ? (e.final ? 3000 : 1500) : e.elite ? 10 : e.fodder ? 1 : 2; S.charge = Math.min(S.chargeNeed, S.charge + (e.elite ? 3 : e.fodder ? 0.3 : 1));
+  if (e.guest) return sifuDone(e, true);
   sfx('kill', 70); puff(e, e.boss ? 46 : e.elite ? 14 : 6);
   if (!e.boss && S.st.poison && S.pools.length < 36 && Math.random() < S.st.poison * (e.fodder ? 0.2 : 1)) S.pools.push({ x: e.x, y: e.y, r: 30, t: 3.5, t0: 3.5 }); // 죽은 자리에 독이 남는다
   if (!e.boss && S.time >= S.itemT && S.items.length < 3 && Math.random() < (e.elite ? 0.35 : e.fodder ? 0.006 : 0.02)) dropItem(e);
@@ -994,7 +1015,15 @@ function bossAI(e, dt) {
   }
   const zone = (x, y, r, t, dmg) => S.zones.push({ x, y, r, t, t0: t, dmg });
   const walk = k => { e.x += ux * e.speed * k * dt; e.y += uy * e.speed * k * dt; };
-  if (e.k === 'bull') {
+  if (e.k === 'sifu') { // 비룡권 3연타(짧은 돌진 셋) → 쌍절곤 회오리(자기 둘레 큰 원) → 날아차기(멀리서 한 번에)
+    walk(d > 120 ? 1 : 0.3);
+    if (e.cd <= 0) {
+      e.mv = ((e.mv || 0) + 1) % 3;
+      if (e.mv === 1) { e.cd = 3.4; e.dashes = 2; dash(0.5); }
+      else if (e.mv === 2) { e.cd = 3; zone(e.x, e.y, 150, 0.9, e.dmg); zone(e.x, e.y, 235, 1.5, e.dmg); }
+      else { e.cd = 3.6; const a = Math.atan2(p.y - e.y, p.x - e.x) + 3.1416, ar = S.arena; if (ar) { e.x = clamp(p.x + Math.cos(a) * 260, ar.x - ar.r + e.r, ar.x + ar.r - e.r); e.y = clamp(p.y + Math.sin(a) * 260, ar.y - ar.r + e.r, ar.y + ar.r - e.r); } puff(e, 10); dash(0.8); sifuSay(2); }
+    }
+  } else if (e.k === 'bull') {
     walk(1);
     if (e.cd <= 0) { e.cd = 2.5; dash(); }
   } else if (e.k === 'worm') { // 책벌레 여왕: 플레이어 양옆을 조이는 두 줄의 원, 가끔 잔챙이를 낳는다
@@ -1134,6 +1163,11 @@ function update(dt) {
   }
   S.bullets = S.bullets.filter(b => !b.dead);
   weapons(dt, nearest);
+  if (S.boss && S.boss.guest) { S.guestT -= dt; if (S.guestT <= 0) sifuDone(S.boss, false); }
+  if (p.nun) { // 쌍절곤: 1.5초마다 몸 둘레를 휩쓴다
+    S.nunT = (S.nunT || 0) - dt;
+    if (S.nunT <= 0 && nearest && nd < 150) { S.nunT = 1.5; S.nunFx = 0.3; for (const o of S.enemies) if (o.hp > 0 && Math.hypot(o.x - p.x, o.y - p.y) < 125 + o.r) { hit(o, p.dmg * 2.5 + 3); if (!o.boss) o.kb = 260; } }
+  }
   S.enemies = es.filter(e => e.hp > 0);
 
   for (const b of S.eb) { // 적의 탄
@@ -1184,6 +1218,7 @@ function stepFx(dt) {
   for (const f of S.fx) { f.t -= dt; if (!f.ring && !f.met && !f.flash) { f.x += f.vx * dt; f.y += f.vy * dt; f.vx *= 0.92; f.vy *= 0.92; } }
   S.fx = S.fx.filter(f => f.t > 0);
   if (S.upFx && (S.upFx.t -= dt) <= 0) S.upFx = null;
+  if (S.nunFx > 0) S.nunFx -= dt;
   S.shake = Math.max(0, S.shake - dt); S.novaT = Math.max(0, S.novaT - dt); S.burstT = Math.max(0, (S.burstT || 0) - dt);
 }
 
@@ -1333,6 +1368,11 @@ function draw(now) {
     for (let i = 0; i < (f.evo ? 5 : 3); i++) { const q = k * 1.7 - i * 0.16; if (q <= 0 || q >= 1) continue; g.globalAlpha = 1 - q; g.strokeStyle = i % 2 ? '#fff' : f.c; g.lineWidth = 12 * (1 - q) + 2; g.beginPath(); g.arc(p.x, p.y, q * (f.evo ? 560 : 300), 0, 7); g.stroke(); }
     g.restore();
   }
+  if (S.nunFx > 0) { // 쌍절곤 휩쓸기: 두 줄의 호가 반 바퀴 돈다
+    const k = 1 - S.nunFx / 0.3; g.save(); g.lineCap = 'round';
+    for (let i = 0; i < 2; i++) { const a = k * 6.283 + i * 3.1416; g.globalAlpha = 1 - k * 0.7; g.strokeStyle = i ? '#fff' : '#ffd400'; g.lineWidth = 9 - i * 4; g.beginPath(); g.arc(p.x, p.y, 110 - i * 14, a - 1.6, a); g.stroke(); }
+    g.restore();
+  }
   if (S.burstT > 0) { // 레벨업 충격파
     const k = 1 - S.burstT / 0.35;
     g.strokeStyle = `rgba(255,215,94,${1 - k})`; g.lineWidth = 16 * (1 - k) + 2; g.beginPath(); g.arc(p.x, p.y, k * 220, 0, 7); g.stroke();
@@ -1371,7 +1411,7 @@ function draw(now) {
   label(`${Math.ceil(p.hp)} / ${p.maxHp}`, 10 + hw / 2, 22, '#fff', F(18));
   g.font = F(28);
   const left = Math.max(0, GOAL - t);
-  g.fillStyle = S.boss ? '#ff7b8a' : '#fff'; g.fillText(S.won ? 'CLEAR' : S.boss ? (S.day ? 'KING' : 'BOSS') : S.day ? `${S.only.filter(w => S.asked.has(w.en)).length}/${S.only.length}` : `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}`, W / 2 + 20, 22);
+  g.fillStyle = S.boss ? '#ff7b8a' : '#fff'; g.fillText(S.won ? 'CLEAR' : S.boss ? (S.boss.guest ? Math.ceil(S.guestT) + '초' : S.day ? 'KING' : 'BOSS') : S.day ? `${S.only.filter(w => S.asked.has(w.en)).length}/${S.only.length}` : `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}`, W / 2 + 20, 22);
   g.fillStyle = 'rgba(255,255,255,.14)'; g.beginPath(); g.arc(W - 36, 36, 24, 0, 7); g.fill();
   g.fillStyle = '#eef2ff'; g.fillRect(W - 44, 26, 6, 20); g.fillRect(W - 34, 26, 6, 20);
   g.font = F(19); g.textAlign = 'left'; g.fillStyle = '#ffd75e'; g.fillText(`Lv.${S.level}`, 10, 54); g.fillStyle = '#fff'; g.fillText(`★ ${num(S.score)}`, 78, 54);
@@ -1386,9 +1426,13 @@ function draw(now) {
   if (S.warn) { // 보스 예고
     const b = S.warn.b, a = 0.5 + Math.sin(now / 90) * 0.3;
     g.fillStyle = `rgba(160,0,30,${a * 0.5})`; g.fillRect(0, H * 0.3 - 54, W, 108);
-    label('⚠ WARNING ⚠', W / 2, H * 0.3 - 28, '#ff7b8a', F(30));
-    label(b.name + ' 등장!', W / 2, H * 0.3 + 6, '#fff', F(24));
-    label(b.tip, W / 2, H * 0.3 + 38, '#ffd75e', F(20));
+    if (b.guest) { // 사부님은 인용구를 읊으며 나타난다
+      label(b.name, W / 2, H * 0.3 - 30, '#ffd400', F(28)); label(SIFU_Q[0], W / 2, H * 0.3 + 4, '#fff', F(W < 700 ? 19 : 22)); label(SIFU_Q[1], W / 2, H * 0.3 + 34, '#ffd75e', F(18));
+    } else {
+      label('⚠ WARNING ⚠', W / 2, H * 0.3 - 28, '#ff7b8a', F(30));
+      label(b.name + ' 등장!', W / 2, H * 0.3 + 6, '#fff', F(24));
+      label(b.tip, W / 2, H * 0.3 + 38, '#ffd75e', F(20));
+    }
   }
   if (S.freeze > 0) { g.globalAlpha = 1; g.fillStyle = 'rgba(120,220,255,' + Math.min(0.14, S.freeze * 0.1) + ')'; g.fillRect(0, 0, W, H); } // 시간 정지 중에는 화면이 푸르스름하다
   for (const x of S.texts) if (x.hud) { g.globalAlpha = Math.min(1, x.t * 2); label(x.s, W / 2, x.y, x.c, F(Math.round((x.big ? 32 : 24) * (x.pop ? 1 + Math.max(0, 1 - (x.t0 - x.t) / 0.22) * 0.7 : 1)))); } // pop: 튀어나오며 커졌다 줄어든다
