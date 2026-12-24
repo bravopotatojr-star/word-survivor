@@ -10,6 +10,12 @@ const META = [
 const seenEn = new Map(), report = [];
 const tiers = META.map((m, i) => {
   const file = path.join(root, 'data', `tier${i}.txt`), seenKo = new Set(), words = [];
+  // 품사와 추가 뜻: data/moreN.txt, 한 줄에 "영어:품사:뜻;뜻". 없는 단어는 품사·추가 뜻 없이 나간다.
+  const more = {}, mf = path.join(root, 'data', `more${i}.txt`);
+  if (fs.existsSync(mf)) for (const raw of fs.readFileSync(mf, 'utf8').split(/\r?\n/)) {
+    const mm = /^([a-z]+):((?:명|동|형|부|전|접|대|감)(?:\/(?:명|동|형|부|전|접|대|감))?):([^:,()\/]+)$/.exec(raw.trim());
+    if (mm) more[mm[1]] = [mm[2], mm[3]]; else if (raw.trim()) report.push(`${m.name}: more 형식 오류 "${raw.trim()}"`);
+  }
   if (!fs.existsSync(file)) { report.push(`${m.name}: 파일 없음`); return { ...m, words }; }
   for (const raw of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
     const line = raw.trim();
@@ -19,13 +25,16 @@ const tiers = META.map((m, i) => {
     const en = mt[1], ko = mt[2].trim();
     if (seenEn.has(en)) { report.push(`중복 제외 ${en} (${META[seenEn.get(en)].name} / ${m.name})`); continue; } // 낮은 단계 것을 남긴다
     if (seenKo.has(ko)) { report.push(`${m.name}: 뜻 중복 제외 ${en}:${ko}`); continue; }
-    seenEn.set(en, i); seenKo.add(ko); words.push(`${en}:${ko}`);
+    seenEn.set(en, i); seenKo.add(ko);
+    const x = more[en], ex = x ? x[1].split(';').map(t => t.trim()).filter(t => t && t !== ko) : [];
+    if (!x) report.push(`${m.name}: 품사 없음 ${en}`);
+    words.push(`${en}:${ko}:${x ? x[0] : ''}:${ex.join(';')}`);
   }
   return { ...m, words };
 });
 const out = `// tools/build-words.js가 data/tier*.txt에서 만든 파일이다. 직접 고치지 말고 data 쪽을 고친 뒤 다시 만든다.
 // 어휘 4단계. 쉬운 것부터 어려운 것까지 난이도로 나눈 목록이다(공식 목록 전체가 아님).
-const parse = s => s.split(',').map(p => { const [en, ko] = p.split(':'); return { en, ko }; });
+const parse = s => s.split(',').map(x => { const [en, ko, p, more] = x.split(':'); return { en, ko, p, more: more ? more.split(';') : [] }; });
 const TIERS = [
 ${tiers.map(t => `  { name: '${t.name}', color: '${t.color}', words: parse('${t.words.join(',')}') },`).join('\n')}
 ];

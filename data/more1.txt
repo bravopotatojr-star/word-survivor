@@ -1,0 +1,836 @@
+abandon:동:포기하다;떠나다
+absorb:동:빨아들이다;몰두시키다
+accurate:형:정밀한;틀림없는
+adapt:동:맞추다;각색하다
+admire:동:감탄하다;칭찬하다
+adopt:동:입양하다;받아들이다
+afford:동:살 여유가 있다;제공하다
+ancestor:명:선조;원형
+anxious:형:걱정하는;열망하는
+apologize:동:사죄하다;용서를 빌다
+appreciate:동:진가를 알다;이해하다
+approach:동/명:다가가다;접근법
+argue:동:주장하다;말다툼하다
+attract:동:마음을 끌다;유인하다
+audience:명:청중;시청자
+authority:명:권한;당국
+aware:형:깨닫고 있는;의식하는
+barrier:명:장애물;울타리
+behave:동:처신하다;예의 바르게 굴다
+bother:동/명:귀찮게 하다;신경 쓰다
+capable:형:할 수 있는;능력 있는
+career:명:직업;생애
+cause:명/동:일으키다;이유
+citizen:명:국민;주민
+comfort:명/동:편안함;위로하다
+compete:동:겨루다;시합하다
+complex:형/명:복합의;복합 건물
+concern:명/동:관심;관련되다
+conflict:명/동:충돌;대립하다
+connect:동:잇다;관련짓다
+consume:동:먹다;다 써버리다
+contain:동:담고 있다;억제하다
+contrast:명/동:차이;대조하다
+contribute:동:공헌하다;기부하다
+convince:동:납득시키다;설득하다
+cooperate:동:협조하다;함께 일하다
+crisis:명:고비;난국
+criticize:동:비평하다;흠잡다
+crop:명:수확량;곡식
+deliver:동:전달하다;연설하다
+demand:명/동:요구하다;수요
+deny:동:거절하다;부정하다
+desire:명/동:바라다;갈망
+device:명:기기;고안
+disease:명:병;질환
+distance:명:간격;먼 곳
+distinguish:동:구분하다;두드러지게 하다
+donate:동:기증하다;헌혈하다
+economy:명:절약;경기
+educate:동:가르치다;기르다
+effective:형:유효한;시행되는
+efficient:형:능률적인;유능한
+emergency:명:응급;긴급 상황
+emphasize:동:역설하다;두드러지게 하다
+enable:동:할 수 있게 하다;허용하다
+entire:형:완전한;온
+essential:형/명:본질적인;필수품
+establish:동:세우다;확립하다
+exist:동:있다;살아가다
+explore:동:답사하다;탐구하다
+factor:명:요소;인수
+feature:명/동:특색;특집으로 다루다
+flexible:형:융통성 있는;잘 휘는
+focus:동/명:초점;중심
+function:명/동:작용;작동하다
+generous:형:너그러운;후한
+global:형:지구의;전체적인
+gradually:부:서서히;차츰
+grateful:형:감사하는;고마운
+identify:동:확인하다;동일시하다
+ignore:동:모르는 척하다;간과하다
+impact:명/동:영향;영향을 주다
+indicate:동:가리키다;암시하다
+individual:명/형:개별적인;개인의
+industry:명:공업;근면
+injure:동:부상을 입히다;해치다
+instruct:동:가르치다;명령하다
+intend:동:작정하다;계획하다
+involve:동:포함하다;참여시키다
+issue:명/동:문제;발행하다
+maintain:동:지속하다;주장하다
+major:형/명:중요한;전공
+measure:동/명:재다;조치
+native:형/명:태어난 곳의;원주민
+negative:형:비관적인;음성의
+observe:동:지켜보다;준수하다
+obtain:동:획득하다;손에 넣다
+occur:동:일어나다;생각이 떠오르다
+organize:동:정리하다;준비하다
+overcome:동:이기다;이겨내다
+positive:형:확신하는;양성의
+predict:동:예언하다;내다보다
+prefer:동:더 좋아하다;택하다
+pressure:명:압박;기압
+promote:동:승진시키다;홍보하다
+react:동:반발하다;화학 반응하다
+recommend:동:권하다;권고하다
+rely:동:믿다;기대다
+resource:명:자산;재원
+select:동/형:고르다;엄선된
+significant:형:상당한;의미 있는
+source:명:원천;근원
+struggle:동/명:애쓰다;투쟁
+threat:명:협박;위험
+ability:명:재능;할 수 있음
+absolute:형:완전한;확실한
+academic:형:학업의;학구적인
+access:명/동:이용;접속하다
+accident:명:우연;재해
+account:명/동:설명;설명하다
+accuse:동:비난하다;고소하다
+active:형:적극적인;활발한
+actual:형:사실상의;진짜의
+additional:형:부가적인;더해진
+adjust:동:적응하다;맞추다
+admit:동:인정하다;입장을 허락하다
+advance:동/명:발전하다;진보
+advantage:명:이점;유리함
+advertise:동:선전하다;알리다
+agency:명:기관;대리점
+agriculture:명:농사;농학
+aim:명/동:겨누다;목적
+amaze:동:깜짝 놀라게 하다;경탄시키다
+ambition:명:포부;큰 뜻
+amount:명/동:총액;~에 이르다
+announce:동:알리다;공표하다
+annoy:동:성가시게 하다;귀찮게 하다
+annual:형:연례의;일 년의
+appeal:동/명:간청하다;매력
+apply:동:적용하다;바르다
+appoint:동:지명하다;약속을 정하다
+architect:명:설계자;설계한 사람
+arrange:동:준비하다;정리하다
+arrest:동/명:구속하다;체포
+article:명:물품;조항
+artificial:형:인조의;꾸민
+ashamed:형:창피한;수치스러운
+aspect:명:양상;면
+assist:동:보조하다;거들다
+associate:동/명:연상하다;동료
+atmosphere:명:분위기;공기
+attach:동:첨부하다;애착을 갖게 하다
+attempt:명/동:시도하다;노력
+attend:동:다니다;돌보다
+attention:명:관심;주목
+average:명/형:보통의;평균의
+award:명/동:수여하다;상금
+awful:형:지독한;형편없는
+background:명:배후;경력
+balance:명/동:잔고;균형을 잡다
+bare:형:맨;텅 빈
+bargain:명/동:싼 물건;흥정하다
+basis:명:근거;기준
+beg:동:구걸하다;빌다
+belong:동:~의 것이다;소속하다
+bend:동/명:굽히다;굽은 곳
+bet:명/동:돈을 걸다;확신하다
+bitter:형:쓰라린;신랄한
+blame:동/명:탓하다;책임
+bless:동:은총을 내리다;감사하다
+blind:형/동:눈먼;눈멀게 하다
+bold:형:용감한;굵은
+bond:명/동:결속;채권
+border:명/동:경계;접하다
+boundary:명:한계;경계선
+brief:형:짧은;잠시의
+brilliant:형:훌륭한;뛰어난
+broad:형:폭넓은;광범위한
+budget:명/동:경비;예산을 세우다
+burden:명/동:짐;짐을 지우다
+burst:동/명:갑자기 ~하다;폭발
+calculate:동:추정하다;산출하다
+calm:형/동:고요한;진정시키다
+cancel:동:무효로 하다;철회하다
+candidate:명:지원자;응시자
+capture:동/명:붙잡다;포착하다
+casual:형:평상복의;무심한
+category:명:부류;카테고리
+cease:동:그치다;끝나다
+ceremony:명:식;예식
+chase:동/명:쫓다;추격
+cheat:동/명:속이다;사기꾼
+chemical:형/명:화학적인;화학 물질
+chief:명/형:최고의;주된
+claim:동/명:요구하다;권리
+classify:동:구분하다;기밀로 하다
+client:명:고객;손님
+clue:명:실마리;힌트
+colleague:명:직장 동료;같은 일 하는 사람
+combine:동:합치다;겸하다
+command:동/명:지휘하다;명령
+comment:명/동:의견;언급하다
+commercial:형/명:상업적인;광고 방송
+committee:명:위원;협의회
+community:명:지역 사회;단체
+companion:명:친구;동료
+complete:동/형:완전한;끝내다
+compose:동:구성하다;작문하다
+confess:동:고백하다;인정하다
+confuse:동:혼동하다;당황하게 하다
+conscious:형:알고 있는;의식이 있는
+constant:형:변함없는;지속적인
+construct:동:세우다;구성하다
+consult:동:찾아보다;진찰받다
+contact:동/명:접촉;연락
+content:명/형:만족하는;목차
+context:명:문맥;배경
+continent:명:육지;본토
+contract:명/동:줄어들다;병에 걸리다
+convert:동:바꾸다;개종시키다
+convey:동:나르다;운반하다
+council:명:협의회;이사회
+crash:동/명:추락하다;충돌 사고
+creature:명:동물;피조물
+credit:명/동:학점;믿다
+crime:명:죄;범행
+critical:형:중대한;위독한
+crowd:명/동:무리;붐비다
+cruel:형:무자비한;혹독한
+cure:동/명:고치다;치료법
+currency:명:통화;유통
+current:형/명:흐름;해류
+custom:명:풍습;습관
+debate:명/동:논쟁;토론하다
+debt:명:부채;신세
+decade:명:10년간;십년
+declare:동:선포하다;신고하다
+decorate:동:꾸미다;훈장을 주다
+defeat:동/명:이기다;패배
+defend:동:지키다;변호하다
+define:동:규정하다;뜻을 밝히다
+degree:명:학위;도
+delay:동/명:미루다;지체
+delicate:형:연약한;미묘한
+delight:명/동:즐거움;기쁘게 하다
+democracy:명:민주 국가;민주 정치
+department:명:학과;매장
+depress:동:낙담시키다;누르다
+depth:명:깊은 곳;심도
+desert:명/동:황무지;버리다
+despair:명/동:낙담;절망하다
+desperate:형:절망적인;절실한
+destination:명:도착지;행선지
+detail:명/동:상세;자세히 말하다
+detect:동:발견하다;감지하다
+dig:동:캐다;탐구하다
+digest:동/명:이해하다;요약
+direct:형/동:지시하다;감독하다
+disabled:형:불구가 된;고장 난
+disadvantage:명:불리한 점;약점
+disappoint:동:낙담시키다;기대를 저버리다
+discourage:동:단념시키다;의욕을 꺾다
+display:동/명:보여주다;진열
+dispute:명/동:논쟁;반박하다
+distribute:동:나눠주다;유통시키다
+district:명:지구;지역
+divide:동:분할하다;갈라지다
+document:명/동:서류;기록하다
+domestic:형:가정의;길들여진
+doubt:명/동:의혹;의심하다
+draft:명/동:징병;초안을 쓰다
+drag:동:질질 끌다;끌고 가다
+dramatic:형:연극의;인상적인
+drown:동:물에 빠지다;잠기게 하다
+dull:형:둔한;흐릿한
+duty:명:임무;세금
+eager:형:간절히 바라는;열심인
+earn:동:얻다;받을 만하다
+edge:명:끝;날
+edit:동:수정하다;교정하다
+election:명:투표;당선
+element:명:원소;성분
+embarrass:동:난처하게 하다;창피하게 하다
+emit:동:내뿜다;발산하다
+employ:동:쓰다;사용하다
+encounter:동/명:만나다;만남
+enemy:명:원수;적군
+entertain:동:대접하다;품다
+enthusiasm:명:열의;열광
+envy:동/명:시기하다;부러움
+equal:형/동:같은;필적하다
+equipment:명:설비;용품
+escape:동/명:벗어나다;도피
+eventually:부:마침내;드디어
+evil:형/명:나쁜;악
+examine:동:검사하다;진찰하다
+exceed:동:넘다;능가하다
+exception:명:제외;이의
+excuse:명/동:핑계;용서하다
+exhaust:동/명:다 써버리다;배기가스
+exhibition:명:전시;전람회
+expand:동:넓히다;팽창하다
+expense:명:경비;희생
+experiment:명/동:시험;실험하다
+expert:명/형:숙련가;숙련된
+explode:동:터지다;폭증하다
+export:동/명:수출품;내보내다
+extra:형/명:추가의;단역
+extreme:형/명:극도의;극단
+facility:명:편의 시설;재능
+fade:동:희미해지다;시들다
+faith:명:신앙;신뢰
+false:형:틀린;가짜의
+fame:명:유명함;명예
+fancy:형/동:고급의;상상하다
+fascinate:동:마음을 사로잡다;황홀하게 하다
+fate:명:숙명;최후
+fault:명:결점;책임
+favor:명/동:부탁;찬성하다
+fee:명:수수료;수업료
+female:형/명:암컷의;여성
+fiction:명:소설;지어낸 이야기
+figure:명/동:인물;생각하다
+finance:명/동:재무;자금을 대다
+firm:형/명:확고한;회사
+flavor:명/동:맛;맛을 내다
+float:동:떠다니다;띄우다
+flood:명/동:범람;물에 잠기게 하다
+flow:동/명:흐름;흘러가다
+fold:동/명:개다;주름
+forecast:명/동:예측;예보하다
+forgive:동:눈감아 주다;탕감하다
+formal:형:공식적인;정식의
+former:형/명:이전의;전자
+fortune:명:재산;운
+foundation:명:재단;설립
+frame:명/동:액자;뼈대
+freeze:동:얼리다;꼼짝 않다
+frequent:형/동:잦은;자주 가다
+frighten:동:놀라게 하다;무섭게 하다
+frustrate:동:좌절감을 주다;방해하다
+fuel:명/동:땔감;연료를 공급하다
+fulfill:동:성취하다;충족시키다
+fund:명/동:자금;자금을 대다
+funeral:명:장례;장례 행렬
+furniture:명:세간;가구류
+gain:동/명:얻다;이익
+gap:명:틈;차이
+gather:동:모이다;수집하다
+gaze:동/명:바라보다;시선
+gender:명:성;남녀 구별
+gene:명:유전 인자;유전 정보
+general:형/명:보편적인;장군
+genius:명:비범한 재능;천부적 재능
+gentle:형:부드러운;친절한
+genuine:형:진실한;진품의
+glance:동/명:힐끗 보다;흘긋 봄
+glory:명:영예;장관
+grab:동:붙잡다;잡아채다
+graduate:동/명:졸업생;대학원생
+grain:명:낟알;결
+grant:동/명:승인하다;보조금
+gravity:명:심각성;무게
+greed:명:욕심;식탐
+greet:동:맞이하다;환영하다
+grief:명:비탄;큰 슬픔
+guard:명/동:지키다;경계
+guilty:형:죄책감을 느끼는;죄를 지은
+harm:명/동:해;해치다
+harsh:형:혹독한;거친
+harvest:명/동:추수;거두어들이다
+hazard:명:위험;우연
+heal:동:낫다;고치다
+hesitate:동:주저하다;머뭇거리다
+honor:명/동:영광;존경하다
+horizon:명:지평선;시야
+horror:명:두려움;참상
+host:동/명:주인;진행자
+humble:형:초라한;비천한
+humid:형:눅눅한;축축한
+ideal:형/명:이상;완벽한
+identity:명:신원;동일함
+illegal:형:불법적인;위법의
+immediate:형:직접적인;당면한
+immigrant:명:이주민;이민 온 사람
+import:동/명:들여오다;수입품
+impress:동:깊은 인상을 주다;새기다
+income:명:수입;벌이
+independent:형:자립적인;무소속의
+infant:명:갓난아기;젖먹이
+infect:동:전염시키다;오염시키다
+inform:동:통지하다;정보를 주다
+ingredient:명:재료;구성 요소
+inherit:동:물려받다;유전되다
+innocent:형:순진한;결백한
+inspect:동:검사하다;시찰하다
+inspire:동:고무하다;격려하다
+install:동:장치하다;취임시키다
+instance:명:예;경우
+instant:형/명:즉각적인;순간
+instinct:명:직감;타고난 재능
+institution:명:제도;협회
+instrument:명:기구;도구
+insult:동/명:모욕;무례
+insurance:명:보험료;보험금
+intelligent:형:지능이 있는;똑똑한
+intense:형:극심한;열정적인
+interact:동:교류하다;소통하다
+interfere:동:방해하다;참견하다
+internal:형:체내의;국내의
+interrupt:동:방해하다;중단시키다
+invest:동:쏟다;들이다
+investigate:동:조사하다;연구하다
+item:명:물품;품목
+journey:명/동:여행;여행하다
+justice:명:공정;사법
+keen:형:열망하는;날카로운
+labor:명/동:근로;애쓰다
+landscape:명:경치;풍경화
+launch:동/명:시작하다;출시
+lawyer:명:법률가;변호인
+layer:명:겹;막
+leak:동/명:누설하다;누출
+lean:동/형:기울다;마른
+lecture:명/동:강연;잔소리하다
+legal:형:합법적인;법적인
+legend:명:전설적 인물;범례
+leisure:명:여유;한가한 시간
+license:명/동:자격증;허가하다
+limit:명/동:제한;제한하다
+liquid:명/형:유동체;액체의
+literature:명:문헌;문예
+load:명/동:싣다;작업량
+local:형/명:현지의;주민
+location:명:장소;야외 촬영지
+logic:명:논리학;이치
+loose:형:느슨한;풀린
+loyal:형:충실한;성실한
+luxury:명:호화로움;사치품
+magnificent:형:웅장한;훌륭한
+male:형/명:수컷의;남성
+manage:동:경영하다;간신히 해내다
+manner:명:태도;예의
+manufacture:동/명:생산하다;제조
+mass:명/형:다수;대량의
+mature:형/동:다 자란;성숙해지다
+means:명:방법;재산
+mechanic:명:기계공;수리공
+medical:형:의료의;의사의
+medium:명/형:수단;중간의
+melt:동:녹이다;누그러지다
+mental:형:마음의;지능의
+merchant:명:무역상;상점 주인
+mercy:명:인정;다행
+mess:명/동:혼란;어지르다
+military:형/명:군대의;군대
+minimum:명/형:최저;최소한의
+miserable:형:불행한;형편없는
+mission:명:사명;사절단
+mixture:명:혼합;뒤섞인 것
+moderate:형/동:온건한;완화하다
+moral:형/명:도덕의;교훈
+motivate:동:자극하다;의욕을 높이다
+multiply:동:증가하다;번식하다
+murder:명/동:살해;살해하다
+muscle:명:근력;힘
+mystery:명:신비;추리 소설
+narrow:형/동:가까스로의;좁히다
+neat:형:깔끔한;멋진
+nerve:명:용기;신경과민
+neutral:형:중간의;무채색의
+noble:형/명:귀족의;귀족
+nod:동/명:고개를 숙이다;끄덕임
+nuclear:형:원자력의;핵무기의
+numerous:형:다수의;셀 수 없이 많은
+nutrition:명:영양물;영양 섭취
+obey:동:따르다;순종하다
+object:명/동:대상;반대하다
+objective:형/명:목표;목적
+occasion:명:때;행사
+occupy:동:점령하다;사용하다
+odd:형:홀수의;특이한
+official:형/명:공무원;관리
+operate:동:수술하다;운영하다
+oppose:동:맞서다;대항하다
+option:명:선택;선택권
+orbit:명/동:세력권;궤도를 돌다
+organ:명:장기;오르간
+origin:명:출신;근원
+overall:형/부:종합적인;대체로
+owe:동:신세 지다;~의 덕분이다
+oxygen:명:산소 원소;산소 가스
+pace:명/동:걸음;서성거리다
+pale:형:창백해진;연한
+panic:명/동:공황;당황하다
+particular:형:특별한;까다로운
+passenger:명:탑승객;여객
+passion:명:열정;격정
+passive:형:소극적인;수동태의
+pause:동/명:중단하다;멈춤
+peak:명/형:산꼭대기;최고의
+penalty:명:처벌;벌칙
+perform:동:수행하다;연주하다
+period:명:시대;마침표
+permanent:형:영원한;종신의
+permit:동/명:허락하다;허가증
+personality:명:성격;유명인
+persuade:동:설득해서 ~하게 하다;납득시키다
+physical:형:육체의;물리적인
+pile:명/동:쌓아 올리다;많음
+plain:형/명:평범한;평원
+pleasant:형:즐거운;상냥한
+poison:명/동:독약;독살하다
+policy:명:방침;보험 증권
+polish:동/명:다듬다;광택제
+political:형:정치의;정략적인
+portion:명:부분;1인분
+portrait:명:인물 사진;묘사
+possess:동:가지다;지배하다
+postpone:동:미루다;늦추다
+pour:동:따르다;퍼붓다
+poverty:명:빈곤;결핍
+praise:동/명:찬양하다;칭찬
+pray:동:빌다;간절히 바라다
+precious:형:귀중한;값비싼
+pregnant:형:아이를 밴;가득 찬
+prejudice:명/동:선입견;편견을 갖게 하다
+pretend:동:가장하다;~인 척하다
+previous:형:앞의;사전의
+pride:명:긍지;자만심
+priest:명:신부;사제
+primitive:형:원초적인;초기의
+principal:명/형:학장;주요한
+principle:명:원칙;신념
+prison:명:교도소;감금
+private:형:개인의;비공개의
+privilege:명:특전;영광
+procedure:명:순서;수술
+process:명/동:진행;처리하다
+professional:형/명:직업의;전문가
+professor:명:대학 교수;교수님
+profit:명/동:이익;이익을 얻다
+progress:명/동:발전;진행하다
+proper:형:적절한;고유의
+property:명:부동산;특성
+proportion:명:균형;부분
+prosper:동:번창하다;성공하다
+protest:동/명:시위하다;항의
+prove:동:입증하다;판명되다
+proverb:명:격언;금언
+psychology:명:심리;심리 상태
+publish:동:발행하다;발표하다
+punish:동:벌주다;혼내다
+purchase:동/명:사다;구입품
+pure:형:깨끗한;순전한
+qualify:동:자격을 얻다;제한하다
+quantity:명:양;분량
+quarrel:명/동:언쟁;다투다
+quit:동:끊다;떠나다
+quote:동/명:인용구;견적을 내다
+race:명/동:경주;경주하다
+range:명/동:폭;범위에 이르다
+rapid:형:빠른;신속한
+rare:형:희귀한;덜 익힌
+raw:형:가공하지 않은;미숙한
+ray:명:빛;한 줄기
+reality:명:실제;실재
+rear:명/동:후방;기르다
+reasonable:형:합리적인;적당한
+recall:동/명:기억해 내다;리콜
+receipt:명:수령;받음
+recent:형:근래의;새로운
+recover:동:되찾다;회수하다
+reflect:동:반영하다;숙고하다
+reform:동/명:개선하다;개혁
+refund:명/동:환불금;환불하다
+regard:동/명:간주하다;관심
+region:명:지역;부위
+register:동/명:기록하다;명부
+regret:동/명:유감스럽게 생각하다;유감
+regular:형:정기적인;보통의
+regulate:동:조절하다;단속하다
+reject:동:거절하다;물리치다
+release:동/명:풀어주다;발매
+relieve:동:덜어주다;안심시키다
+religion:명:신앙;신조
+remarkable:형:주목할 만한;뛰어난
+remind:동:생각나게 하다;일깨우다
+remote:형:먼;원격의
+remove:동:제거하다;벗다
+rent:동/명:빌리다;집세
+represent:동:나타내다;상징하다
+reputation:명:명성;평
+request:명/동:부탁;요청하다
+rescue:동/명:구하다;구출
+research:명/동:조사;연구하다
+resemble:동:비슷하다;~와 같다
+reserve:동/명:비축하다;보호 구역
+resident:명/형:주민;거주하는
+resist:동:반대하다;참다
+respond:동:대답하다;반응하다
+restore:동:되찾다;회복시키다
+retire:동:물러나다;잠자리에 들다
+revenge:명/동:앙갚음;복수하다
+review:동/명:복습하다;비평
+revolution:명:변혁;회전
+reward:명/동:대가;보답하다
+risk:명/동:위험성;~을 걸다
+rival:명/동:맞수;~에 필적하다
+rob:동:훔치다;빼앗다
+role:명:배역;구실
+root:명/동:근원;뿌리내리다
+rough:형:대략적인;힘든
+routine:명/형:일상;판에 박힌
+row:명/동:열;노를 젓다
+rub:동:비비다;문질러 바르다
+ruin:동/명:파멸시키다;폐허
+rural:형:농촌의;전원의
+rush:동/명:돌진하다;혼잡
+sacred:형:성스러운;종교적인
+satellite:명:인공위성;위성 도시
+scale:명/동:저울;비늘
+scarce:형:드문;희귀한
+scatter:동:흩어지다;퍼뜨리다
+scene:명:현장;경치
+scholar:명:장학생;학식 있는 사람
+scream:동/명:소리치다;비명
+secure:형/동:확보하다;확실한
+seek:동:구하다;추구하다
+seize:동:잡다;압수하다
+senior:명/형:상급생;손위의
+sensitive:형:세심한;예민한
+sentence:명/동:선고;형을 선고하다
+separate:동/형:헤어지다;별개의
+servant:명:종;고용인
+settle:동:해결하다;진정시키다
+severe:형:심각한;엄한
+shade:명/동:색조;그늘지게 하다
+shallow:형:얄팍한;피상적인
+shame:명/동:창피;부끄럽게 하다
+shelter:명/동:주거지;보호하다
+shrink:동:줄어들다;움츠러들다
+sigh:동/명:한탄하다;한숨
+signal:명/동:신호를 보내다;징후
+silence:명/동:고요;침묵시키다
+sincere:형:진실한;성실한
+sink:동/명:침몰하다;싱크대
+site:명:현장;웹사이트
+slave:명:종;노예처럼 일하는 사람
+slight:형/동:사소한;무시하다
+slip:동/명:빠져나가다;실수
+smooth:형/동:순조로운;매끄럽게 하다
+soak:동:담그다;흠뻑 젖다
+soil:명/동:흙;더럽히다
+solar:형:햇빛의;태양열의
+soldier:명:병사;사병
+solid:명/형:단단한;확실한
+solution:명:해답;용액
+sore:형/명:쓰린;상처
+sort:명/동:유형;분류하다
+soul:명:넋;사람
+spare:형/동:예비의;아끼다
+species:명:종;종류
+specific:형:특정한;명확한
+spill:동/명:쏟다;유출
+spirit:명:기분;영혼
+split:동/명:나누다;분열
+spoil:동:망치다;버릇없게 만들다
+spread:동/명:펴다;확산
+stable:형/명:안정적인;마구간
+standard:명/형:기준;표준의
+stare:동/명:노려보다;응시
+starve:동:굶다;굶겨 죽이다
+statue:명:동상;석상
+status:명:신분;상태
+steady:형:안정된;한결같은
+steep:형:급격한;터무니없는
+stiff:형:딱딱한;결리는
+stir:동/명:자극하다;소동
+stock:명/동:주식;비축하다
+storage:명:보관;저장고
+strategy:명:계획;병법
+stream:명/동:시내;흐르다
+strength:명:강점;세기
+stretch:동/명:뻗다;기간
+strict:형:엄한;엄밀한
+strike:동/명:파업하다;타격
+structure:명:구성;건물
+stuff:명/동:것;채워 넣다
+submit:동:굴복하다;내다
+substance:명:본질;실체
+suburb:명:근교;도시 주변 지역
+suffer:동:앓다;겪다
+sum:명/동:총액;요약하다
+summary:명:개요;요점
+superior:형/명:우수한;상사
+supply:명/동:공급하다;보급품
+suppose:동:생각하다;추측하다
+surface:명/동:겉;드러나다
+surgery:명:외과;수술실
+surround:동:에워싸다;포위하다
+survey:명/동:조사;살피다
+suspect:명/동:의심하다;짐작하다
+swallow:동/명:참다;제비
+swear:동:욕하다;선서하다
+sweep:동:휩쓸다;청소하다
+swing:동/명:휘두르다;그네
+symbol:명:기호;표상
+sympathy:명:연민;공감
+symptom:명:징후;조짐
+talent:명:소질;인재
+target:명/동:목표;겨냥하다
+task:명:일;임무
+tax:명/동:조세;과세하다
+tear:동/명:눈물;뜯다
+temper:명:화;기분
+temporary:형:임시의;잠깐의
+tempt:동:꾀다;부추기다
+tend:동:돌보다;~하는 편이다
+tense:형/명:팽팽한;시제
+term:명:기간;학기
+territory:명:영역;지역
+theory:명:학설;이론적 설명
+thorough:형:빈틈없는;완전한
+thread:명/동:실마리;실을 꿰다
+thrill:명/동:흥분;감격시키다
+tide:명:조류;흐름
+tight:형/부:단단한;꽉
+tissue:명:화장지;조직체
+tolerate:동:참다;견디다
+tough:형:강인한;질긴
+trace:명/동:자취;추적하다
+trade:명/동:거래;교환하다
+tragedy:명:비극적 사건;참사
+transfer:동/명:갈아타다;이동
+translate:동:통역하다;해석하다
+transport:동/명:운송하다;교통수단
+trap:명/동:함정;가두다
+treasure:명/동:귀중품;소중히 하다
+treat:동/명:치료하다;한턱
+tremble:동:흔들리다;떨리다
+trend:명:경향;유행
+trial:명:시험;시련
+tribe:명:부족;집단
+trick:명/동:묘기;속이다
+triumph:명/동:대성공;승리하다
+tropical:형:열대 지방의;무더운
+typical:형:대표적인;보통의
+ultimate:형:최후의;최고의
+union:명:조합;결합
+unique:형:유일한;특별한
+unite:동:통합하다;연합하다
+universe:명:우주;세계
+upset:형/동:화난;뒤엎다
+urban:형:도회지의;시내의
+urge:동/명:재촉하다;충동
+urgent:형:시급한;다급한
+vacant:형:빈;공석의
+vague:형:모호한;희미한
+vary:동:다르다;바꾸다
+vast:형:거대한;막대한
+vehicle:명:탈것;수단
+vertical:형:세로의;수직선의
+victim:명:희생자;제물
+violate:동:어기다;침해하다
+violent:형:격렬한;난폭한
+virtue:명:덕;장점
+visible:형:가시적인;명백한
+vision:명:비전;환상
+vivid:형:선명한;강렬한
+volume:명:음량;책 한 권
+vote:동/명:투표;표
+wage:명/동:급료;전쟁을 벌이다
+wander:동:헤매다;거닐다
+warn:동:주의를 주다;예고하다
+wealth:명:부;재산
+weapon:명:병기;무기류
+weed:명/동:풀;잡초를 뽑다
+weigh:동:무게가 나가다;따져 보다
+welfare:명:행복;복리
+wheat:명:소맥;밀가루 원료
+whisper:동/명:소곤거리다;귓속말
+widespread:형:광범위한;보급된
+willing:형:자발적인;흔쾌한
+wipe:동:지우다;훔치다
+witness:명/동:목격하다;증인
+worth:형/명:~의 가치가 있는;값어치
+wound:명/동:부상;상처를 입히다
+wrap:동/명:감싸다;포장지
+youth:명:청년;청춘
+barely:부:겨우;거의 ~않다
+nearly:부:하마터면;대략
+merely:부:그저;오직
+rarely:부:좀처럼 ~않다;거의 ~않다
+immediately:부:곧;당장
+recently:부:요즘;최근
+mostly:부:대개;대부분
+somewhat:부:어느 정도;약간
+approximately:부:약;거의
+actually:부:사실은;실은
+moreover:부:더욱이;또한
+therefore:부:따라서;그래서
+nevertheless:부:그런데도;그래도
+meanwhile:부:한편;그 사이에
+apparently:부:보아하니;분명히
+definitely:부:분명히;틀림없이
+properly:부:적절히;올바르게
+increasingly:부:갈수록;더욱더
+entirely:부:완전히;온전히
+relatively:부:상대적으로;꽤
+extremely:부:매우;몹시
+indeed:부:실로;사실
+somehow:부:왠지;그럭저럭
+frequently:부:흔히;빈번히
+largely:부:주로;크게
+fortunately:부:운 좋게;다행스럽게도
+slightly:부:조금;살짝
+exactly:부:꼭;틀림없이
+analyze:동:분해하다;검토하다
+appropriate:형/동:알맞은;도용하다
+conduct:동/명:지휘하다;행동
+demonstrate:동:보여주다;시위하다
+interpret:동:통역하다;이해하다
+empire:명:대기업;왕국
+infection:명:전염병;전염
+bacteria:명:박테리아;미생물
+cell:명:감방;휴대전화
+chemistry:명:화학 반응;궁합
+core:명/형:중심;핵심적인
+dynasty:명:왕가;명문가
+fabric:명:천;구조
+liberty:명:해방;자유로움
+tomb:명:묘;묘지
+delete:동:지우다;빼다
+insert:동/명:끼워 넣다;삽입물
+migrate:동:이동하다;철새가 이동하다
+propose:동:제안하다;청혼하다
+classic:형/명:일류의;명작
+concrete:형/명:실체가 있는;콘크리트
+elderly:형:나이 든;연세 드신
+polar:형:북극의;정반대의
+royal:형:국왕의;당당한
+virtual:형:사실상의;실질적인
+alike:부/형:비슷하게;비슷한
+afterward:부:그 후에;뒤에
+collaborate:동:협력하다;함께 일하다

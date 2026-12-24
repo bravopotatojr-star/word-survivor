@@ -1,0 +1,788 @@
+afraid:형:무서워하는;걱정하는
+agree:동:찬성하다;의견이 일치하다
+already:부:벌써;그새
+answer:동/명:대답;해답
+arrive:동:도달하다;닿다
+believe:동:생각하다;신뢰하다
+borrow:동:꾸다;빌려 오다
+bring:동:데려오다;가져다주다
+busy:형:분주한;통화 중인
+careful:형:주의 깊은;신중한
+change:동/명:변화;거스름돈
+choose:동:선택하다;뽑다
+clean:형/동:청소하다;청결한
+climb:동/명:등반하다;기어오르다
+country:명:시골;국가
+culture:명:교양;문명
+decide:동:정하다;판정하다
+different:형:여러 가지의;색다른
+difficult:형:힘든;까다로운
+early:부/형:이른;초기의
+enjoy:동:누리다;즐겁게 보내다
+enough:형/부:충분히;넉넉한
+example:명:본보기;보기
+excited:형:흥분한;들뜬
+exercise:명/동:연습 문제;운동하다
+famous:형:잘 알려진;이름난
+favorite:형/명:특히 좋아하는 것;마음에 드는
+forget:동:깜빡하다;두고 오다
+future:명/형:장래;미래의
+healthy:형:튼튼한;건강에 좋은
+history:명:이력;역사학
+hobby:명:여가 활동;즐겨 하는 일
+holiday:명:휴가;공휴일
+hungry:형:굶주린;갈망하는
+important:형:중대한;영향력 있는
+interesting:형:재미있는;관심을 끄는
+invite:동:초청하다;청하다
+kind:형/명:종류;다정한
+language:명:말;말투
+learn:동:알게 되다;익히다
+library:명:서재;장서
+museum:명:미술관;전시관
+neighbor:명:옆 사람;이웃 나라
+practice:동/명:연습;관행
+problem:명:골칫거리;난제
+quiet:형:고요한;말이 없는
+remember:동:기억해 내다;잊지 않다
+science:명:과학 기술;학문
+season:명/동:철;양념하다
+special:형:특수한;전문의
+strong:형:튼튼한;진한
+subject:명:주제;주어
+travel:동/명:여행;이동하다
+understand:동:알다;알아듣다
+vacation:명:휴가;휴일
+visit:동/명:방문;찾아가다
+weather:명:기상;일기
+weekend:명:주말 휴가;토요일과 일요일
+wonderful:형:멋진;놀라운
+worry:동/명:걱정;괴롭히다
+accept:동:수락하다;인정하다
+advice:명:충고;권고
+allow:동:허용하다;~하게 두다
+ancient:형:아주 오래된;옛날의
+appear:동:~인 것 같다;등장하다
+avoid:동:회피하다;막다
+behavior:명:태도;품행
+benefit:명/동:혜택;이익을 얻다
+celebrate:동:기념하다;경축하다
+communicate:동:전달하다;연락하다
+compare:동:비유하다;견주다
+complain:동:투덜대다;항의하다
+condition:명:조건;건강 상태
+confident:형:확신하는;당당한
+continue:동:계속되다;이어지다
+create:동:만들어 내다;일으키다
+curious:형:궁금한;이상한
+damage:명/동:피해;손상시키다
+decrease:동/명:감소;줄이다
+develop:동:개발하다;성장하다
+disappear:동:없어지다;자취를 감추다
+discover:동:알게 되다;찾아내다
+effort:명:수고;애씀
+environment:명:주위 상황;자연환경
+exchange:동/명:교환;환전
+experience:명/동:경험하다;체험
+explain:동:해명하다;밝히다
+express:동/형:급행의;나타내다
+fail:동:낙제하다;~하지 못하다
+foreign:형:외래의;낯선
+government:명:정치;행정
+habit:명:버릇;관습
+improve:동:향상시키다;나아지다
+increase:동/명:증가;늘리다
+information:명:자료;지식
+introduce:동:도입하다;처음 알려 주다
+invent:동:지어내다;고안하다
+knowledge:명:학식;알고 있음
+memory:명:추억;기억력
+mistake:명/동:잘못;오해하다
+nature:명:본성;성질
+necessary:형:필수적인;불가피한
+opinion:명:견해;생각
+patient:형/명:환자;인내심 있는
+pollution:명:공해;더러움
+popular:형:대중적인;유행하는
+prepare:동:대비하다;마련하다
+protect:동:지키다;막다
+provide:동:주다;공급하다
+reason:명/동:이성;추론하다
+recycle:동:다시 쓰다;재생하다
+respect:동/명:존경하다;측면
+result:명/동:성과;결과로 생기다
+share:동/명:나누다;몫
+solve:동:해결하다;해답을 찾다
+success:명:성과;성공한 사람
+suggest:동:암시하다;추천하다
+support:동/명:지원;부양하다
+tradition:명:관습;관례
+volunteer:명/동:자원하다;지원자
+achieve:동:이루다;달성하다
+affect:동:작용하다;감동시키다
+attitude:명:자세;사고방식
+available:형:구할 수 있는;시간이 있는
+challenge:명/동:도전하다;이의를 제기하다
+character:명:등장인물;문자
+climate:명:풍토;분위기
+concentrate:동:모으다;농축하다
+consider:동:여기다;숙고하다
+convenient:형:간편한;형편 좋은
+courage:명:용감함;배짱
+depend:동:의지하다;~에 달려 있다
+describe:동:묘사하다;말하다
+destroy:동:부수다;망치다
+determine:동:결정하다;알아내다
+disaster:명:재해;참사
+emotion:명:정서;감동
+encourage:동:용기를 주다;장려하다
+especially:부:특별히;유난히
+evidence:명:근거;흔적
+expect:동:예상하다;기다리다
+familiar:형:잘 아는;친숙한
+generation:명:발생;생산
+imagine:동:생각하다;짐작하다
+influence:명/동:영향을 주다;세력
+instead:부:그 대신;오히려
+judge:동/명:판사;심사하다
+lack:명/동:결핍;~이 없다
+material:명/형:물질;자료
+mention:동/명:말하다;언급
+method:명:방식;수단
+notice:동/명:공지;주목
+obvious:형:분명한;뻔한
+opportunity:명:호기;좋은 때
+ordinary:형:보통의;일상적인
+participate:동:참가하다;함께하다
+population:명:주민;개체 수
+prevent:동:예방하다;방해하다
+produce:동/명:만들다;농산물
+purpose:명:의도;용도
+quality:명/형:특성;고급의
+realize:동:실현하다;알아차리다
+recognize:동:인정하다;인식하다
+reduce:동:낮추다;감소시키다
+refuse:동:거부하다;사양하다
+relationship:명:사이;관련성
+remain:동:계속 ~이다;남다
+replace:동:대신하다;제자리에 두다
+require:동:요구하다;필요하다
+responsible:형:원인이 되는;책임감 있는
+satisfy:동:충족시키다;채우다
+similar:형:유사한;닮은
+situation:명:처지;형편
+society:명:협회;사교계
+straight:형/부:똑바로;연속의
+survive:동:생존하다;견디다
+technology:명:과학 기술;공학
+valuable:형:값비싼;소중한
+various:형:다양한;갖가지의
+wisdom:명:현명함;슬기
+accident:명:우연;사건
+activity:명:움직임;활발함
+address:명/동:연설;다루다
+adult:명/형:성인;다 자란
+adventure:명:모험심;색다른 경험
+age:명/동:시대;나이 들다
+airport:명:비행장;항공 터미널
+amount:명/동:총액;~에 이르다
+area:명:분야;면적
+army:명:육군;무리
+artist:명:화가;예술인
+attention:명:관심;주목
+average:명/형:보통의;표준
+background:명:배경 지식;경력
+bakery:명:제과점;빵 가게
+balance:명/동:잔액;균형을 잡다
+bank:명:둑;강기슭
+battle:명/동:싸움;싸우다
+beach:명:바닷가;물가
+beauty:명:미인;미
+bill:명:지폐;법안
+blood:명:혈액;혈통
+bone:명:골격;가시
+bottom:명:밑;맨 아래
+branch:명:지점;분야
+bridge:명:교량;연결 고리
+brain:명:두뇌;지능
+breath:명:호흡;입김
+building:명:건축;건축물
+business:명:일;장사
+capital:명/형:자본;대문자
+century:명:백 년;시대
+chance:명:기회;우연
+choice:명:선택권;고른 것
+clothes:명:의복;옷가지
+coast:명:연안;해변
+community:명:지역 사회;주민
+company:명:동료;함께 있음
+contest:명/동:경쟁;겨루다
+corner:명:구석;모서리
+cost:명/동:비용이 들다;대가
+couple:명:한 쌍;두어 개
+cousin:명:친척;사촌 형제
+customer:명:손님;단골
+danger:명:위험 요소;위협
+death:명:사망;종말
+degree:명:학위;도
+desert:명/동:황무지;버리다
+dessert:명:디저트;단 음식
+detail:명:자세한 내용;세부
+diary:명:일지;수첩
+dictionary:명:단어집;용어 사전
+direction:명:지시;감독
+earth:명:땅;흙
+education:명:교육학;학식
+effect:명:결과;영향
+electricity:명:전력;전류
+energy:명:기운;활력
+engineer:명:엔지니어;공학자
+entrance:명:입장;입학
+event:명:사건;경기 종목
+exam:명:고사;검사
+exit:명/동:나가다;퇴장
+factory:명:제조소;생산 시설
+fact:명:실제;진상
+farmer:명:농민;농장주
+fault:명:결점;책임
+fear:명/동:두려움;두려워하다
+festival:명:잔치;축전
+field:명:분야;경기장
+flight:명:항공편;비행기 여행
+forest:명:삼림;수풀
+freedom:명:해방;자주
+friendship:명:친목;친분
+fuel:명/동:땔감;연료를 넣다
+garbage:명:음식물 찌꺼기;허튼소리
+gate:명:출입구;탑승구
+gift:명:재능;재주
+goal:명:득점;골대
+grade:명:학년;등급
+ground:명:운동장;근거
+guest:명:초대 손님;투숙객
+guide:명/동:안내하다;지침
+harmony:명:화합;화음
+health:명:건강 상태;보건
+heat:명/동:더위;데우다
+height:명:키;고도
+hero:명:주인공;위인
+hometown:명:출신지;태어난 곳
+honesty:명:솔직함;성실
+hospital:명:의원;진료소
+human:명/형:인간의;사람
+idea:명:발상;의견
+island:명:작은 섬;고립된 곳
+job:명:일;직업
+journey:명:여행;여행길
+joy:명:즐거움;환희
+kingdom:명:영역;계
+lake:명:호;연못
+law:명:법률;법칙
+leader:명:대표;선두
+level:명/형:단계;평평한
+luck:명:운;우연
+machine:명:기계 장치;기구
+market:명:장터;판로
+meal:명:끼니;식사 시간
+meaning:명:뜻;중요성
+medicine:명:의학;약물
+middle:명/형:중앙;중간의
+mind:명/동:정신;꺼리다
+moment:명:잠깐;시기
+nation:명:나라;국민
+noise:명:잡음;소리
+novel:명/형:장편 소설;새로운
+ocean:명:바다;해양
+office:명:관청;사무소
+order:명/동:순서;명령하다
+pain:명:아픔;수고
+palace:명:궁;대저택
+peace:명:평온;화해
+period:명:시대;마침표
+person:명:인물;개인
+planet:명:지구;혹성
+plant:명/동:공장;심다
+pleasure:명:기쁨;즐거운 일
+poem:명:시가;운문
+position:명:자세;입장
+power:명:권력;전력
+price:명:값;대가
+prize:명:상품;상금
+promise:명/동:약속하다;가능성
+race:명:인종;민족
+rule:명/동:지배하다;원칙
+safety:명:안전성;무사
+scene:명:현장;풍경
+score:명/동:득점하다;악보
+secret:명/형:비밀의;비결
+shape:명/동:형태;만들다
+sight:명:광경;시야
+sign:명/동:서명하다;징후
+skill:명:기술;능력
+soldier:명:병사;병정
+space:명:공간;자리
+speech:명:말;화법
+spirit:명:영혼;기분
+stage:명:단계;시기
+station:명:정거장;방송국
+storm:명:폭풍우;큰 소동
+stranger:명:처음 온 사람;모르는 사람
+symbol:명:기호;표상
+taste:명/동:취향;맛보다
+temperature:명:체온;기온
+thief:명:절도범;좀도둑
+tour:명/동:여행;견학
+traffic:명:교통량;왕래
+trouble:명/동:문제;괴롭히다
+truth:명:사실;진리
+valley:명:골짜기;유역
+victory:명:우승;성공
+view:명/동:견해;보다
+village:명:시골 마을;부락
+voice:명:음성;의견
+war:명:싸움;투쟁
+waste:명/동:낭비하다;쓰레기
+wealth:명:부;풍부함
+weight:명:체중;부담
+wood:명:나무;숲
+wound:명/동:부상;상처를 입히다
+youth:명:청춘;청년
+shadow:명:그늘;어둠
+shoulder:명:어깨 부위;갓길
+sunlight:명:햇살;일광
+surface:명:겉;외관
+system:명:제도;체제
+tool:명:연장;수단
+topic:명:화제;논제
+tear:명/동:찢다;울음
+title:명:직함;칭호
+treasure:명/동:보배;소중히 여기다
+uniform:명/형:교복;균일한
+visitor:명:손님;관광객
+wing:명:부속 건물;진영
+writer:명:저자;글쓴이
+pet:명:애완동물;귀여운 사람
+bowl:명:사발;한 그릇
+blanket:명:이불;뒤덮은 것
+coin:명/동:주화;만들어 내다
+pocket:명/형:호주머니;소형의
+roof:명:옥상;천장
+stone:명:돌멩이;보석
+sand:명:모래사장;모래알
+soil:명:토양;땅
+wave:명/동:흔들다;물결
+shower:명:샤워;샤워기
+flood:명/동:범람;넘치다
+earthquake:명:땅 흔들림;대지진
+insect:명:벌레;곤충류
+feather:명:깃;새털
+tail:명:끝부분;뒷면
+seed:명:종자;근원
+root:명:근원;기원
+leaf:명:나뭇잎;한 장
+grass:명:풀;초원
+vegetable:명:야채;식물
+meat:명:육류;살코기
+flour:명:가루;곡물 가루
+recipe:명:요리법;비결
+refrigerator:명:냉장실;냉장 장치
+mirror:명/동:반영;비추다
+scissors:명:자르는 도구;재단용 가위
+envelope:명:편지 봉투;겉봉
+stamp:명/동:도장;짓밟다
+magazine:명:정기 간행물;주간지
+newspaper:명:신문지;신문사
+passenger:명:탑승객;여객
+pilot:명:비행사;안내인
+nurse:명/동:간호하다;보모
+lawyer:명:법률가;변호인
+scientist:명:과학 연구자;학자
+president:명:회장;총장
+teenager:명:청소년;10대 소년
+classmate:명:급우;동급생
+stadium:명:운동장;구장
+theater:명:영화관;연극
+restaurant:명:음식점;레스토랑
+clerk:명:직원;사무원
+crowd:명/동:무리;몰려들다
+member:명:회원;일원
+sentence:명/동:형벌;선고하다
+grammar:명:어법;문법책
+report:명/동:보도하다;보고
+schedule:명/동:예정;시간표
+interview:명/동:인터뷰;면담
+advertisement:명:선전;광고문
+product:명:생산물;결과물
+sale:명:할인 판매;매출
+discount:명/동:할인하다;무시하다
+wallet:명:돈지갑;반지갑
+mystery:명:불가사의;추리 소설
+legend:명:전설적인 인물;범례
+monster:명:괴수;거대한 것
+giant:명/형:거대한;거물
+ghost:명:귀신;망령
+magic:명/형:마술;마법의
+nightmare:명:끔찍한 일;악몽 같은 경험
+add:동:추가하다;덧붙여 말하다
+admit:동:자백하다;입장을 허락하다
+advise:동:조언하다;권하다
+attack:동/명:공격;발작
+attend:동:참석하다;주의를 기울이다
+bake:동:구워지다;빵을 만들다
+beat:동/명:때리다;박자
+belong:동:~의 것이다;어울리다
+bite:동/명:한 입;깨물다
+blow:동/명:타격;바람이 불다
+boil:동:끓다;삶다
+break:동/명:휴식;고장 나다
+breathe:동:호흡하다;들이쉬다
+build:동:세우다;쌓다
+burn:동/명:화상;불타다
+bury:동:매장하다;숨기다
+cancel:동:무효로 하다;중지하다
+carry:동:운반하다;가지고 다니다
+cheer:동/명:환호;격려하다
+collect:동:수집하다;모금하다
+complete:동/형:완전한;끝내다
+control:동/명:지배;조절하다
+copy:동/명:복사하다;한 부
+count:동:중요하다;계산하다
+cover:동/명:표지;덮개
+cross:동/명:십자가;교차하다
+cure:동/명:치료법;낫게 하다
+decorate:동:꾸미다;훈장을 주다
+defend:동:지키다;변호하다
+delay:동/명:지연;늦추다
+design:동/명:디자인;고안하다
+dig:동:캐다;파내다
+discuss:동:논의하다;의논하다
+divide:동:분할하다;나눗셈하다
+doubt:동/명:의심;의문
+drop:동/명:방울;떨어지다
+earn:동:얻다;받을 만하다
+enter:동:입학하다;입력하다
+escape:동/명:달아나다;탈출
+examine:동:조사하다;진찰하다
+fill:동:가득 차다;메우다
+fix:동:고정하다;정하다
+float:동:떠다니다;띄우다
+follow:동:뒤따라가다;이해하다
+forgive:동:봐주다;면제하다
+gather:동:모으다;수집하다
+greet:동:맞이하다;환영하다
+grow:동:키우다;~해지다
+guess:동/명:추측;알아맞히다
+handle:동/명:손잡이;처리하다
+hang:동:매달다;매달리다
+happen:동:생기다;우연히 ~하다
+hate:동:싫어하다;증오하다
+hide:동:숨기다;감추다
+hold:동:개최하다;쥐다
+hunt:동/명:사냥;찾아다니다
+hurry:동/명:서두름;재촉하다
+hurt:동/형:아프게 하다;다친
+join:동:참여하다;연결하다
+keep:동:유지하다;계속하다
+knock:동/명:노크;치다
+last:동/형:마지막의;지난
+lead:동/명:안내하다;선두
+lend:동:대출하다;보태다
+lie:동/명:눕다;거짓말
+lift:동/명:올리다;태워 주기
+lose:동:지다;길을 잃다
+marry:동:~와 결혼하다;결혼시키다
+melt:동:녹이다;누그러지다
+miss:동:놓치다;빠뜨리다
+mix:동/명:혼합하다;혼합물
+move:동/명:이사하다;감동시키다
+offer:동/명:제공하다;제안
+pass:동/명:지나가다;합격하다
+pay:동/명:급료;치르다
+perform:동:수행하다;연주하다
+pick:동:고르다;따다
+plan:동/명:계획;설계도
+pour:동:따르다;퍼붓다
+praise:동/명:칭찬;찬양하다
+pray:동:빌다;간청하다
+press:동/명:언론;압박하다
+pretend:동:~인 체하다;가장하다
+print:동/명:출력하다;활자
+pull:동:끌다;뽑다
+push:동/명:누르다;밀기
+raise:동:기르다;모금하다
+reach:동:도착하다;이르다
+receive:동:얻다;맞이하다
+record:동/명:녹음하다;기록
+relax:동:긴장을 풀다;휴식하다
+repair:동/명:고치다;수리
+repeat:동:되풀이하다;따라 말하다
+reply:동/명:대답하다;답장
+rescue:동/명:구하다;구조
+return:동/명:돌려주다;귀환
+rise:동/명:오르다;증가
+save:동:저축하다;저장하다
+search:동/명:수색하다;검색
+sell:동:팔리다;판매하다
+send:동:발송하다;전하다
+shake:동:떨다;악수하다
+shout:동/명:소리치다;고함
+shut:동:닫히다;잠그다
+smell:동/명:냄새;냄새가 나다
+spread:동:펼치다;바르다
+steal:동:도둑질하다;몰래 하다
+stay:동/명:체류;남다
+succeed:동:뒤를 잇다;계승하다
+suffer:동:시달리다;겪다
+surprise:동/명:놀라움;뜻밖의 일
+swallow:동/명:제비;참다
+tease:동:괴롭히다;장난치다
+throw:동:내던지다;파티를 열다
+tie:동/명:넥타이;동점
+touch:동/명:감동시키다;촉감
+train:동/명:기차;교육하다
+translate:동:통역하다;옮기다
+trust:동/명:믿다;신뢰
+wake:동:깨우다;일어나다
+warn:동:주의를 주다;알리다
+weigh:동:무게가 ~이다;따져 보다
+whisper:동/명:귓속말;소곤거리다
+wish:동/명:소원;원하다
+wonder:동/명:경이;놀라다
+wrap:동:싸다;감싸다
+yell:동:고함치다;외치다
+feed:동:먹이다;부양하다
+fight:동/명:싸움;다투다
+fold:동:개다;포개다
+freeze:동:얼리다;꼼짝 않다
+hug:동/명:포옹;안다
+lay:동:눕히다;알을 낳다
+obey:동:따르다;지키다
+own:동/형:자신의;가지다
+point:동/명:점수;요점
+prove:동:입증하다;~임이 드러나다
+punish:동:처벌하다;혼내다
+shine:동:비추다;빛내다
+sink:동/명:싱크대;가라앉히다
+slide:동/명:미끄럼틀;미끄러뜨리다
+spill:동:흘리다;쏟다
+sweep:동:청소하다;휩쓸다
+bow:동/명:활;고개를 숙이다
+bark:동/명:나무껍질;짖는 소리
+chase:동/명:쫓다;추격
+crash:동/명:충돌;추락하다
+graduate:동/명:졸업생;학위를 받다
+manage:동:해내다;경영하다
+memorize:동:외우다;기억하다
+nod:동/명:고개를 끄덕이다;끄덕임
+pack:동/명:꾸러미;싸다
+publish:동:발행하다;발표하다
+quit:동:그만하다;끊다
+regret:동/명:유감;아쉬워하다
+remove:동:없애다;벗다
+scream:동/명:비명;소리 지르다
+scratch:동/명:할퀴다;긁힌 자국
+sew:동:꿰매다;깁다
+stir:동:섞다;불러일으키다
+shoot:동:촬영하다;슛하다
+supply:동/명:공급;보급품
+treat:동/명:치료하다;한턱
+vote:동/명:투표;표
+wipe:동:훔치다;지우다
+able:형:유능한;능력 있는
+absent:형:없는;멍한
+active:형:적극적인;활발한
+alive:형:생생한;활기찬
+alone:형/부:혼자;홀로
+amazing:형:굉장한;경이로운
+asleep:형:자고 있는;저린
+awake:형/동:깨다;자지 않는
+awful:형:지독한;형편없는
+basic:형:기초적인;근본적인
+blind:형/명:블라인드;맹목적인
+bored:형:싫증 난;따분한
+boring:형:따분한;재미없는
+brave:형:용기 있는;씩씩한
+bright:형:똑똑한;선명한
+calm:형/동:고요한;진정시키다
+certain:형:어떤;확신하는
+cheap:형:싼;저급한
+cheerful:형:명랑한;기분 좋은
+clear:형/동:분명한;치우다
+clever:형:똑똑한;재치 있는
+comfortable:형:편한;여유 있는
+common:형:공통의;보통의
+correct:형/동:정확한;바로잡다
+crowded:형:혼잡한;꽉 찬
+cruel:형:잔혹한;무자비한
+dangerous:형:위태로운;험한
+dead:형:생명이 없는;작동하지 않는
+deaf:형:귀먹은;들으려 하지 않는
+deep:형/부:깊이;짙은
+delicious:형:맛좋은;향긋한
+dirty:형:불결한;비열한
+dry:형/동:건조한;말리다
+dull:형:지루한;무딘
+empty:형/동:비우다;공허한
+equal:형/동:같은;~와 같다
+expensive:형:값비싼;고가의
+fair:형/명:박람회;타당한
+false:형:틀린;가짜의
+final:형/명:결승전;최종의
+flat:형/명:납작한;아파트
+foolish:형:바보 같은;미련한
+free:형:무료의;한가한
+fresh:형:새로운;상쾌한
+friendly:형:친절한;우호적인
+full:형:배부른;완전한
+funny:형:재미있는;이상한
+gentle:형:부드러운;순한
+glad:형:반가운;기꺼이 하는
+heavy:형:심한;많은
+honest:형:솔직한;성실한
+huge:형:거대한;엄청난
+ill:형:병든;나쁜
+impossible:형:있을 수 없는;감당이 안 되는
+lazy:형:나태한;느긋한
+lonely:형:쓸쓸한;고독한
+loud:형/부:큰 소리의;요란한
+lucky:형:행운의;다행인
+modern:형:근대의;최신의
+narrow:형/동:가까스로의;좁히다
+nervous:형:불안해하는;신경의
+normal:형/명:보통의;표준
+perfect:형:완전한;꼭 맞는
+pleasant:형:즐거운;상냥한
+polite:형:공손한;정중한
+poor:형:불쌍한;서투른
+possible:형:있을 수 있는;할 수 있는
+proud:형:거만한;뿌듯한
+public:형/명:대중;공개적인
+real:형:실제의;진정한
+rich:형:풍부한;기름진
+rough:형:대략의;힘든
+round:형/명:한 판;회
+rude:형:버릇없는;실례되는
+safe:형/명:금고;무사한
+scared:형:무서워하는;겁에 질린
+serious:형:진지한;중대한
+shy:형:부끄러워하는;내성적인
+silent:형:조용한;말없는
+simple:형:간단한;소박한
+single:형:독신의;1인용의
+sleepy:형:졸음이 오는;조용한
+smart:형:영리한;말쑥한
+smooth:형:순조로운;부드러운
+soft:형:푹신한;온화한
+sour:형:신;상한
+spicy:형:양념 맛이 강한;자극적인
+strange:형:낯선;기묘한
+stupid:형:어리석은;바보 같은
+sudden:형:급작스러운;뜻밖의
+thick:형:굵은;짙은
+thin:형:마른;묽은
+thirsty:형:갈증 나는;갈망하는
+tiny:형:작은;조그마한
+tired:형:지친;싫증 난
+true:형:참된;진실한
+ugly:형:추한;험악한
+unique:형:유일한;특별한
+useful:형:쓸모 있는;유익한
+usual:형:보통의;흔히 있는
+weak:형:힘없는;연한
+wet:형/동:축축한;적시다
+wide:형/부:폭이 ~인;활짝
+wild:형:거친;열광적인
+wise:형:슬기로운;지혜로운
+worth:형/명:가치;~할 만한
+wrong:형:잘못된;고장 난
+lovely:형:멋진;아름다운
+national:형:국립의;전국적인
+natural:형:자연의;타고난
+personal:형:개인의;사사로운
+traditional:형:관습적인;재래의
+international:형:세계적인;국가 간의
+local:형/명:현지의;주민
+private:형:개인 소유의;비공개의
+recent:형:근래의;요즘의
+daily:형/부:날마다;일상의
+direct:형/동:지휘하다;감독하다
+excellent:형:훌륭한;뛰어난
+nearby:형/부:가까이에;인근의
+opposite:형/명:정반대;맞은편의
+bitter:형:쓰라린;신랄한
+salty:형:소금기 있는;짭짤한
+sharp:형:예리한;급격한
+general:형/명:장군;대체적인
+helpful:형:유용한;기꺼이 돕는
+harmful:형:유해한;해가 되는
+careless:형:경솔한;무관심한
+colorful:형:화려한;색이 많은
+peaceful:형:평온한;평화적인
+powerful:형:힘센;영향력 있는
+painful:형:아픈;괴로운
+successful:형:성공한;출세한
+wooden:형:목재의;뻣뻣한
+golden:형:금으로 된;귀중한
+upset:형/동:화가 난;뒤엎다
+abroad:부:외국에서;널리
+almost:부:대부분;하마터면
+anyway:부:아무튼;그래도
+carefully:부:조심스럽게;신중히
+certainly:부:확실히;물론
+clearly:부:분명히;명확하게
+easily:부:수월하게;확실히
+even:부/형:~조차;짝수의
+exactly:부:바로;꼭
+finally:부:결국;마지막으로
+forever:부:항상;끝없이
+forward:부/형:앞쪽의;미래로
+however:부:아무리 ~해도;하지만
+indeed:부:참으로;실제로
+later:부/형:후에;더 나중의
+maybe:부:어쩌면;혹시
+perhaps:부:아마;혹시
+often:부:종종;흔히
+once:부/접:언젠가;~하자마자
+quickly:부:재빨리;곧
+quite:부:아주;완전히
+rarely:부:좀처럼 ~않게;거의 ~않다
+recently:부:요즘;근래에
+simply:부:단지;그저
+slowly:부:느리게;서서히
+sometimes:부:때때로;이따금
+somewhere:부:어디선가;어딘가로
+soon:부:머지않아;빨리
+still:부/형:그런데도;가만히 있는
+suddenly:부:느닷없이;돌연
+therefore:부:따라서;그래서
+together:부:같이;동시에
+twice:부:두 배로;두 차례
+usually:부:대개;일반적으로
+yet:부/접:그렇지만;벌써
+actually:부:사실은;정말로
+luckily:부:다행히도;요행히
+mostly:부:대부분;대개
+upstairs:부/명:2층으로;위층
+everywhere:부:곳곳에;도처에
+badly:부:나쁘게;몹시
+happily:부:기꺼이;다행히
+loudly:부:시끄럽게;크게
+quietly:부:조용조용;차분하게
+safely:부:무사히;안심하고
+sadly:부:슬프게;유감스럽게도
+ahead:부:미리;앞에
+apart:부:따로;산산이
+aloud:부:크게;큰 소리로
+besides:부/전:~ 외에;또한
+nowadays:부:오늘날;요즘
+unfortunately:부:유감스럽게도;안타깝게도
+fortunately:부:운 좋게;다행스럽게도
+immediately:부:곧바로;당장
+generally:부:대체로;보통
+properly:부:올바르게;적절히
+truly:부:정말로;진실로
+widely:부:폭넓게;크게
+highly:부:높이;대단히
+deeply:부:몹시;매우
+fully:부:충분히;완벽하게
+partly:부:일부는;어느 정도
