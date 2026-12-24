@@ -28,3 +28,12 @@ bull·owl·imp·chest와 효과음의 정확한 프롬프트 문구는 기록해
 - 다시 받을 때: Google Fonts css2 주소(family=Black+Han+Sans&family=Noto+Sans+KR:wght@500;700;900)의 woff2를 모두 받아 fonts.css의 주소를 파일명으로 바꾼다.
 - 서체 라이선스 전문: assets/fonts/OFL-BlackHanSans.txt, OFL-NotoSansKR.txt (google/fonts 저장소의 OFL.txt 그대로). 전체 저작권 표기는 루트의 LICENSE.
 - 배경 두 장은 내려받는 크기를 줄이려고 WebP(품질 84)로 바꿔 넣었다(PNG 1.8MB → 91KB). 원본 PNG는 git 기록에 있다.
+
+## 추가 보스 3종 (자리마다 둘 중 하나가 나온다)
+| 파일 | 도구 | 프롬프트 요지 | seed | 후처리 |
+|---|---|---|---|---|
+| sprites/worm.png | generate_image 640² | giant fat bookworm queen caterpillar boss, lime green segmented body, golden crown, magenta eyes, chewing a torn book page | 61 | pixelize 96, remove_bg |
+| sprites/knight.png | generate_image 640² | haunted empty suit of armor knight boss, silver and cyan plate armor, blue ghost flame in the helmet, giant golden quill pen as a lance | 62 | pixelize 96, remove_bg |
+| sprites/dragon.png | generate_image 640² | ink dragon boss, coiled serpent dragon of magenta and violet ink, glowing yellow eyes, golden horns, dripping ink | 63 | pixelize 96, remove_bg |
+
+프롬프트 틀은 `docs/art-direction.md`의 스프라이트 프롬프트(`dpxl style, pixel art monster sprite of …, full body, front view, chunky readable silhouette, plain light background <lora:dpxl:1.0>`).
