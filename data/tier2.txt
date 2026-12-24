@@ -14,7 +14,7 @@ assess:평가하다
 assume:가정하다
 attribute:속성
 biased:편향된
-capacity:수용력
+capacity:용량
 circumstance:사정
 cognitive:인지의
 coincide:동시에 일어나다
@@ -69,7 +69,7 @@ fundamental:근본적인
 generate:발생시키다
 guarantee:보증하다
 hypothesis:가설
-illustrate:예를 들어 설명하다
+illustrate:예시하다
 implement:실행하다
 imply:암시하다
 impose:부과하다
@@ -277,7 +277,6 @@ witness:목격자
 agency:대행사
 agenda:안건
 altitude:고도
-anniversary:기념일
 applicant:지원자
 appliance:가전제품
 artifact:유물
@@ -322,7 +321,6 @@ flaw:결점
 formula:공식
 fraction:분수
 friction:마찰
-galaxy:은하
 geography:지리학
 geometry:기하학
 grief:깊은 슬픔
@@ -631,7 +629,6 @@ durable:내구성 있는
 dynamic:역동적인
 eager:열망하는
 earnest:진지한
-elegant:우아한
 eternal:영원한
 excessive:과도한
 exclusive:독점적인
@@ -650,7 +647,6 @@ formal:격식 있는
 frank:솔직한
 genetic:유전의
 genuine:진정한
-gloomy:우울한
 harsh:가혹한
 hollow:속이 빈
 horizontal:수평의
@@ -715,7 +711,6 @@ reliable:믿을 만한
 remarkable:주목할 만한
 remote:외딴
 rigid:경직된
-ripe:익은
 rough:거친
 rural:시골의
 sacred:신성한
@@ -766,7 +761,6 @@ visual:시각의
 vital:극히 중요한
 vivid:생생한
 voluntary:자발적인
-wealthy:부유한
 widespread:널리 퍼진
 willing:기꺼이 하는
 worthwhile:가치 있는
@@ -809,3 +803,7 @@ utterly:완전히
 fairly:꽤
 subsequently:그 후에
 overseas:해외로
+steadily:꾸준히
+temporarily:일시적으로
+primarily:주로
+concise:간결한

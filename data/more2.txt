@@ -14,7 +14,7 @@ assess:동:판단하다;산정하다
 assume:동:추정하다;떠맡다
 attribute:명/동:특성;~의 탓으로 돌리다
 biased:형:치우친;선입견이 있는
-capacity:명:능력;용량
+capacity:명:능력;수용력
 circumstance:명:상황;환경
 cognitive:형:인식의;인지적인
 coincide:동:일치하다;부합하다
@@ -22,7 +22,7 @@ collapse:동/명:무너지다;쓰러짐
 commit:동:전념하다;약속하다
 compensate:동:보충하다;메우다
 component:명:부품;성분
-comprehend:동:이해하다;포함하다
+comprehend:동:이해하다;알아듣다
 conceal:동:감추다;비밀로 하다
 conclude:동:끝내다;체결하다
 confirm:동:확정하다;굳히다
@@ -30,7 +30,7 @@ confront:동:맞서다;대면하다
 consequence:명:중요성;영향
 considerable:형:꽤 많은;중요한
 consistent:형:한결같은;일치하는
-constitute:동:이루다;설립하다
+constitute:동:이루다;~에 해당하다
 constraint:명:제한;속박
 contemporary:형/명:현대의;동년배
 contradict:동:반박하다;부정하다
@@ -50,7 +50,7 @@ discipline:명/동:훈련;징계하다
 distinct:형:별개의;구별되는
 distort:동:비틀다;일그러뜨리다
 diverse:형:여러 가지의;서로 다른
-dominate:동:우세하다;내려다보다
+dominate:동:우세하다;장악하다
 eliminate:동:없애다;탈락시키다
 emerge:동:나타나다;드러나다
 enhance:동:높이다;강화하다
@@ -69,7 +69,7 @@ fundamental:형/명:기본적인;기본 원칙
 generate:동:만들어 내다;낳다
 guarantee:동/명:보장하다;보증서
 hypothesis:명:가정;추측
-illustrate:동:삽화를 넣다;보여주다
+illustrate:동:삽화를 넣다;예를 들어 설명하다
 implement:동/명:시행하다;도구
 imply:동:함축하다;내포하다
 impose:동:강요하다;지우다
@@ -94,7 +94,7 @@ potential:형/명:가능성 있는;잠재력
 precise:형:정확한;꼼꼼한
 preserve:동:지키다;저장하다
 primary:형:첫째의;초등의
-prohibit:동:막다;방해하다
+prohibit:동:막다;못 하게 하다
 pursue:동:뒤쫓다;계속하다
 rational:형:이성적인;분별 있는
 reinforce:동:보강하다;증원하다
@@ -128,7 +128,7 @@ burden:명/동:짐;부담을 지우다
 candidate:명:지원자;응시자
 category:명:부류;종류
 ceremony:명:의식;격식
-civilization:명:문화;문명 사회
+civilization:명:문명 사회;문명 세계
 colleague:명:직장 동료;동업자
 committee:명:위원;협의회
 companion:명:친구;벗
@@ -198,7 +198,7 @@ leisure:명:여유;틈
 literature:명:문헌;작품
 logic:명:논리학;타당성
 majority:명:과반수;대부분
-minority:명:소수 집단;미성년
+minority:명:소수 집단;소수파
 mammal:명:젖먹이 동물;포유동물
 mechanism:명:기계 장치;구조
 merchant:명:무역상;장사꾼
@@ -208,10 +208,10 @@ monument:명:기념비;유적
 motive:명:이유;목적
 myth:명:근거 없는 믿음;신화적 인물
 nutrient:명:양분;영양분
-obligation:명:책임;은혜
+obligation:명:책임;의무감
 organism:명:생물;유기적 조직
 origin:명:출신;근원
-oxygen:명:산소 기체;생명 유지 원소
+oxygen:명:산소 기체;숨 쉴 때 마시는 기체
 particle:명:미립자;극소량
 passion:명:격정;열애
 peasant:명:농부;시골 사람
@@ -224,7 +224,7 @@ principle:명:원리;신념
 priority:명:우선권;먼저임
 privilege:명:특전;영광
 procedure:명:순서;수술
-profession:명:직업;공언
+profession:명:직업;전문 직종
 profit:명/동:이익;이익을 얻다
 property:명:부동산;특성
 proportion:명:부분;균형
@@ -234,7 +234,7 @@ quantity:명:양;분량
 radiation:명:복사;방사능
 recession:명:경기 후퇴;물러남
 refugee:명:피난민;망명자
-region:명:지역;부위
+region:명:지방;부위
 religion:명:신앙;종교 단체
 reputation:명:명성;평판이 좋음
 resident:명/형:주민;거주하는
@@ -277,7 +277,6 @@ witness:명/동:증인;목격하다
 agency:명:대리점;기관
 agenda:명:의제;의사일정
 altitude:명:해발;높이
-anniversary:명:주년;기념제
 applicant:명:신청자;응모자
 appliance:명:기기;기구
 artifact:명:인공물;공예품
@@ -322,7 +321,6 @@ flaw:명:흠;결함
 formula:명:방식;분유
 fraction:명:일부;조각
 friction:명:불화;알력
-galaxy:명:은하계;은하수
 geography:명:지리;지형
 geometry:명:기하;형태
 grief:명:비통;비탄
@@ -349,7 +347,7 @@ magnitude:명:크기;중요성
 margin:명:가장자리;차이
 masterpiece:명:명작;대표작
 merit:명/동:가치;받을 만하다
-molecule:명:미분자;작은 입자
+molecule:명:작은 입자;물질의 최소 단위
 monopoly:명:독차지;전매
 nerve:명:용기;긴장
 norm:명:표준;일반적인 것
@@ -361,14 +359,14 @@ parliament:명:의회;입법부
 patent:명/형:특허권;명백한
 pedestrian:명/형:도보 여행자;평범한
 penalty:명:처벌;불이익
-peninsula:명:반도 지역;곶
+peninsula:명:반도 지역;바다로 뻗은 땅
 personality:명:성격;유명인
 pesticide:명:농약;살충 약품
 pioneer:명/동:선구자;개척하다
 plot:명/동:음모;꾸미다
 portion:명:일부;1인분
 portrait:명:묘사;인물 사진
-premise:명:가정;구내
+premise:명:가정;전제 조건
 prey:명/동:사냥감;잡아먹다
 proverb:명:격언;금언
 recipient:명:받는 사람;수상자
@@ -631,7 +629,6 @@ durable:형:오래가는;튼튼한
 dynamic:형:활동적인;힘찬
 eager:형:간절히 바라는;열심인
 earnest:형:성실한;열렬한
-elegant:형:품위 있는;멋진
 eternal:형:끝없는;불멸의
 excessive:형:지나친;심한
 exclusive:형:배타적인;고급의
@@ -650,7 +647,6 @@ formal:형:공식적인;형식적인
 frank:형:숨김없는;노골적인
 genetic:형:유전학의;유전자의
 genuine:형:진짜의;진심의
-gloomy:형:어두운;비관적인
 harsh:형:혹독한;거친
 hollow:형/명:공허한;구멍
 horizontal:형:가로의;평평한
@@ -715,7 +711,6 @@ reliable:형:신뢰할 수 있는;확실한
 remarkable:형:놀라운;뛰어난
 remote:형:먼;원격의
 rigid:형:엄격한;단단한
-ripe:형:여문;적절한 때가 된
 rough:형:대략적인;힘든
 rural:형:농촌의;전원의
 sacred:형:성스러운;종교적인
@@ -766,7 +761,6 @@ visual:형:시각적인;눈으로 보는
 vital:형:생명의;활기찬
 vivid:형:선명한;강렬한
 voluntary:형:자원봉사의;임의의
-wealthy:형:재산이 많은;풍부한
 widespread:형:광범위한;보급된
 willing:형:자발적인;흔쾌한
 worthwhile:형:보람 있는;할 만한
@@ -809,3 +803,7 @@ utterly:부:철저히;아주
 fairly:부:공정하게;상당히
 subsequently:부:그 뒤에;이어서
 overseas:부/형:외국으로;해외의
+steadily:부:착실히;끊임없이
+temporarily:부:잠시;임시로
+primarily:부:우선;본래
+concise:형:간명한;짧은

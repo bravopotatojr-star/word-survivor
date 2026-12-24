@@ -454,7 +454,7 @@ segregate:분리하다
 simulate:모의실험하다
 soar:치솟다
 specify:명시하다
-speculate:짐작하다
+speculate:추측하다
 stabilize:안정시키다
 subside:가라앉다
 suffice:충분하다
@@ -491,7 +491,6 @@ collective:집단의
 competent:역량 있는
 comprehensive:포괄적인
 compulsory:의무적인
-concise:간결한
 conscientious:성실한
 consecutive:연속적인
 conspicuous:눈에 띄는
@@ -635,19 +634,16 @@ paradoxically:역설적으로
 permanently:영구히
 predominantly:대부분
 presumably:짐작건대
-primarily:주로
 readily:손쉽게
 respectively:각각
 seemingly:겉보기에
 simultaneously:동시에
 solely:오직
-steadily:꾸준히
 strictly:엄격히
 strikingly:눈에 띄게
 subsequently:그 후에
 substantially:상당히
 swiftly:신속하게
-temporarily:일시적으로
 thereby:그것에 의해
 thoroughly:철저히
 ultimately:궁극적으로

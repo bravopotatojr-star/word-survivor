@@ -88,7 +88,7 @@ intrinsic:형:고유한;내재적인
 intuition:명:직감;통찰력
 manipulate:동:조작하다;다루다
 mediate:동:조정하다;매개하다
-metaphor:명:비유;상징
+metaphor:명:비유;은유적 표현
 misconception:명:잘못된 생각;착각
 notion:명:생각;관념
 nurture:동/명:기르다;양육
@@ -246,7 +246,7 @@ norm:명:표준;일반적인 것
 novelty:명:새로움;진기한 물건
 nuance:명:뉘앙스;미세한 차이
 nuisance:명:성가신 존재;폐
-obligation:명:책임;은혜
+obligation:명:책임;의무감
 obsession:명:강박 관념;집념
 offspring:명:자식;새끼
 organism:명:생물;유기적 조직체
@@ -260,7 +260,7 @@ plight:명:역경;궁지
 predator:명:약탈자;육식 동물
 predecessor:명:전임자의 것;이전 모델
 prejudice:명/동:편견;편견을 갖게 하다
-premise:명:가정;구내
+premise:명:가정;전제 조건
 prestige:명:명성;명망
 privilege:명/동:특전;특권을 주다
 proficiency:명:능숙함;실력
@@ -406,7 +406,7 @@ implant:동/명:주입하다;이식물
 incur:동:입다;발생시키다
 infer:동:추측하다;암시하다
 inflict:동:입히다;괴롭히다
-infringe:동:위반하다;제한하다
+infringe:동:위반하다;어기다
 inherit:동:상속받다;계승하다
 initiate:동:시작하다;입문시키다
 inject:동:주사하다;투입하다
@@ -454,7 +454,7 @@ segregate:동:차별하다;격리하다
 simulate:동:가장하다;흉내 내다
 soar:동:급증하다;높이 날다
 specify:동:구체화하다;상술하다
-speculate:동:추측하다;투기하다
+speculate:동:짐작하다;투기하다
 stabilize:동:안정되다;고정하다
 subside:동:진정되다;내려앉다
 suffice:동:족하다;만족시키다
@@ -491,7 +491,6 @@ collective:형/명:공동의;공동체
 competent:형:유능한;적격의
 comprehensive:형:종합적인;이해력 있는
 compulsory:형:강제적인;필수의
-concise:형:간명한;짧은
 conscientious:형:양심적인;꼼꼼한
 consecutive:형:잇따른;계속되는
 conspicuous:형:뚜렷한;두드러진
@@ -635,19 +634,16 @@ paradoxically:부:모순되게도;반대로
 permanently:부:영원히;항구적으로
 predominantly:부:주로;압도적으로
 presumably:부:아마;추측건대
-primarily:부:우선;본래
 readily:부:기꺼이;쉽게
 respectively:부:제각기;따로따로
 seemingly:부:외견상;보기에는
 simultaneously:부:일제히;함께
 solely:부:단지;단독으로
-steadily:부:착실히;끊임없이
 strictly:부:엄밀히;절대로
 strikingly:부:두드러지게;현저히
 subsequently:부:나중에;이어서
 substantially:부:대체로;실질적으로
 swiftly:부:재빨리;빠르게
-temporarily:부:잠시;임시로
 thereby:부:그로 인해;그렇게 함으로써
 thoroughly:부:완전히;빈틈없이
 ultimately:부:결국;마침내

@@ -565,7 +565,7 @@ reflect:반사하다
 reform:개혁하다
 refund:환불
 regard:여기다
-region:지방
+region:지역
 register:등록하다
 regret:후회하다
 regular:규칙적인
@@ -651,7 +651,7 @@ sort:종류
 soul:영혼
 spare:남는
 species:생물 종
-specific:구체적인
+specific:명확한
 spill:엎지르다
 spirit:정신
 split:쪼개다
@@ -835,3 +835,9 @@ virtual:가상의
 alike:똑같이
 afterward:나중에
 collaborate:공동 작업하다
+galaxy:은하
+anniversary:기념일
+ripe:익은
+gloomy:우울한
+elegant:우아한
+wealthy:부유한

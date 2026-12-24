@@ -484,7 +484,7 @@ hurt:다치다
 join:가입하다
 keep:지키다
 knock:두드리다
-last:지속되다
+last:마지막의
 lead:이끌다
 lend:빌려주다
 lie:거짓말하다

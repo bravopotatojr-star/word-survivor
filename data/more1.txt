@@ -4,7 +4,7 @@ accurate:형:정밀한;틀림없는
 adapt:동:맞추다;각색하다
 admire:동:감탄하다;칭찬하다
 adopt:동:입양하다;받아들이다
-afford:동:살 여유가 있다;제공하다
+afford:동:살 여유가 있다;감당하다
 ancestor:명:선조;원형
 anxious:형:걱정하는;열망하는
 apologize:동:사죄하다;용서를 빌다
@@ -479,7 +479,7 @@ organ:명:장기;오르간
 origin:명:출신;근원
 overall:형/부:종합적인;대체로
 owe:동:신세 지다;~의 덕분이다
-oxygen:명:산소 원소;산소 가스
+oxygen:명:산소 기체;숨 쉴 때 마시는 기체
 pace:명/동:걸음;서성거리다
 pale:형:창백해진;연한
 panic:명/동:공황;당황하다
@@ -565,7 +565,7 @@ reflect:동:반영하다;숙고하다
 reform:동/명:개선하다;개혁
 refund:명/동:환불금;환불하다
 regard:동/명:간주하다;관심
-region:명:지역;부위
+region:명:지방;부위
 register:동/명:기록하다;명부
 regret:동/명:유감스럽게 생각하다;유감
 regular:형:정기적인;보통의
@@ -651,7 +651,7 @@ sort:명/동:유형;분류하다
 soul:명:넋;사람
 spare:형/동:예비의;아끼다
 species:명:종;종류
-specific:형:특정한;명확한
+specific:형:특정한;구체적인
 spill:동/명:쏟다;유출
 spirit:명:기분;영혼
 split:동/명:나누다;분열
@@ -811,7 +811,7 @@ appropriate:형/동:알맞은;도용하다
 conduct:동/명:지휘하다;행동
 demonstrate:동:보여주다;시위하다
 interpret:동:통역하다;이해하다
-empire:명:대기업;왕국
+empire:명:왕국;거대 조직
 infection:명:전염병;전염
 bacteria:명:박테리아;미생물
 cell:명:감방;휴대전화
@@ -834,3 +834,9 @@ virtual:형:사실상의;실질적인
 alike:부/형:비슷하게;비슷한
 afterward:부:그 후에;뒤에
 collaborate:동:협력하다;함께 일하다
+galaxy:명:은하계;은하수
+anniversary:명:주년;기념제
+ripe:형:여문;적절한 때가 된
+gloomy:형:어두운;비관적인
+elegant:형:품위 있는;멋진
+wealthy:형:재산이 많은;풍부한

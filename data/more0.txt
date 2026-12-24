@@ -40,7 +40,7 @@ language:명:말;말투
 learn:동:알게 되다;익히다
 library:명:서재;장서
 museum:명:미술관;전시관
-neighbor:명:옆 사람;이웃 나라
+neighbor:명:이웃 사람;옆 사람
 practice:동/명:연습;관행
 problem:명:골칫거리;난제
 quiet:형:고요한;말이 없는
@@ -484,7 +484,7 @@ hurt:동/형:아프게 하다;다친
 join:동:참여하다;연결하다
 keep:동:유지하다;계속하다
 knock:동/명:노크;치다
-last:동/형:마지막의;지난
+last:형/동:지난;지속되다
 lead:동/명:안내하다;선두
 lend:동:대출하다;보태다
 lie:동/명:눕다;거짓말
@@ -730,7 +730,7 @@ anyway:부:아무튼;그래도
 carefully:부:조심스럽게;신중히
 certainly:부:확실히;물론
 clearly:부:분명히;명확하게
-easily:부:수월하게;확실히
+easily:부:수월하게;단연
 even:부/형:~조차;짝수의
 exactly:부:바로;꼭
 finally:부:결국;마지막으로
