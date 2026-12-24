@@ -444,9 +444,9 @@ function pickWord(noRev) {
   const known = ws.filter(w => stats[w.en] && stats[w.en].b > 0 && !isDue(w));
   const backlog = TIERS.reduce((n, T) => n + T.words.filter(w => stats[w.en] && !S.asked.has(w.en) && (!stats[w.en].b || isDue(w))).length, 0); // 밀린 복습
   const mul = noRev ? 1.4 : 1, oldest = () => due.sort((a, b) => stats[a.en].d - stats[b.en].d)[Math.floor(Math.random() * Math.min(5, due.length))];
-  const acc10 = S.recent.length >= 5 ? S.recent.filter(Boolean).length / S.recent.length : 0.8, newOk = () => (S.freshN || 0) < (acc10 >= 0.8 ? 10 : acc10 >= 0.65 ? 6 : 3) || backlog < 60;
-  if (due.length && Math.random() < 0.5 * mul) return oldest();
-  if (weak.length && Math.random() < 0.4 * mul) return rnd(weak);
+  const acc10 = S.recent.length >= 5 ? S.recent.filter(Boolean).length / S.recent.length : 0.8, newOk = () => (S.freshN || 0) < (acc10 >= 0.8 ? 24 : acc10 >= 0.65 ? 14 : 7) || backlog < 120; // 한 판의 단어 폭이 좁아지지 않게 새 단어 몫을 넉넉히
+  if (due.length && Math.random() < 0.3 * mul) return oldest();
+  if (weak.length && Math.random() < 0.25 * mul) return rnd(weak);
   if (fresh.length && newOk()) { S.freshN = (S.freshN || 0) + 1; return rnd(fresh); }
   if (known.length && Math.random() < REVISIT) { // 자주 맞힌 단어일수록 덜 나온다
     let tot = 0; const wt = known.map(w => (tot += 1 / (1 + stats[w.en].c * stats[w.en].b)));
@@ -474,7 +474,7 @@ function distractors(w) {
 function applyAnswer(w, ok, fast) {
   const was = isMastered(w), firstTime = !S.asked.has(w.en);
   record(w.en, ok, S.soft, S.strong); S.soft = false; S.strong = false;
-  if (ok && firstTime && !S.only && !S.revenge && (!S.noEcho || S.review.length < 4)) S.review.push({ w, due: S.qn + 6, echo: true, mode: S.qMode }); // 맞힌 새 단어도 조금 뒤에 한 번 더(되새김)
+  // 맞힌 단어는 그 판에 다시 묻지 않는다(다음 복습은 다른 날의 몫)
   S.asked.add(w.en); S.lastW = w; S.recent.push(ok); if (S.recent.length > 10) S.recent.shift();
   const ts = S.tierStat[w.tier];
   if (ok) {
@@ -490,7 +490,7 @@ function applyAnswer(w, ok, fast) {
     S.wrong++; ts.w++; S.combo = 0;
     if (!S.missed.includes(w)) S.missed.push(w);
     if (!S.missedAll.includes(w)) S.missedAll.push(w);
-    if (!S.revenge) S.review.push({ w, due: S.qn + 3 }); // 리벤지에서 또 놓친 단어는 이번 판에는 다시 내지 않는다(리벤지 목록에 남는다)
+    if (!S.revenge && !(S.backed || (S.backed = new Set())).has(w.en)) { S.backed.add(w.en); S.review.push({ w, due: S.qn + 4 }); } // 놓친 단어는 한 판에 한 번만 돌아온다 // 리벤지에서 또 놓친 단어는 이번 판에는 다시 내지 않는다(리벤지 목록에 남는다)
   }
 }
 
