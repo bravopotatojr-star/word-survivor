@@ -1619,7 +1619,7 @@ function draw(now) {
   g.globalAlpha = 1;
   if ((S.movedT || 0) < 0.8 && !S.paused) { // 아직 움직여 보지 않았다: 조작 안내
     g.globalAlpha = 0.65 + Math.sin(now / 200) * 0.35; label(TOUCH ? '👆 화면을 끌어서 이동!' : '드래그 · WASD로 이동!', W / 2, H * 0.74, '#fff', F(26));
-    label('가만히 있으면 잡힌다', W / 2, H * 0.66 + 36, '#ffd75e', F(18)); g.globalAlpha = 1;
+    label('가만히 있으면 잡힌다', W / 2, H * 0.74 + 36, '#ffd75e', F(18)); g.globalAlpha = 1;
   }
   if (fev) label(`🔥 FEVER ${Math.ceil(S.fever)}`, W / 2, 150, '#ffd75e', F(24));
 
