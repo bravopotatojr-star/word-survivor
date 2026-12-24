@@ -88,7 +88,7 @@ function loadDays() {
   });
 }
 const loading = Promise.all([
-  ...['hero', 'slime', 'bat', 'imp', 'golem', 'bull', 'owl', 'boss', 'worm', 'knight', 'dragon', 'chest', 'it_bomb', 'it_magnet', 'it_heart', 'it_clock'].map(k => loadImg(k, `assets/sprites/${k}.png`)),
+  ...['hero', 'slime', 'bat', 'imp', 'golem', 'bull', 'owl', 'boss', 'worm', 'knight', 'dragon', 'chest', 'it_bomb', 'it_magnet', 'it_heart', 'it_clock', 'w_drone', 'w_rocket', 'w_boom'].map(k => loadImg(k, `assets/sprites/${k}.png`)),
   loadImg('ground', 'assets/backgrounds/ws_ground.webp'), loadImg('title', 'assets/backgrounds/ws_title.webp'),
   loadDays(),
 ]);
@@ -322,16 +322,27 @@ const BOSSES = [
 // 첫 판은 늘 같은 셋으로 시작하고, 그 뒤로는 자리마다 무작위
 const hasPlayed = () => Object.keys(meta.hi).length > 0 || Object.keys(meta.ach).length > 0 || meta.streak > 0 || meta.gold > 0;
 const pickBosses = () => BOSSES.map(pair => pair[hasPlayed() ? Math.floor(Math.random() * pair.length) : 0]);
+// 강화가 모두 5단계에 이르면 고를 것이 없으므로, 그때를 위한 덤 보상
+const SPARE = [
+  { n: '❤️ 체력 회복', d: '체력을 40 회복한다', k: 'hp', c: '#ff7b8a', spare: true, f: p => p.hp = Math.min(p.maxHp, p.hp + 40) },
+  { n: '⭐ 점수 +500', d: '바로 점수에 더한다', c: '#ffd75e', spare: true, f: () => S.score += 500 },
+  { n: '⚡ 필살 충전', d: '필살 게이지를 가득 채운다', c: '#ffe45e', spare: true, f: () => S.charge = S.chargeNeed },
+];
+const MAX_UP = 5; // 모든 강화는 5단계까지
 const UPGRADES = [
   { n: '🔥 공격력 +1', d: '마법탄과 책이 더 아프다', k: 'dmg', c: '#ff7b5e', f: p => p.dmg += 1 },
-  { n: '⚡ 연사 속도 +20%', d: '마법탄을 더 자주 쏜다', k: 'rate', c: '#ffe45e', f: p => p.rate *= 0.8, ok: p => p.rate > 0.16 },
-  { n: '✨ 발사 수 +1', d: '마법탄이 부채꼴로 나간다', k: 'shots', c: '#a8f0ff', f: p => p.shots++, ok: p => p.shots < 6 },
-  { n: '📚 회전하는 책 +1', d: '주위를 돌며 닿은 적을 때린다', k: 'orbit', c: '#c9a0ff', f: p => p.orbit++, ok: p => p.orbit < 5 },
-  { n: '💥 폭발탄', d: '마법탄이 터져 주변 적도 맞는다', k: 'aoe', c: '#ff9a3c', f: p => p.aoe += 1, ok: p => p.aoe < 4 },
-  { n: '🎯 관통 +1', d: '마법탄이 적을 뚫고 지나간다', k: 'pierce', c: '#7fd0ff', f: p => p.pierce++, ok: p => p.pierce < 4 && !p.lance },
-  { n: '👟 이동 속도 +12%', d: '더 빨리 피한다', k: 'speed', c: '#8ef0a0', f: p => p.speed *= 1.12, ok: p => p.speed < 330 },
+  { n: '⚡ 연사 속도 +20%', d: '마법탄을 더 자주 쏜다', k: 'rate', c: '#ffe45e', f: p => p.rate *= 0.8 },
+  { n: '✨ 발사 수 +1', d: '마법탄이 부채꼴로 나간다', k: 'shots', c: '#a8f0ff', f: p => p.shots++ },
+  { n: '📚 회전하는 책 +1', d: '주위를 돌며 닿은 적을 때린다', k: 'orbit', c: '#c9a0ff', f: p => p.orbit++ },
+  { n: '💥 폭발탄', d: '마법탄이 터져 주변 적도 맞는다', k: 'aoe', c: '#ff9a3c', f: p => p.aoe += 1 },
+  { n: '🎯 관통 +1', d: '마법탄이 적을 뚫고 지나간다', k: 'pierce', c: '#7fd0ff', f: p => p.pierce++, ok: p => !p.lance },
+  { n: '👟 이동 속도 +12%', d: '더 빨리 피한다', k: 'speed', c: '#8ef0a0', f: p => p.speed *= 1.12 },
   { n: '❤️ 최대 체력 +20', d: '체력도 20 회복', k: 'hp', c: '#ff7b8a', f: p => { p.maxHp += 20; p.hp = Math.min(p.maxHp, p.hp + 20); } },
-  { n: '🧲 자석 범위 +50%', d: '멀리 있는 보석도 끌려온다', k: 'magnet', c: '#5ee0ff', f: p => p.magnet *= 1.5, ok: p => p.magnet < 400 },
+  { n: '🧲 자석 범위 +50%', d: '멀리 있는 보석도 끌려온다', k: 'magnet', c: '#5ee0ff', f: p => p.magnet *= 1.4 },
+  // 새 무기: 처음 고르면 생기고, 고를 때마다 강해진다
+  { n: '❄️ 서리 장판', d: '발밑의 얼음이 적을 늦추고 얼린다', k: 'frost', c: '#a8f0ff', f: p => p.frost++ },
+  { n: '🚀 로켓 드론', d: '곁을 떠다니며 유도 로켓을 쏜다', k: 'drone', c: '#ffb84a', f: p => p.drone++ },
+  { n: '🪃 부메랑', d: '날아갔다 돌아오며 두 번 벤다', k: 'boom', c: '#7f9bff', f: p => p.boom++ },
   // 진화: 두 강화를 충분히 올리면 열린다
   { n: '🌪️ 진화: 책 폭풍', d: '책이 커지고 넓게 돌며 2배로 아프다', evo: true, f: p => p.storm = 1, ok: p => p.orbit >= 3 && p.dmg >= 4 && !p.storm },
   { n: '☄️ 진화: 유성우', d: '하늘에서 유성이 계속 떨어진다', evo: true, f: p => p.rain = 1, ok: p => p.aoe >= 2 && p.shots >= 3 && !p.rain },
@@ -345,8 +356,8 @@ function newGame(ci, only, day) { // only: 이 단어들만 낸다(리벤지 매
     right: 0, wrong: 0, tierStat: TIERS.map(() => ({ r: 0, w: 0 })), missed: [], review: [], asked: new Set(), qn: 0, recent: [],
     charge: 0, chargeNeed: 30, newMastered: 0, chestsOpened: 0, ups: {}, revLog: [], bossKills: 0, score: 0, bossLog: [], missedAll: [],
     spawnAcc: SPAWN.map(() => 0), rings: RINGS.slice(), bosses: day ? [] : pickBosses(), finalK: 'boss', warn: null, boss: null, arena: null,
-    p: { x: 0, y: 0, r: 14, hp: 100 + meta.up.hp * 10, maxHp: 100 + meta.up.hp * 10, speed: 195, dmg: 2 * (1 + meta.up.atk * 0.1), rate: 0.42, shots: 1, pierce: 0, magnet: 125, inv: 0, orbit: 0, aoe: 0, face: 1, walk: 0 },
-    enemies: [], bullets: [], eb: [], zones: [], gems: [], chests: [], items: [], itemT: 12, freeze: 0, texts: [], fx: [],
+    p: { x: 0, y: 0, r: 14, hp: 100 + meta.up.hp * 10, maxHp: 100 + meta.up.hp * 10, speed: 195, dmg: 2 * (1 + meta.up.atk * 0.1), rate: 0.42, shots: 1, pierce: 0, magnet: 125, inv: 0, orbit: 0, aoe: 0, frost: 0, drone: 0, boom: 0, face: 1, walk: 0 },
+    enemies: [], bullets: [], rockets: [], booms: [], eb: [], zones: [], gems: [], chests: [], items: [], itemT: 12, freeze: 0, texts: [], fx: [],
   };
   panel(''); onKey = null; touch.id = null; music('battle');
 }
@@ -528,17 +539,60 @@ function spellRush() {
 function grit() { S.missLv = (S.missLv || 0) + 1; if (S.missLv % 2) return null; const u = rnd(upgradeChoices()); applyUp(u); return u; }
 function applyUp(u) { u.f(S.p); S.ups[u.n] = (S.ups[u.n] || 0) + 1; return u; }
 // 진화(조건을 채운 강화)는 고를 수 있게 되는 즉시 첫 칸에 나온다
-function upgradeChoices(n = 3) { const ok = UPGRADES.filter(u => !u.ok || u.ok(S.p)); return [...ok.filter(u => u.evo), ...shuffle(ok.filter(u => !u.evo))].slice(0, n); }
+function upgradeChoices(n = 3) { const ok = UPGRADES.filter(u => (u.evo || (S.ups[u.n] || 0) < MAX_UP) && (!u.ok || u.ok(S.p))); return [...ok.filter(u => u.evo), ...shuffle(ok.filter(u => !u.evo)), ...SPARE].slice(0, n); }
 function showUpgrades(bonus) {
   const picks = upgradeChoices();
   panel(`<div class="panel"><div class="tag">강화를 골라라</div>
-    <div class="opts col" style="margin-top:12px">${picks.map((u, i) => `<button class="${u.evo ? 'gold evo' : ''}"><b>${i + 1}</b>${u.n}${u.evo ? '' : ` <i class="ulv">Lv.${(S.ups[u.n] || 0) + 1}</i>`} <small>${u.d}</small></button>`).join('')}</div></div>`, true);
+    <div class="opts col" style="margin-top:12px">${picks.map((u, i) => `<button class="${u.evo ? 'gold evo' : ''}"><b>${i + 1}</b>${u.n}${u.evo || u.spare ? '' : ` <i class="ulv">${(S.ups[u.n] || 0) + 1 >= MAX_UP ? 'MAX' : 'Lv.' + ((S.ups[u.n] || 0) + 1)}</i>`} <small>${u.d}</small></button>`).join('')}</div></div>`, true);
   const t0 = performance.now();
   const take = i => { if (!picks[i] || performance.now() - t0 < 400) return; const got = applyUp(picks[i]); if (bonus) { const u = rnd(upgradeChoices()); applyUp(u); S.texts.push({ hud: true, y: H * 0.36, t: 2, s: '🔁 리벤지 성공! ' + u.n, c: '#ffd75e', big: true }); } resume(); burst(); powerUp(got); };
   [...ui.querySelectorAll('button')].forEach((b, i) => b.onclick = () => take(i));
   onKey = k => { if (k >= '1' && k <= '3') take(+k - 1); };
 }
 function resume() { clearInterval(quizTimer); panel(''); onKey = null; S.paused = false; touch.dx = touch.cx - touch.ox; touch.dy = touch.cy - touch.oy; S.p.inv = Math.max(S.p.inv, 1.5); }
+// 새 무기 셋의 동작. nearest는 가장 가까운 적(없으면 null).
+const onScreen = e => Math.abs(e.x - S.p.x) < W / 2 + 10 && Math.abs(e.y - S.p.y) < H / 2 + 10;
+function launchRocket(tg, a) { const d = S.drone || S.p; S.rockets.push({ x: d.x, y: d.y, tg, a, v: 140, t: 3 }); }
+function throwBoom(a) { S.booms.push({ x: S.p.x, y: S.p.y, a, t: 0, rot: 0, back: false, hit: new Set() }); }
+function weapons(dt, nearest) {
+  const p = S.p, es = S.enemies;
+  if (p.frost) { // 서리 장판: 안에 든 적은 느려지고 0.5초마다 피해
+    const R = 78 + p.frost * 16; S.frostT = (S.frostT || 0) - dt; const tick = S.frostT <= 0; if (tick) S.frostT = 0.5;
+    for (const e of es) if (e.hp > 0 && Math.hypot(e.x - p.x, e.y - p.y) < R + e.r) { e.chill = 0.3; if (tick) hit(e, 0.5 + p.frost * 0.5 + p.dmg * 0.22); }
+  }
+  if (p.drone) { // 로켓 드론: 주인공 어깨 옆을 따라다니며 화면 안의 적에게 유도 로켓을 쏜다
+    const tx = p.x - p.face * 38, ty = p.y - 44 + Math.sin(S.time * 3) * 6, d = S.drone || (S.drone = { x: tx, y: ty });
+    d.x += (tx - d.x) * Math.min(1, dt * 6); d.y += (ty - d.y) * Math.min(1, dt * 6);
+    S.droneT = (S.droneT || 0) - dt;
+    if (S.droneT <= 0) {
+      const pool = es.filter(e => e.hp > 0 && onScreen(e));
+      if (pool.length) { S.droneT = Math.max(0.9, 2.3 - p.drone * 0.28); const n = 1 + (p.drone >= 3) + (p.drone >= 5); for (let k = 0; k < n; k++) launchRocket(S.boss && onScreen(S.boss) && Math.random() < 0.5 ? S.boss : rnd(pool), -1.57 + (k - (n - 1) / 2) * 0.7); sfx('shoot', 70); }
+    }
+  }
+  for (const r of S.rockets) {
+    r.t -= dt; if (!r.tg || r.tg.hp <= 0) r.tg = nearest && nearest.hp > 0 ? nearest : null;
+    if (r.tg) { let da = Math.atan2(r.tg.y - r.y, r.tg.x - r.x) - r.a; da = Math.atan2(Math.sin(da), Math.cos(da)); r.a += clamp(da, -7 * dt, 7 * dt); }
+    r.v = Math.min(540, r.v + 800 * dt); r.x += Math.cos(r.a) * r.v * dt; r.y += Math.sin(r.a) * r.v * dt;
+    if (Math.random() < 0.6) S.fx.push({ x: r.x - Math.cos(r.a) * 12, y: r.y - Math.sin(r.a) * 12, vx: 0, vy: 0, t: 0.25, c: '#ffb84a' });
+    if ((r.tg && Math.hypot(r.x - r.tg.x, r.y - r.tg.y) < r.tg.r + 12) || r.t <= 0) { // 폭발
+      const R = 60 + p.drone * 7; r.dead = true;
+      for (const o of es) if (o.hp > 0 && Math.hypot(r.x - o.x, r.y - o.y) < R + o.r) { hit(o, p.dmg * 1.5 + 2 + p.drone); if (!o.boss) o.kb = 160; }
+      S.fx.push({ x: r.x, y: r.y, ring: R, t: 0.3, c: '#ffb84a' }, { x: r.x, y: r.y, flash: R * 0.7, t: 0.08 }); S.shake = Math.max(S.shake, 0.04); sfx('kill', 120);
+    }
+  }
+  S.rockets = S.rockets.filter(r => !r.dead);
+  if (p.boom) { // 부메랑: 가장 가까운 적 쪽으로 던진다
+    S.boomT = (S.boomT || 0) - dt;
+    if (S.boomT <= 0 && nearest) { S.boomT = Math.max(1.3, 2.6 - p.boom * 0.22); const n = 1 + (p.boom >= 3) + (p.boom >= 5), a = Math.atan2(nearest.y - p.y, nearest.x - p.x); for (let k = 0; k < n; k++) throwBoom(a + (k - (n - 1) / 2) * 0.55); }
+  }
+  for (const b of S.booms) {
+    b.t += dt; b.rot += dt * 20;
+    if (!b.back) { const v = 560 * Math.max(0.12, 1 - b.t / 0.6); b.x += Math.cos(b.a) * v * dt; b.y += Math.sin(b.a) * v * dt; if (b.t >= 0.6) { b.back = true; b.hit = new Set(); } } // 돌아올 때 한 번 더 벤다
+    else { const d = Math.hypot(p.x - b.x, p.y - b.y) || 1, v = 560 * Math.min(1, (b.t - 0.6) * 3 + 0.15); b.x += (p.x - b.x) / d * v * dt; b.y += (p.y - b.y) / d * v * dt; if (d < 26 || b.t > 4) b.dead = true; }
+    for (const e of es) if (e.hp > 0 && !b.hit.has(e) && Math.hypot(b.x - e.x, b.y - e.y) < e.r + 18 + p.boom * 2) { b.hit.add(e); hit(e, p.dmg * 1.2 + p.boom * 0.8); if (!e.boss) e.kb = 130; }
+  }
+  S.booms = S.booms.filter(b => !b.dead);
+}
 // 드롭 아이템: 적이 가끔 떨어뜨린다. 닿으면 바로 터진다.
 const ITEMS = {
   bomb: { c: '#ff9a3c', s: '💣 대폭발!' }, magnet: { c: '#5ee0ff', s: '🧲 보석 싹쓸이!' }, heart: { c: '#ff7b8a', s: '+30 ♥' }, clock: { c: '#a8f0ff', s: '⏳ 시간 정지!' },
@@ -582,6 +636,9 @@ function powerUp(u) {
     else if (u.k === 'orbit') S.spinT = 2.5;                                                               // 책이 빠르게 돈다
     else if (u.k === 'speed') S.trailT = 4;                                                                // 잔상
     else if (u.k === 'magnet') for (const m of S.gems) m.pull = true;                                      // 보이는 보석을 전부 끌어온다
+    else if (u.k === 'frost') { S.freeze = Math.max(S.freeze, 1.5); S.fx.push({ x: p.x, y: p.y, ring: 260, t: 0.5, c }); }               // 주변이 잠깐 얼어붙는다
+    else if (u.k === 'drone') { S.drone = S.drone || { x: p.x, y: p.y - 44 }; for (let i = 0; i < 5; i++) launchRocket(null, -1.57 + (i - 2) * 0.6); } // 로켓 다섯 발
+    else if (u.k === 'boom') for (let i = 0; i < 4; i++) throwBoom(a0 + i * 1.571);                         // 네 방향으로 던진다
     else if (u.k === 'hp') S.texts.push({ x: p.x, y: p.y - 40, t: 1, s: '+20 ♥', c: '#58e08f' });
   }
 }
@@ -841,7 +898,7 @@ function director(dt) {
       const b = S.warn.b; S.warn = null; S.finalK = b.k;
       for (const e of S.enemies) { e.hp = 0; S.gems.push({ x: e.x, y: e.y, v: 1 }); puff(e, 5); } // 잡몹은 보석이 되어 사라진다
       S.enemies = [];
-      const dps = p.dmg * p.shots / p.rate * (p.lance ? 1.5 : 1) + p.orbit * 3 * (p.storm ? 2.5 : 1) + (p.rain ? p.dmg * 2 : 0), tough = clamp(dps * (b.final ? 30 : 18) / b.hp, 1, b.final ? 3.6 : 2.6); // 센 빌드에는 더 단단하게: 몇 초 만에 녹지 않도록
+      const dps = p.dmg * p.shots / p.rate * (p.lance ? 1.5 : 1) + p.orbit * 3 * (p.storm ? 2.5 : 1) + (p.rain ? p.dmg * 2 : 0) + p.frost * 2 + p.drone * (p.dmg * 0.8 + 2) + p.boom * (p.dmg * 0.5 + 1), tough = clamp(dps * (b.final ? 30 : 18) / b.hp, 1, b.final ? 3.6 : 2.6); // 센 빌드에는 더 단단하게: 몇 초 만에 녹지 않도록
       const a = Math.random() * 6.283, e = spawnAt(b, p.x + Math.cos(a) * 280, p.y + Math.sin(a) * 280, tough);
       e.boss = true; e.cd = 2.5; e.cd2 = 5; e.state = 'chase'; e.hp = e.maxHp = Math.round(e.hp * 1.25); e.dmg = Math.round(e.dmg * 1.15); // 보스 체력 +25%, 피해 +15%
       S.boss = e; S.arena = { x: p.x, y: p.y, r: H > W ? W / 2 - 8 : H / 2 - 46 }; S.bossT0 = S.time; S.shake = 0.3; sfx('boss');
@@ -983,7 +1040,7 @@ function update(dt) {
       if (a && bd > a.r - e.r) { e.x = a.x + (e.x - a.x) / bd * (a.r - e.r); e.y = a.y + (e.y - a.y) / bd * (a.r - e.r); if (e.state === 'dash') e.st = 0; }
     } else {
       if (d > far) { const a = Math.random() * 6.283; e.x = p.x + Math.cos(a) * viewR(); e.y = p.y + Math.sin(a) * viewR(); d = viewR(); } // 멀어진 적은 화면 밖 근처로 다시 온다
-      let sp = S.freeze > 0 ? Math.min(0, -e.kb) : e.speed - e.kb; e.kb = Math.max(0, e.kb - 700 * dt);
+      let sp = S.freeze > 0 ? Math.min(0, -e.kb) : e.speed - e.kb; if (e.chill > 0) { e.chill -= dt; if (sp > 0) sp *= 0.5; } e.kb = Math.max(0, e.kb - 700 * dt);
       if (e.ranged && sp > 0) { // 거리를 유지하며 쏜다
         if (d < 230) sp = -sp * 0.6; else if (d < 290) sp = 0;
         e.cd -= dt;
@@ -1044,6 +1101,7 @@ function update(dt) {
     }
   }
   S.bullets = S.bullets.filter(b => !b.dead);
+  weapons(dt, nearest);
   S.enemies = es.filter(e => e.hp > 0);
 
   for (const b of S.eb) { // 적의 탄
@@ -1162,6 +1220,13 @@ function draw(now) {
     g.fillStyle = c; g.beginPath(); g.moveTo(m.x, y - s); g.lineTo(m.x + s * 0.7, y); g.lineTo(m.x, y + s); g.lineTo(m.x - s * 0.7, y); g.fill();
     g.fillStyle = '#fff'; g.fillRect(m.x - 2, y - s * 0.5, 2, 2);
   }
+  if (p.frost) { // 서리 장판
+    const R = 78 + p.frost * 16, gr = g.createRadialGradient(p.x, p.y + 10, R * 0.2, p.x, p.y + 10, R);
+    gr.addColorStop(0, 'rgba(168,240,255,0.05)'); gr.addColorStop(0.8, 'rgba(168,240,255,0.2)'); gr.addColorStop(1, 'rgba(168,240,255,0)');
+    g.fillStyle = gr; g.beginPath(); g.ellipse(p.x, p.y + 10, R, R * 0.92, 0, 0, 7); g.fill();
+    g.strokeStyle = 'rgba(210,250,255,0.55)'; g.lineWidth = 2; g.setLineDash([6, 10]); g.lineDashOffset = -now / 60; g.beginPath(); g.ellipse(p.x, p.y + 10, R * 0.94, R * 0.86, 0, 0, 7); g.stroke(); g.setLineDash([]);
+    g.fillStyle = 'rgba(255,255,255,0.8)'; for (let i = 0; i < 6 + p.frost * 2; i++) { const a = i * 2.4 + now / 900, rr = R * (0.25 + (i * 0.37 + now / 2600) % 0.7); g.fillRect(p.x + Math.cos(a) * rr - 1.5, p.y + 10 + Math.sin(a) * rr * 0.9 - 1.5, 3, 3); }
+  }
   for (const it of S.items) if (it.t > 4 || Math.floor(now / 120) % 2) { glow(it.x, it.y, 30 + Math.sin(now / 130) * 5, ITEMS[it.k].c, 0.35); sprite('it_' + it.k, it.x, it.y + Math.sin(now / 180 + it.x) * 4, 54); } // 사라지기 직전에는 깜빡인다
   for (const c of S.chests) { glow(c.x, c.y, 40 + Math.sin(now / 150) * 6, '#ffd75e', 0.25); sprite('chest', c.x, c.y + Math.sin(now / 200) * 3, 56); }
 
@@ -1194,6 +1259,10 @@ function draw(now) {
     if (e.stun > 0) label('💫', e.x, e.y - e.size / 2 - 10, '#fff', F(22));
     if (!e.boss && e.hp < e.maxHp) { const w = e.r * 2, y = e.y - e.size / 2 - 6; g.fillStyle = '#000'; g.fillRect(e.x - w / 2 - 1, y - 1, w + 2, 6); g.fillStyle = e.elite ? '#ffd75e' : '#ff5c6f'; g.fillRect(e.x - w / 2, y, w * Math.max(0, e.hp) / e.maxHp, 4); }
   }
+  const spin = (k, x, y, rot, size) => { const im = IMG[k]; if (!im) return; g.save(); g.translate(Math.round(x), Math.round(y)); g.rotate(rot); g.drawImage(im, -size / 2, -size / 2, size, size); g.restore(); };
+  for (const b of S.booms) { glow(b.x, b.y, 22, '#7f9bff', 0.3); spin('w_boom', b.x, b.y, b.rot, 40 + p.boom * 3); }
+  for (const r of S.rockets) { glow(r.x, r.y, 16, '#ffb84a', 0.4); spin('w_rocket', r.x, r.y, r.a, 34); }
+  if (p.drone && S.drone) { shadow(S.drone.x, p.y + 30, 10); glow(S.drone.x, S.drone.y, 20, '#5ee0ff', 0.25); sprite('w_drone', S.drone.x, S.drone.y, 46, p.face < 0); }
   for (let k = 0; k < p.orbit; k++) { // 회전하는 책
     const R = p.storm ? 132 : 76, a = t * 3.2 + (S.spinA || 0) + k * 6.283 / p.orbit, bx = p.x + Math.cos(a) * R, by = p.y + Math.sin(a) * R;
     glow(bx, by, p.storm ? 34 : 17, p.storm ? '#ffb84a' : '#7fd4ff', p.storm ? 0.45 : 0.3);

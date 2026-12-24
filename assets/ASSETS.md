@@ -46,3 +46,11 @@ bull·owl·imp·chest와 효과음의 정확한 프롬프트 문구는 기록해
 | sprites/it_magnet.png | 〃 | red and silver horseshoe magnet with blue sparks | 72 | 〃 |
 | sprites/it_heart.png | 〃 | red heart potion in a round glass bottle with a cork | 73 | 〃 |
 | sprites/it_clock.png | 〃 | golden hourglass with glowing cyan sand | 74 | 〃 |
+
+## 새 무기 (64×64)
+
+| 파일 | 도구 | 프롬프트 요지 | seed | 후처리 |
+|---|---|---|---|---|
+| sprites/w_drone.png | generate_image 640² (dpxl 1.0) | small round floating brass magic drone, one glowing cyan eye, propeller wings | 81 | pixelize 64 + remove_bg |
+| sprites/w_rocket.png | 〃 | small red and white rocket pointing right, flame at the back | 82 | 〃 |
+| sprites/w_boom.png | 〃 | wooden V-shaped boomerang with blue runes and golden tips | 83 | 〃 |
