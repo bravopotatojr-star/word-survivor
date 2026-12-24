@@ -18,7 +18,6 @@ autonomy:자율성
 benevolent:자비로운
 breakthrough:돌파구
 coherent:조리 있는
-collaborate:공동 작업하다
 commodity:상품
 compatible:양립할 수 있는
 compel:강요하다
@@ -36,12 +35,12 @@ credibility:신뢰성
 criterion:기준
 cultivate:경작하다
 deceive:속이다
-deduce:연역하다
+deduce:추론해 내다
 deliberate:고의적인
 depict:묘사하다
 deteriorate:악화되다
 deviate:벗어나다
-dilemma:진퇴양난
+dilemma:어려운 선택
 discard:폐기하다
 discrepancy:불일치
 disguise:변장하다
@@ -101,7 +100,7 @@ plausible:그럴듯한
 pragmatic:실용적인
 precede:선행하다
 predominant:우세한
-prevail:만연하다
+prevail:우세하다
 profound:심오한
 prolong:장기화하다
 prone:경향이 있는
@@ -255,7 +254,7 @@ outbreak:발발
 outlook:전망
 paradigm:패러다임
 parasite:기생충
-peril:위험
+peril:심각한 위험
 pesticide:살충제
 plight:곤경
 predator:포식자
@@ -455,7 +454,7 @@ segregate:분리하다
 simulate:모의실험하다
 soar:치솟다
 specify:명시하다
-speculate:추측하다
+speculate:짐작하다
 stabilize:안정시키다
 subside:가라앉다
 suffice:충분하다
@@ -469,7 +468,7 @@ transmit:전송하다
 trigger:촉발하다
 undertake:떠맡다
 unify:통일하다
-uphold:떠받치다
+uphold:지지하다
 utilize:이용하다
 verify:검증하다
 violate:어기다
@@ -480,7 +479,7 @@ absurd:터무니없는
 acute:급성의
 adjacent:인접한
 adverse:불리한
-affluent:부유한
+affluent:풍족한
 ample:넉넉한
 arid:건조한
 auditory:청각의
@@ -493,7 +492,6 @@ competent:역량 있는
 comprehensive:포괄적인
 compulsory:의무적인
 concise:간결한
-concrete:구체적인
 conscientious:성실한
 consecutive:연속적인
 conspicuous:눈에 띄는
@@ -592,9 +590,9 @@ ubiquitous:어디에나 있는
 unanimous:만장일치의
 unprecedented:전례 없는
 vague:막연한
-viable:생존 가능한
+viable:실행 가능한
 vicious:잔인한
-volatile:휘발성의
+volatile:불안정한
 wary:경계하는
 accordingly:그에 따라
 allegedly:주장에 따르면
@@ -615,7 +613,7 @@ explicitly:명시적으로
 hence:그러므로
 implicitly:암묵적으로
 inadvertently:무심코
-incidentally:부수적으로
+incidentally:그런데
 increasingly:점점 더
 indefinitely:무기한으로
 inevitably:필연적으로

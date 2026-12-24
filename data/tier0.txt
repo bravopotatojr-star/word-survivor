@@ -110,7 +110,7 @@ provide:제공하다
 reason:이유
 recycle:재활용하다
 respect:존중하다
-result:성과
+result:결과
 share:공유하다
 solve:풀다
 success:성공
@@ -125,7 +125,7 @@ available:이용 가능한
 challenge:도전
 character:성격
 climate:기후
-concentrate:집중력을 모으다
+concentrate:집중하다
 consider:고려하다
 convenient:편리한
 courage:용기
@@ -357,7 +357,7 @@ topic:주제
 tear:눈물
 title:제목
 treasure:보물
-uniform:교복
+uniform:제복
 visitor:방문객
 wing:날개
 writer:작가
@@ -509,7 +509,7 @@ pretend:척하다
 print:인쇄하다
 pull:당기다
 push:밀다
-raise:기르다
+raise:올리다
 reach:닿다
 receive:받다
 record:기록하다
@@ -598,7 +598,7 @@ asleep:잠든
 awake:깨어 있는
 awful:끔찍한
 basic:기본적인
-blind:눈먼
+blind:앞을 못 보는
 bored:지루해하는
 boring:지루한
 brave:용감한
@@ -616,7 +616,7 @@ crowded:붐비는
 cruel:잔인한
 dangerous:위험한
 dead:죽은
-deaf:귀먹은
+deaf:듣지 못하는
 deep:깊은
 delicious:맛있는
 dirty:더러운
@@ -640,7 +640,7 @@ glad:기쁜
 heavy:무거운
 honest:정직한
 huge:아주 큰
-ill:병든
+ill:아픈
 impossible:불가능한
 lazy:게으른
 lonely:외로운

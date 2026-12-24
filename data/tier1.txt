@@ -2,7 +2,7 @@ abandon:버리다
 absorb:흡수하다
 accurate:정확한
 adapt:적응하다
-admire:감탄하다
+admire:존경하다
 adopt:채택하다
 afford:여유가 있다
 ancestor:조상
@@ -67,7 +67,7 @@ generous:관대한
 global:세계적인
 gradually:점차
 grateful:고마워하는
-identify:확인하다
+identify:식별하다
 ignore:무시하다
 impact:충격
 indicate:나타내다
@@ -117,7 +117,7 @@ admit:시인하다
 advance:전진하다
 advantage:장점
 advertise:광고하다
-agency:대리점
+agency:대행사
 agriculture:농업
 aim:목표
 amaze:놀라게 하다
@@ -158,7 +158,7 @@ bet:내기
 bitter:맛이 쓴
 blame:비난하다
 bless:축복하다
-blind:눈먼
+blind:앞을 못 보는
 bold:대담한
 bond:유대
 border:국경
@@ -475,14 +475,14 @@ operate:작동하다
 oppose:반대하다
 option:선택지
 orbit:궤도
-organ:장기
+organ:신체 기관
 origin:기원
 overall:전반적인
 owe:빚지다
 oxygen:산소
 pace:속도
 pale:창백한
-panic:공황
+panic:극심한 공포
 particular:특정한
 passenger:승객
 passion:정열
@@ -565,7 +565,7 @@ reflect:반사하다
 reform:개혁하다
 refund:환불
 regard:여기다
-region:지역
+region:지방
 register:등록하다
 regret:후회하다
 regular:규칙적인
@@ -650,7 +650,7 @@ sore:아픈
 sort:종류
 soul:영혼
 spare:남는
-species:종
+species:생물 종
 specific:구체적인
 spill:엎지르다
 spirit:정신
@@ -685,7 +685,7 @@ sum:합계
 summary:요약
 superior:우월한
 supply:공급
-suppose:추측하다
+suppose:가정하다
 surface:표면
 surgery:수술
 surround:둘러싸다
@@ -740,7 +740,7 @@ ultimate:궁극적인
 union:연합
 unique:독특한
 unite:단결하다
-universe:우주
+universe:온 우주
 upset:속상한
 urban:도시의
 urge:촉구하다
@@ -806,3 +806,32 @@ largely:대체로
 fortunately:다행히
 slightly:약간
 exactly:정확히
+
+analyze:분석하다
+appropriate:적합한
+conduct:수행하다
+demonstrate:입증하다
+interpret:해석하다
+empire:제국
+infection:감염
+bacteria:세균
+cell:세포
+chemistry:화학
+core:핵심
+dynasty:왕조
+fabric:직물
+liberty:자유
+tomb:무덤
+delete:삭제하다
+insert:삽입하다
+migrate:이주하다
+propose:제의하다
+classic:고전적인
+concrete:구체적인
+elderly:연로한
+polar:극지의
+royal:왕실의
+virtual:가상의
+alike:똑같이
+afterward:나중에
+collaborate:공동 작업하다

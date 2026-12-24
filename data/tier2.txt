@@ -8,10 +8,8 @@ adequate:적절한
 advocate:옹호하다
 alter:변경하다
 alternative:대안
-analyze:분석하다
 anticipate:예상하다
 apparent:분명한
-appropriate:적합한
 assess:평가하다
 assume:가정하다
 attribute:속성
@@ -27,8 +25,7 @@ component:구성 요소
 comprehend:파악하다
 conceal:숨기다
 conclude:결론짓다
-conduct:수행하다
-confirm:확증하다
+confirm:확인하다
 confront:직면하다
 consequence:결과
 considerable:상당한
@@ -43,7 +40,6 @@ crucial:결정적인
 decline:쇠퇴하다
 dedicate:헌신하다
 deficiency:결핍
-demonstrate:입증하다
 deprive:빼앗다
 derive:유래하다
 deserve:받을 만하다
@@ -73,7 +69,7 @@ fundamental:근본적인
 generate:발생시키다
 guarantee:보증하다
 hypothesis:가설
-illustrate:예증하다
+illustrate:예를 들어 설명하다
 implement:실행하다
 imply:암시하다
 impose:부과하다
@@ -84,7 +80,6 @@ inhibit:억제하다
 initial:초기의
 insight:통찰력
 integrate:통합하다
-interpret:해석하다
 intervene:개입하다
 isolate:고립시키다
 justify:정당화하다
@@ -111,7 +106,7 @@ sacrifice:희생
 stimulate:자극하다
 substitute:대체하다
 sufficient:충분한
-suppress:진압하다
+suppress:억누르다
 sustain:지속하다
 tendency:경향
 transform:변형시키다
@@ -160,7 +155,6 @@ election:선거
 element:요소
 emission:배출
 emperor:황제
-empire:제국
 enthusiasm:열의
 equipment:장비
 era:시대
@@ -191,7 +185,6 @@ horizon:수평선
 identity:정체성
 immigrant:이민자
 income:소득
-infection:감염
 ingredient:성분
 inhabitant:주민
 institution:기관
@@ -241,7 +234,7 @@ quantity:수량
 radiation:방사선
 recession:불경기
 refugee:난민
-region:지역
+region:지방
 religion:종교
 reputation:평판
 resident:거주자
@@ -255,7 +248,7 @@ scholar:학자
 sculpture:조각품
 sector:부문
 shelter:피난처
-species:종
+species:생물 종
 statistics:통계
 status:지위
 strategy:전략
@@ -290,13 +283,10 @@ appliance:가전제품
 artifact:유물
 asset:자산
 astronomy:천문학
-bacteria:세균
 biology:생물학
 boundary:경계
 carbon:탄소
 catastrophe:대재앙
-cell:세포
-chemistry:화학
 chaos:혼돈
 circulation:순환
 clue:단서
@@ -306,7 +296,6 @@ commerce:상업
 compassion:연민
 compound:화합물
 continent:대륙
-core:핵심
 corporation:기업
 courtesy:예의
 criminal:범죄자
@@ -323,12 +312,10 @@ dialect:방언
 diplomat:외교관
 dispute:분쟁
 dormitory:기숙사
-dynasty:왕조
 ecosystem:생태계
 epidemic:유행병
 equation:방정식
 equator:적도
-fabric:직물
 faculty:교수진
 fertilizer:비료
 flaw:결점
@@ -355,7 +342,6 @@ jury:배심원단
 justice:정의
 lawsuit:소송
 legislation:입법
-liberty:자유
 lifespan:수명
 livestock:가축
 luxury:사치
@@ -392,7 +378,7 @@ reservoir:저수지
 satellite:위성
 sibling:형제자매
 slave:노예
-sphere:구체
+sphere:공 모양
 stereotype:고정관념
 storage:저장
 surplus:잉여
@@ -402,7 +388,6 @@ telescope:망원경
 tenant:세입자
 terrain:지형
 thermometer:온도계
-tomb:무덤
 tragedy:비극
 transaction:거래
 treaty:조약
@@ -461,7 +446,6 @@ defeat:패배시키다
 defend:방어하다
 define:정의하다
 delay:지연시키다
-delete:삭제하다
 descend:내려가다
 detect:탐지하다
 devise:고안하다
@@ -504,7 +488,6 @@ imitate:모방하다
 impress:감명을 주다
 inform:알리다
 inherit:상속받다
-insert:삽입하다
 insist:주장하다
 inspect:점검하다
 inspire:영감을 주다
@@ -522,8 +505,7 @@ lean:기대다
 liberate:해방하다
 manufacture:제조하다
 merge:합병하다
-migrate:이주하다
-mislead:오도하다
+mislead:잘못 이끌다
 monitor:감시하다
 motivate:동기를 부여하다
 multiply:곱하다
@@ -546,7 +528,6 @@ postpone:연기하다
 praise:칭찬하다
 proceed:나아가다
 prompt:촉발하다
-propose:제의하다
 prosper:번영하다
 publish:출판하다
 purchase:구매하다
@@ -629,11 +610,9 @@ brilliant:눈부신
 casual:격식 없는
 chronic:만성의
 civil:시민의
-classic:고전적인
 competent:역량 있는
 comprehensive:포괄적인
 compulsory:의무적인
-concrete:구체적인
 conscious:의식하는
 conservative:보수적인
 constant:끊임없는
@@ -652,7 +631,6 @@ durable:내구성 있는
 dynamic:역동적인
 eager:열망하는
 earnest:진지한
-elderly:연로한
 elegant:우아한
 eternal:영원한
 excessive:과도한
@@ -702,7 +680,7 @@ mental:정신적인
 military:군사의
 minimal:최소의
 moderate:중간 정도의
-modest:수수한
+modest:겸손한
 moral:도덕적인
 mutual:상호 간의
 naive:순진한
@@ -717,7 +695,6 @@ passive:수동적인
 permanent:영구적인
 pessimistic:비관적인
 physical:신체의
-polar:극지의
 political:정치적인
 practical:실제적인
 pregnant:임신한
@@ -737,10 +714,9 @@ reasonable:타당한
 reliable:믿을 만한
 remarkable:주목할 만한
 remote:외딴
-rigid:뻣뻣한
+rigid:경직된
 ripe:익은
 rough:거친
-royal:왕실의
 rural:시골의
 sacred:신성한
 secure:안전한
@@ -785,7 +761,6 @@ vast:광대한
 verbal:구두의
 vertical:수직의
 violent:폭력적인
-virtual:가상의
 visible:눈에 보이는
 visual:시각의
 vital:극히 중요한
@@ -802,7 +777,7 @@ barely:간신히
 consequently:결과적으로
 eventually:결국
 frequently:빈번히
-furthermore:게다가
+furthermore:더 나아가
 hence:그러므로
 indeed:참으로
 largely:대체로
@@ -821,7 +796,7 @@ relatively:비교적
 simultaneously:동시에
 somewhat:다소
 thereby:그로 인해
-thus:이와 같이
+thus:따라서
 virtually:사실상
 beforehand:미리
 namely:즉
@@ -833,6 +808,4 @@ regardless:상관없이
 utterly:완전히
 fairly:꽤
 subsequently:그 후에
-alike:똑같이
-afterward:나중에
 overseas:해외로

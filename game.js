@@ -99,11 +99,20 @@ function music(k) {
   if (next && !muted && !(S && S.bot)) next.play().catch(() => {});
 }
 function toggleMute() { muted = !muted; if (curBgm) muted ? curBgm.pause() : curBgm.play().catch(() => {}); const b = document.getElementById('pm'); if (b) b.textContent = '소리 ' + (muted ? '켜기' : '끄기'); }
-const hasVoice = () => { try { return speechSynthesis.getVoices().some(v => v.lang.startsWith('en')); } catch (e) { return false; } };
+let enVoice = null;
+const findVoice = () => { try { const vs = speechSynthesis.getVoices(); enVoice = vs.find(v => v.lang === 'en-US') || vs.find(v => v.lang.startsWith('en')) || null; } catch (e) {} };
+try { findVoice(); speechSynthesis.addEventListener('voiceschanged', findVoice); } catch (e) {}
+addEventListener('pointerdown', () => { try { speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch (e) {} }, { once: true }); // iOS: 첫 터치에서 말하기 잠금을 푼다
+const hasVoice = () => !!enVoice;
 function speak(text) {
   if (muted) return;
-  try { const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+  try {
+    const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.9; if (enVoice) u.voice = enVoice;
+    speechSynthesis.cancel(); setTimeout(() => { try { speechSynthesis.speak(u); } catch (e) {} }, 50); // cancel 직후의 speak는 씹힐 수 있다
+  } catch (e) {}
 }
+// 소리만으로는 가릴 수 없거나 읽는 법이 둘인 단어: 듣기 문제로 내지 않는다
+const NO_LISTEN = new Set('principal principle desert dessert wound bow tear lead record refuse produce suspect live read wind close present object minute'.split(' '));
 
 // ---------- 학습 기록 ----------
 // 간격 반복(라이트너 상자): 맞히면 상자가 올라가 다음 복습까지의 간격이 길어지고, 틀리면 0번 상자로 돌아간다.
@@ -113,26 +122,28 @@ const BOX_GAP = [0, 10 * 60e3, 864e5, 3 * 864e5, 7 * 864e5, 21 * 864e5]; // 10�
 function store(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
 function record(en, ok) {
   const s = stats[en] || (stats[en] = { c: 0, w: 0, b: 0, d: 0 }), now = Date.now();
-  if (ok) { s.c++; if (!s.b || now >= s.d) s.b = Math.min(5, (s.b || 0) + 1); } // 복습 때가 되기 전에 맞힌 것은 상자를 올리지 않는다
-  else { s.w++; s.b = 0; }
-  s.d = now + BOX_GAP[s.b];
+  if (ok) { // 복습 때가 되기 전에 맞힌 것은 상자도, 다음 복습 날짜도 그대로 둔다
+    s.c++; s.lc = now;
+    if (!s.b || now >= s.d) { s.b = Math.min(5, (s.b || 0) + 1); s.d = now + BOX_GAP[s.b]; }
+  } else { s.w++; s.lw = now; s.b = 0; s.d = now; }
   if (!(S && S.bot)) store('ws_stats2', stats);
 }
 const box = en => (stats[en] && stats[en].b) || 0;
 const isMastered = w => box(w.en) >= 3; // 하루 이상 간격을 두고도 맞힌 단어
 const isDue = w => { const s = stats[w.en]; return s && s.b > 0 && s.d <= Date.now(); };
 const REVISIT = 0.12; // 복습 때가 아직 안 된, 이미 맞힌 단어를 다시 내는 비율
-// 오답 노트: 틀린 적이 있고 아직 익히지 못한 단어. 판이 바뀌어도 남는다.
-const wrongNote = () => TIERS.flatMap(t => t.words).filter(w => stats[w.en] && stats[w.en].w > 0 && !isMastered(w)).sort((a, b) => stats[b.en].w - stats[a.en].w);
+// 리벤지 목록: 놓친 뒤로 아직 다시 맞히지 못한 단어. 한 번 되갚으면 목록에서 빠진다(정복은 상자 기준으로 따로 센다).
+const owed = s => s && s.w > 0 && !(s.lc > (s.lw || 0)) && s.b < 3;
+const wrongNote = () => TIERS.flatMap(t => t.words).filter(w => owed(stats[w.en])).sort((a, b) => stats[b.en].w - stats[a.en].w);
 // 품사를 뜻의 어미로 추정한다. 보기를 같은 품사로 맞춰 어미만 보고 찍는 것을 막는다.
 const NOUN_N = new Set('합의 회의 논의 정의 동의 주의 강의 항의 결의 호의 성의 의의 심의 토의 편의 문의 건의 고의 유의 창의 예의 함의 제한 권한 기한 무한 극한 원한 행운 불운 기운 어른 소문 마은'.split(' '));
-const ADJ_X = new Set('엄청난 뛰어난 어린 긴 찬 먼 흰 젊은 낡은 늙은 아주 큰 올바른 게으른 다른 빠른 이른 바른 마른 푸른 둥근 가난한'.split(' '));
-const ADV_KO = /(적으로|히|없이|같이|많이|멀리|빨리|널리|달리|별로|주로|서로|스스로|따로|바로|실제로|대개|오직|아마도|이미|일찍|특히|점차|대신에|결코|아마|거의|매우|자주|항상|종종|마침내|갑자기|곧|때때로|그러나|따라서|대체로|오히려|비록|즉시|이제|아직|다시|함께|훨씬|전혀|꽤|단지|여전히|불구하고|에는|게도|어쩌면|어쨌든|보통|결국|약간|다소|대략|게다가|가끔|나중에|최근에|그동안에|겉보기에|어떻게든|앞으로|위층으로|해외로|심지어|정말로|그러므로|어디에나|어딘가에|한 번|두 번|앞서|떨어져|소리 내어|큰 소리로|점점 더|요즘에는|마찬가지로|않으면)$/;
+const ADJ_X = new Set('엄청난 뛰어난 어린 긴 찬 먼 흰 젊은 낡은 늙은 아주 큰 올바른 게으른 다른 빠른 이른 바른 마른 푸른 둥근 가난한 거친 드문 외딴 타고난 눈부신'.split(' '));
+const ADV_KO = /(그럼에도|적으로|히|없이|같이|많이|멀리|빨리|널리|달리|별로|주로|서로|스스로|따로|바로|실제로|대개|오직|아마도|이미|일찍|특히|점차|대신에|결코|아마|거의|매우|자주|항상|종종|마침내|갑자기|곧|때때로|그러나|따라서|대체로|오히려|비록|즉시|이제|아직|다시|함께|훨씬|전혀|꽤|단지|여전히|불구하고|에는|게도|어쩌면|어쨌든|보통|결국|약간|다소|대략|게다가|가끔|나중에|최근에|그동안에|겉보기에|어떻게든|앞으로|위층으로|해외로|심지어|정말로|그러므로|어디에나|어딘가에|한 번|두 번|앞서|떨어져|소리 내어|큰 소리로|점점 더|요즘에는|마찬가지로|않으면)$/;
 function pos(ko, en = '') {
   const last = ko.split(' ').pop();
   if (NOUN_N.has(ko) || NOUN_N.has(last) || /(주의|양난|무게|가게|날개|번개|지우개|베개|안개|조개)$/.test(ko)) return 'n';
   if (/다$/.test(ko)) return 'v';
-  const adj = ADJ_X.has(ko) || /(혼자|사실| 중)인$/.test(ko) || (/(적인|한|운|는|은|된|른|픈|싼|쓴|짠|큰|쁜|난|의|린|긴|든|빈|진|힌|찬|먼)$/.test(ko) && !/(재난|가난|피난|비난|고난|수난|사진|지진|추진|승진|촉진|행진|기린|교수진)$/.test(ko));
+  const adj = ADJ_X.has(ko) || /(혼자|사실| 중)인$/.test(ko) || (/(적인|한|운|는|은|된|될|른|픈|싼|쓴|짠|큰|쁜|난|의|린|긴|든|빈|진|힌|찬|먼)$/.test(ko) && !/(재난|가난|피난|비난|고난|수난|사진|지진|추진|승진|촉진|행진|기린|교수진)$/.test(ko));
   if (ADV_KO.test(ko) || (/ly$/.test(en) && !/(poly|maly)$/.test(en) && !adj) || (/게$/.test(ko) && !adj)) return 'd';
   return adj ? 'a' : 'n';
 }
@@ -235,7 +246,7 @@ function newGame(ci, only) {
     course: only ? { name: '리벤지 매치' } : COURSES[ci], ci, only, paused: false, over: false, time: 0, kills: 0,
     level: 1, xp: 0, need: 6, lvCd: 0, fireT: 0, combo: 0, bestCombo: 0, shake: 0, stop: 0, fever: 0, novaT: 0,
     right: 0, wrong: 0, tierStat: TIERS.map(() => ({ r: 0, w: 0 })), missed: [], review: [], asked: new Set(), qn: 0, recent: [],
-    charge: 0, chargeNeed: 30, newMastered: 0, chestsOpened: 0, ups: {}, bossKills: 0, score: 0, bossLog: [], missedAll: [],
+    charge: 0, chargeNeed: 30, newMastered: 0, chestsOpened: 0, ups: {}, revLog: [], bossKills: 0, score: 0, bossLog: [], missedAll: [],
     spawnAcc: SPAWN.map(() => 0), rings: RINGS.slice(), bosses: BOSSES.slice(), warn: null, boss: null, arena: null,
     p: { x: 0, y: 0, r: 14, hp: 100 + meta.up.hp * 10, maxHp: 100 + meta.up.hp * 10, speed: 195, dmg: 2 * (1 + meta.up.atk * 0.1), rate: 0.42, shots: 1, pierce: 0, magnet: 125, inv: 0, orbit: 0, aoe: 0, face: 1, walk: 0 },
     enemies: [], bullets: [], eb: [], zones: [], gems: [], chests: [], texts: [], fx: [],
@@ -246,8 +257,9 @@ function newGame(ci, only) {
 // ---------- 출제 ----------
 function pickWord() {
   S.qn++;
-  const again = S.review.find(r => r.due <= S.qn); // 틀린 단어는 두세 문제 뒤에 다시 나온다
-  S.revenge = !!again;
+  // 틀린 단어는 두세 문제 뒤에 다시 나온다. 단, 최근 네 문제 중 둘이 리벤지였으면 한 번 쉰다(복습만 하다 판이 끝나지 않게).
+  const again = S.revLog.slice(-4).filter(Boolean).length >= 2 ? null : S.review.find(r => r.due <= S.qn);
+  S.revenge = !!again; S.revLog.push(!!again);
   if (again) { S.review.splice(S.review.indexOf(again), 1); return again.w; }
   if (S.only) { // 오답 복습 판: 오답 노트의 단어만 낸다
     const c = S.only.filter(w => w !== S.lastW), sc = (c.length ? c : S.only).map(w => ({ w, s: box(w.en) + Math.random() * 2 })).sort((a, b) => a.s - b.s);
@@ -264,7 +276,8 @@ function pickWord() {
   const known = ws.filter(w => stats[w.en] && stats[w.en].b > 0 && !isDue(w));
   const acc = S.recent.length >= 5 ? S.recent.filter(Boolean).length / S.recent.length : 0.8, rev = acc < 0.6 ? 1.3 : acc > 0.9 ? 0.6 : 1, x = Math.random();
   if (weak.length && x < 0.3 * rev) return rnd(weak);
-  if (due.length && x < 0.7 * rev) return due.sort((a, b) => stats[a.en].d - stats[b.en].d)[Math.floor(Math.random() * Math.min(5, due.length))];
+  if (fresh.length && Math.random() < 0.4) return rnd(fresh); // 새 단어 몫: 아는 단어 복습만으로 판이 차지 않게
+  if (due.length && x < 0.55 * rev) return due.sort((a, b) => stats[a.en].d - stats[b.en].d)[Math.floor(Math.random() * Math.min(5, due.length))];
   if (known.length && x > 1 - REVISIT) { // 자주 맞힌 단어일수록 덜 나온다
     let tot = 0; const wt = known.map(w => (tot += 1 / (1 + stats[w.en].c * stats[w.en].b)));
     const y = Math.random() * tot; return known[wt.findIndex(v => v >= y)];
@@ -275,8 +288,11 @@ function pickWord() {
   let tot = 0; const wt = ws.map(w => (tot += 1 / (1 + (stats[w.en] ? stats[w.en].c * stats[w.en].b : 0)))); // 다 본 단계: 덜 맞힌 단어 위주
   const y = Math.random() * tot; return ws[wt.findIndex(v => v >= y)];
 }
+const CONFUSE = 'real true genuine|recently nowadays lately|constant steady|believe trust|sometimes usually often|nearly barely almost hardly|vital crucial essential|danger risk peril hazard|rich wealthy affluent|besides moreover furthermore|guess suppose speculate|power strength|space universe|area region|big large huge|small little tiny|fast quick rapid|begin start|end finish|happy glad|sad unhappy|angry mad|smart clever wise|choose select pick|buy purchase|answer reply respond|help assist aid|principal principle|desert dessert|job work occupation|trip journey travel|hard difficult tough|quiet silent calm|correct right|ill sick|aim goal target purpose'
+  .split('|').map(g => g.split(' '));
+const confusable = (a, b) => CONFUSE.some(g => g.includes(a) && g.includes(b));
 function distractors(w) {
-  const p = pos(w.ko, w.en), same = o => o !== w && o.ko !== w.ko && pos(o.ko, o.en) === p;
+  const p = pos(w.ko, w.en), same = o => o !== w && o.ko !== w.ko && pos(o.ko, o.en) === p && !confusable(w.en, o.en);
   let pool = TIERS[w.tier].words.filter(same);
   if (pool.length < 3) pool = TIERS.flatMap(t => t.words).filter(same);
   if (pool.length < 3) pool = TIERS[w.tier].words.filter(o => o !== w);
@@ -302,7 +318,7 @@ function applyAnswer(w, ok, fast) {
     S.wrong++; ts.w++; S.combo = 0;
     if (!S.missed.includes(w)) S.missed.push(w);
     if (!S.missedAll.includes(w)) S.missedAll.push(w);
-    S.review.push({ w, due: S.qn + (S.revenge ? 5 : 3) });
+    if (!S.revenge) S.review.push({ w, due: S.qn + 3 }); // 리벤지에서 또 놓친 단어는 이번 판에는 다시 내지 않는다(리벤지 목록에 남는다)
   }
 }
 
@@ -312,7 +328,7 @@ const optButtons = (opts, toEn) => `<div class="opts">${opts.map((o, i) => `<but
 function quiz() {
   S.paused = true;
   const w = pickWord(), revenge = S.revenge, limit = S.qn <= 1 ? 15 : 10; // 첫 문제는 여유 있게
-  const r = Math.random(), mode = hasVoice() && !muted && r < 0.12 ? 'listen' : r < 0.6 ? 'toKo' : 'toEn';
+  const r = Math.random(), mode = hasVoice() && !muted && r < 0.12 && !NO_LISTEN.has(w.en) ? 'listen' : r < 0.6 ? 'toKo' : 'toEn';
   const opts = shuffle([w, ...distractors(w)]), tier = TIERS[w.tier];
   const qText = mode === 'listen' ? '<span id="rp" style="cursor:pointer">🔊 <span style="font-size:.5em">듣고 뜻 고르기 (눌러서 다시 듣기)</span></span>' : mode === 'toKo' ? w.en : w.ko;
   panel(`<div class="panel"><div class="tag">${revenge ? '🔁 리벤지 찬스! 맞히면 보상 2배<br>' : ''}LEVEL ${S.level}! 맞히면 강화 선택</div>
@@ -341,7 +357,7 @@ function quiz() {
       if (btns[i]) btns[i].classList.add('no');
       fb.style.color = '#ff9aa5';
       const gu = grit();
-      fb.innerHTML = `${i < 0 ? '타임 오버!' : '빗나갔다!'} <b>${w.en}</b> = ${w.ko}<br><span style="color:#b9c3e6;font-size:.75em">${gu ? '💪 근성 강화: ' + gu.n : '강화 없음'} · 🔁 곧 리벤지 찬스! 맞히면 2배</span><br><button id="go" disabled style="margin-top:8px">계속</button>`;
+      fb.innerHTML = `${i < 0 ? '타임 오버!' : '빗나갔다!'} <b>${w.en}</b> = ${w.ko}${opts[i] ? `<br><span style="color:#b9c3e6;font-size:.8em">내가 고른 건 ${opts[i].en} = ${opts[i].ko}</span>` : ''}<br><span style="color:#b9c3e6;font-size:.75em">${gu ? '💪 근성 강화: ' + gu.n : '강화 없음'} · 🔁 곧 리벤지 찬스! 맞히면 2배</span><br><button id="go" disabled style="margin-top:8px">계속</button>`;
       const go = document.getElementById('go');
       setTimeout(() => { if (!go.isConnected) return; go.disabled = false; go.onclick = resume; onKey = k => { if (k === 'Enter') resume(); }; }, 900); // 정답을 읽을 시간
     }
@@ -472,11 +488,14 @@ function title() {
 // 단어장. 마지막 탭은 오답 노트(틀린 단어 모음)이며, 그 단어만으로 복습 판을 시작할 수 있다.
 function wordbook(ti) {
   const NT = TIERS.length, note = ti === NT, words = note ? wrongNote() : TIERS[ti].words;
-  const row = w => { const s = stats[w.en]; return `<div class="${isMastered(w) ? 'm' : s && s.w > s.c ? 'x' : ''}" data-en="${w.en}"><b>${w.en}</b> ${w.ko}${s ? ` <i>${note ? '틀림 ' + s.w : s.c + '/' + (s.c + s.w)}</i>` : ''}</div>`; };
+  const row = w => { const s = stats[w.en]; return `<div class="${isMastered(w) ? 'm' : s && s.w > s.c ? 'x' : s ? '' : 'u'}" data-en="${w.en}"><b>${w.en}</b> ${s ? w.ko : '???'}${s ? ` <i>${note ? '놓침 ' + s.w : s.c + '/' + (s.c + s.w)}</i>` : ''}</div>`; };
+  const seen = words.filter(w => stats[w.en]).length, won = words.filter(isMastered).length;
   panel(`<div class="panel wide"><div class="tabs">${TIERS.map((x, i) => `<button class="${i === ti ? 'on' : ''}" style="color:${x.color}">${x.name}</button>`).join('')}<button class="${note ? 'on' : ''}" style="color:#ff9aa5">리벤지</button><button>닫기</button></div>
-    <div class="book">${words.length ? words.map(row).join('') : '<p>아직 틀린 단어가 없습니다.</p>'}</div>
-    <p>${note ? `아직 못 잡은 단어 ${words.length}개 · 계속 맞히면 목록에서 사라져요` : `${words.length}개 · 초록: 정복 · 빨강: 천적`} · 누르면 발음</p>
+    ${note ? '' : `<div class="prog"><i style="width:${seen / words.length * 100}%"></i><i class="w" style="width:${won / words.length * 100}%"></i><span>발견 ${seen} · 정복 ${won} / ${words.length}</span></div>`}
+    <div class="book">${words.length ? words.map(row).join('') : '<p>갚아 줄 단어가 없다. 깔끔!</p>'}</div>
+    <p>${note ? `아직 못 갚은 단어 ${words.length}개 · 한 번 맞히면 목록에서 사라진다` : '초록: 정복 · 빨강: 천적 · ???: 아직 못 만난 단어'} · 누르면 발음</p>
     ${note && words.length >= 4 ? '<button id="rev">이 단어들로 리벤지 매치</button>' : ''}</div>`);
+
   const bs = [...ui.querySelectorAll('.tabs button')];
   bs.forEach((b, i) => b.onclick = () => i <= NT ? wordbook(i) : title());
   ui.querySelectorAll('.book div').forEach(d => d.onclick = () => speak(d.dataset.en));

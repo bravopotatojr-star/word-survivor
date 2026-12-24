@@ -34,7 +34,7 @@ TIERS.forEach((t, i) => t.words.forEach(w => { w.tier = i; }));
 // 난이도별 출제 비율 [COMMON, RARE, EPIC, LEGEND]. 비율은 화면에 보이지 않는다.
 // start에서 시작해 한 판 동안 end로 옮겨 간다.
 const COURSES = [
-  { name: 'EASY', start: [0.7, 0.3, 0, 0], end: [0.35, 0.65, 0, 0] }, // 중학 필수 어휘책 수준: COMMON·RARE만
+  { name: 'EASY', start: [0.85, 0.15, 0, 0], end: [0.55, 0.45, 0, 0] }, // 중학 필수 어휘책 수준: COMMON·RARE만
   { name: 'NORMAL', start: [0.2, 0.3, 0.45, 0.05], end: [0, 0.2, 0.55, 0.25] },
   { name: 'HARD', start: [0, 0.2, 0.4, 0.4], end: [0, 0, 0.3, 0.7] },
 ];
