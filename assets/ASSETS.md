@@ -76,3 +76,14 @@ generate_image 1024×576 (dpxl 0.6)로 만든 뒤, 벽이 보이는 가장자리
 | voice/sifu_kiai.mp3 | tts | 기합 "Whaaa-taaah!" — sharp explosive kung fu battle cry | 5 | 위와 같음 |
 
 얼굴은 실존 인물을 본뜨지 않았고, 차림(검은 줄 노란 츄리닝·노란 운동화·쌍절곤)으로 옛 쿵푸 영화에 대한 오마주를 살렸다. 인용구는 괴테의 말.
+
+## 스테이지 2~5 전용 적·보스 (sprites/s{2..5}_{slime,bat,imp,b1,b2,b3}.png)
+
+generate_image 640² (dpxl 1.0, "pixel art game monster sprite of …, full body, front view, thick dark outline, plain light background") → pixelize(remove_bg, 적 64 / 보스 96). 움직임은 기존 적·보스의 틀을 그대로 쓰고 모습과 이름만 바뀐다.
+
+| 스테이지 | slime / bat / imp 자리 (seed) | 보스 1 / 2 / 3 (seed) |
+|---|---|---|
+| 2 | 잉크 단지 201 / 종이새 202 / 해골 궁수 203 | 궁수 대장 221 / 쇠뇌 골렘 222 / 잉크 궁수왕 223 |
+| 3 | 독두꺼비 204 / 늪 모기 205 / 독버섯 206 | 늪 두꺼비 대왕 224 / 독버섯 마녀 225 / 늪의 괴수 226 |
+| 4 | 흑갑 병사 207 / 가고일 208 / 붉은 마법사 209 | 흑철 대장군 227 / 쌍검 처형자 228 / 핏빛 왕 229 |
+| 5 | 별 도깨비 210 / 우주 나방 211 / 점성술사 212 | 별자리 거인 230 / 혜성 마법사 231 / 천구의 용 232 |
