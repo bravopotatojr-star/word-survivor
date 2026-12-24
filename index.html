@@ -26,7 +26,7 @@
   .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .opts.col { grid-template-columns: 1fr; }
   button { font: inherit; font-size: 19px; padding: 12px 14px; border-radius: 10px; border: 2px solid #3a4a80; background: #1f2b52; color: #eef2ff; cursor: pointer; touch-action: manipulation; }
-  button:hover { background: #2b3b70; border-color: #7f9bff; }
+  @media (hover: hover) { button:hover { background: #2b3b70; border-color: #7f9bff; } } /* 터치 화면에서는 누른 자리에 hover가 남는다 */
   button:active { transform: scale(.97); }
   button b { display: inline-block; min-width: 24px; height: 24px; line-height: 24px; margin-right: 8px; border-radius: 6px; background: #3a4a80; font-size: 14px; }
   button small { display: block; font-size: 13px; color: #9fb0e8; margin-top: 3px; }
@@ -105,7 +105,8 @@
   .pt button small { font-size: 16px; }
   .pt .row button { font-size: 19px; padding: 18px 4px; }
   .pt .q { font-size: 48px; }
-  .pt #fb { font-size: 21px; }
+  .pt #fb { font-size: 21px; min-height: 104px; } /* 답을 고른 뒤 보기가 손가락 밑에서 밀리지 않게 자리를 잡아 둔다 */
+  @media (max-height: 700px) { .pt .wrong-list { max-height: 120px; } .pt .cells b { font-size: 22px; } }
   .pt .tag { font-size: 18px; } .pt .tier { font-size: 16px; }
   .pt .tabs button { font-size: 17px; padding: 16px 2px; flex: 1 1 30%; }
   .pt .book { grid-template-columns: 1fr 1fr; height: 480px; font-size: 18px; }
