@@ -106,14 +106,11 @@ ability:능력
 absolute:절대적인
 academic:학문의
 access:접근
-accident:사고
 account:계좌
 accuse:고발하다
-active:활동적인
 actual:실제의
 additional:추가의
 adjust:조정하다
-admit:시인하다
 advance:전진하다
 advantage:장점
 advertise:광고하다
@@ -122,7 +119,6 @@ agriculture:농업
 aim:목표
 amaze:놀라게 하다
 ambition:야망
-amount:양
 announce:발표하다
 annoy:짜증나게 하다
 annual:매년의
@@ -141,24 +137,15 @@ associate:연관 짓다
 atmosphere:대기
 attach:붙이다
 attempt:시도
-attend:참석하다
-attention:주의
-average:평균
 award:상
-awful:끔찍한
-background:배경
-balance:균형
 bare:벌거벗은
 bargain:흥정
 basis:기초
 beg:간청하다
-belong:속하다
 bend:구부리다
 bet:내기
-bitter:맛이 쓴
 blame:비난하다
 bless:축복하다
-blind:앞을 못 보는
 bold:대담한
 bond:유대
 border:국경
@@ -170,15 +157,12 @@ budget:예산
 burden:부담
 burst:터지다
 calculate:계산하다
-calm:차분한
-cancel:취소하다
 candidate:후보자
 capture:포획하다
 casual:격식 없는
 category:범주
 cease:중단하다
 ceremony:의식
-chase:뒤쫓다
 cheat:부정행위하다
 chemical:화학의
 chief:우두머리
@@ -192,9 +176,7 @@ command:명령하다
 comment:논평
 commercial:상업의
 committee:위원회
-community:공동체
 companion:동반자
-complete:완성하다
 compose:작곡하다
 confess:자백하다
 confuse:혼란시키다
@@ -210,14 +192,10 @@ contract:계약
 convert:전환하다
 convey:전달하다
 council:의회
-crash:충돌하다
 creature:생물
 credit:신용
 crime:범죄
 critical:비판적인
-crowd:군중
-cruel:잔인한
-cure:치료하다
 currency:화폐
 current:현재의
 custom:관습
@@ -225,27 +203,19 @@ debate:토론
 debt:빚
 decade:십 년
 declare:선언하다
-decorate:장식하다
 defeat:패배시키다
-defend:방어하다
 define:정의하다
-degree:정도
-delay:지연시키다
 delicate:섬세한
 delight:기쁨
 democracy:민주주의
 department:부서
 depress:우울하게 하다
 depth:깊이
-desert:사막
 despair:절망
 desperate:필사적인
 destination:목적지
-detail:세부 사항
 detect:탐지하다
-dig:파다
 digest:소화하다
-direct:직접적인
 disabled:장애가 있는
 disadvantage:단점
 disappoint:실망시키다
@@ -254,18 +224,14 @@ display:전시하다
 dispute:분쟁
 distribute:분배하다
 district:구역
-divide:나누다
 document:문서
 domestic:국내의
-doubt:의심
 draft:초안
 drag:끌다
 dramatic:극적인
 drown:익사하다
-dull:지루한
 duty:의무
 eager:열망하는
-earn:벌다
 edge:가장자리
 edit:편집하다
 election:선거
@@ -278,12 +244,9 @@ enemy:적
 entertain:즐겁게 하다
 enthusiasm:열정
 envy:부러워하다
-equal:평등한
 equipment:장비
-escape:탈출하다
 eventually:결국
 evil:사악한
-examine:조사하다
 exceed:초과하다
 exception:예외
 excuse:변명
@@ -300,12 +263,10 @@ extreme:극단적인
 facility:시설
 fade:바래다
 faith:믿음
-false:거짓의
 fame:명성
 fancy:화려한
 fascinate:매혹하다
 fate:운명
-fault:잘못
 favor:호의
 fee:요금
 female:여성의
@@ -314,45 +275,34 @@ figure:수치
 finance:재정
 firm:단단한
 flavor:풍미
-float:뜨다
-flood:홍수
 flow:흐르다
-fold:접다
 forecast:예보
-forgive:용서하다
 formal:격식 있는
 former:예전의
 fortune:행운
 foundation:토대
 frame:틀
-freeze:얼다
 frequent:빈번한
 frighten:겁주다
 frustrate:좌절시키다
-fuel:연료
 fulfill:이행하다
 fund:기금
 funeral:장례식
 furniture:가구
 gain:획득하다
 gap:격차
-gather:모으다
 gaze:응시하다
 gender:성별
 gene:유전자
-general:일반적인
 genius:천재
-gentle:온화한
 genuine:진짜의
 glance:흘끗 보다
 glory:영광
 grab:움켜쥐다
-graduate:졸업하다
 grain:곡물
 grant:수여하다
 gravity:중력
 greed:탐욕
-greet:인사하다
 grief:슬픔
 guard:경비원
 guilty:유죄의
@@ -402,26 +352,22 @@ interrupt:끼어들다
 invest:투자하다
 investigate:조사하다
 item:항목
-journey:여정
 justice:정의
 keen:예리한
 labor:노동
 landscape:풍경
 launch:발사하다
-lawyer:변호사
 layer:층
 leak:새다
 lean:기대다
 lecture:강의
 legal:법률의
-legend:전설
 leisure:여가
 license:면허
 limit:한계
 liquid:액체
 literature:문학
 load:짐
-local:지역의
 location:위치
 logic:논리
 loose:헐거운
@@ -429,7 +375,6 @@ loyal:충성스러운
 luxury:사치
 magnificent:장엄한
 male:남성의
-manage:관리하다
 manner:방식
 manufacture:제조하다
 mass:덩어리
@@ -438,7 +383,6 @@ means:수단
 mechanic:정비사
 medical:의학의
 medium:매체
-melt:녹다
 mental:정신의
 merchant:상인
 mercy:자비
@@ -454,17 +398,13 @@ motivate:동기를 부여하다
 multiply:곱하다
 murder:살인
 muscle:근육
-mystery:수수께끼
-narrow:좁은
 neat:단정한
 nerve:신경
 neutral:중립적인
 noble:고귀한
-nod:끄덕이다
 nuclear:핵의
 numerous:수많은
 nutrition:영양
-obey:복종하다
 object:물체
 objective:객관적인
 occasion:경우
@@ -484,14 +424,11 @@ pace:속도
 pale:창백한
 panic:극심한 공포
 particular:특정한
-passenger:승객
 passion:정열
 passive:수동적인
 pause:잠시 멈추다
 peak:절정
 penalty:벌금
-perform:공연하다
-period:기간
 permanent:영구적인
 permit:허가하다
 personality:개성
@@ -499,7 +436,6 @@ persuade:설득하다
 physical:신체의
 pile:더미
 plain:수수한
-pleasant:쾌적한
 poison:독
 policy:정책
 polish:광내다
@@ -508,14 +444,10 @@ portion:일부
 portrait:초상화
 possess:소유하다
 postpone:연기하다
-pour:붓다
 poverty:가난
-praise:칭찬하다
-pray:기도하다
 precious:소중한
 pregnant:임신한
 prejudice:편견
-pretend:체하다
 previous:이전의
 pride:자부심
 priest:성직자
@@ -523,7 +455,6 @@ primitive:원시적인
 principal:교장
 principle:원리
 prison:감옥
-private:사적인
 privilege:특권
 procedure:절차
 process:과정
@@ -536,19 +467,14 @@ property:재산
 proportion:비율
 prosper:번영하다
 protest:항의하다
-prove:증명하다
 proverb:속담
 psychology:심리학
-publish:출판하다
-punish:처벌하다
 purchase:구매하다
 pure:순수한
 qualify:자격을 주다
 quantity:수량
 quarrel:말다툼
-quit:그만두다
 quote:인용하다
-race:인종
 range:범위
 rapid:급속한
 rare:드문
@@ -559,7 +485,6 @@ rear:뒤쪽
 reasonable:합당한
 recall:회상하다
 receipt:영수증
-recent:최근의
 recover:회복하다
 reflect:반사하다
 reform:개혁하다
@@ -567,7 +492,6 @@ refund:환불
 regard:여기다
 region:지역
 register:등록하다
-regret:후회하다
 regular:규칙적인
 regulate:규제하다
 reject:거부하다
@@ -577,12 +501,10 @@ religion:종교
 remarkable:놀랄 만한
 remind:상기시키다
 remote:외딴
-remove:없애다
 rent:임대하다
 represent:대표하다
 reputation:평판
 request:요청
-rescue:구조하다
 research:연구
 resemble:닮다
 reserve:예약하다
@@ -599,8 +521,6 @@ risk:위험
 rival:경쟁자
 rob:강탈하다
 role:역할
-root:뿌리
-rough:거친
 routine:일과
 row:줄
 rub:문지르다
@@ -612,15 +532,12 @@ satellite:위성
 scale:규모
 scarce:부족한
 scatter:흩뿌리다
-scene:장면
 scholar:학자
-scream:비명을 지르다
 secure:안전한
 seek:찾다
 seize:붙잡다
 senior:연장자
 sensitive:민감한
-sentence:문장
 separate:분리하다
 servant:하인
 settle:정착하다
@@ -634,16 +551,12 @@ sigh:한숨 쉬다
 signal:신호
 silence:침묵
 sincere:진심 어린
-sink:가라앉다
 site:장소
 slave:노예
 slight:약간의
 slip:미끄러지다
-smooth:매끄러운
 soak:적시다
-soil:토양
 solar:태양의
-soldier:군인
 solid:고체
 solution:해결책
 sore:아픈
@@ -652,11 +565,8 @@ soul:영혼
 spare:남는
 species:생물 종
 specific:명확한
-spill:엎지르다
-spirit:정신
 split:쪼개다
 spoil:상하게 하다
-spread:퍼뜨리다
 stable:안정된
 standard:표준
 stare:빤히 보다
@@ -666,7 +576,6 @@ status:지위
 steady:꾸준한
 steep:가파른
 stiff:뻣뻣한
-stir:휘젓다
 stock:재고
 storage:저장
 strategy:전략
@@ -680,29 +589,22 @@ stuff:물건
 submit:제출하다
 substance:물질
 suburb:교외
-suffer:고통받다
 sum:합계
 summary:요약
 superior:우월한
-supply:공급
 suppose:가정하다
-surface:표면
 surgery:수술
 surround:둘러싸다
 survey:설문 조사
 suspect:용의자
-swallow:삼키다
 swear:맹세하다
-sweep:쓸다
 swing:흔들다
-symbol:상징
 sympathy:동정심
 symptom:증상
 talent:재능
 target:표적
 task:과업
 tax:세금
-tear:찢다
 temper:성질
 temporary:일시적인
 tempt:유혹하다
@@ -723,11 +625,8 @@ trace:흔적
 trade:무역
 tragedy:비극
 transfer:옮기다
-translate:번역하다
 transport:수송하다
 trap:덫
-treasure:보물
-treat:대우하다
 tremble:떨다
 trend:추세
 trial:재판
@@ -738,10 +637,8 @@ tropical:열대의
 typical:전형적인
 ultimate:궁극적인
 union:연합
-unique:독특한
 unite:단결하다
 universe:우주
-upset:속상한
 urban:도시의
 urge:촉구하다
 urgent:긴급한
@@ -759,53 +656,33 @@ visible:눈에 보이는
 vision:시력
 vivid:생생한
 volume:부피
-vote:투표하다
 wage:임금
 wander:돌아다니다
-warn:경고하다
-wealth:부유함
 weapon:무기
 weed:잡초
-weigh:무게를 달다
 welfare:복지
 wheat:밀
-whisper:속삭이다
 widespread:널리 퍼진
 willing:기꺼이 하는
-wipe:닦다
 witness:목격자
-worth:가치 있는
-wound:상처
-wrap:포장하다
-youth:젊음
 barely:간신히
 nearly:거의
 merely:단지
-rarely:드물게
-immediately:즉시
-recently:최근에
-mostly:주로
 somewhat:다소
 approximately:대략
-actually:실제로
 moreover:게다가
-therefore:그러므로
 nevertheless:그럼에도 불구하고
 meanwhile:그동안에
 apparently:겉보기에
 definitely:확실히
-properly:제대로
 increasingly:점점 더
 entirely:전적으로
 relatively:비교적
 extremely:극도로
-indeed:정말로
 somehow:어떻게든
 frequently:자주
 largely:대체로
-fortunately:다행히
 slightly:약간
-exactly:정확히
 
 analyze:분석하다
 appropriate:적합한

@@ -134,7 +134,7 @@ describe:동:묘사하다;말하다
 destroy:동:부수다;망치다
 determine:동:결정하다;알아내다
 disaster:명:재해;참사
-emotion:명:정서;감동
+emotion:명:정서;느낌
 encourage:동:용기를 주다;장려하다
 especially:부:특별히;유난히
 evidence:명:근거;흔적
@@ -196,7 +196,7 @@ bakery:명:제과점;빵 가게
 balance:명/동:잔액;균형을 잡다
 bank:명:둑;강기슭
 battle:명/동:싸움;싸우다
-beach:명:바닷가;물가
+beach:명:바닷가;모래사장
 beauty:명:미인;미
 bill:명:지폐;법안
 blood:명:혈액;혈통
@@ -276,7 +276,7 @@ job:명:일;직업
 journey:명:여행;여행길
 joy:명:즐거움;환희
 kingdom:명:영역;분야
-lake:명:호;연못
+lake:명:호;호반
 law:명:법률;법칙
 leader:명:대표;선두
 level:명/형:단계;평평한

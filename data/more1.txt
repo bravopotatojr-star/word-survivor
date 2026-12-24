@@ -106,14 +106,11 @@ ability:명:재능;할 수 있음
 absolute:형:완전한;확실한
 academic:형:학업의;학구적인
 access:명/동:이용;접속하다
-accident:명:우연;재해
 account:명/동:설명;설명하다
 accuse:동:비난하다;고소하다
-active:형:적극적인;활발한
 actual:형:사실상의;진짜의
 additional:형:부가적인;더해진
 adjust:동:적응하다;맞추다
-admit:동:인정하다;입장을 허락하다
 advance:동/명:발전하다;진보
 advantage:명:이점;유리함
 advertise:동:선전하다;알리다
@@ -122,7 +119,6 @@ agriculture:명:농사;농학
 aim:명/동:겨누다;목적
 amaze:동:깜짝 놀라게 하다;경탄시키다
 ambition:명:포부;큰 뜻
-amount:명/동:총액;~에 이르다
 announce:동:알리다;공표하다
 annoy:동:성가시게 하다;귀찮게 하다
 annual:형:연례의;일 년의
@@ -141,24 +137,15 @@ associate:동/명:연상하다;동료
 atmosphere:명:분위기;공기
 attach:동:첨부하다;애착을 갖게 하다
 attempt:명/동:시도하다;노력
-attend:동:다니다;돌보다
-attention:명:관심;주목
-average:명/형:보통의;평균의
 award:명/동:수여하다;상금
-awful:형:지독한;형편없는
-background:명:배후;경력
-balance:명/동:잔고;균형을 잡다
 bare:형:맨;텅 빈
 bargain:명/동:싼 물건;흥정하다
 basis:명:근거;기준
 beg:동:구걸하다;빌다
-belong:동:~의 것이다;소속하다
 bend:동/명:굽히다;굽은 곳
 bet:명/동:돈을 걸다;확신하다
-bitter:형:쓰라린;신랄한
 blame:동/명:탓하다;책임
 bless:동:은총을 내리다;감사하다
-blind:형/동:눈먼;눈멀게 하다
 bold:형:용감한;굵은
 bond:명/동:결속;채권
 border:명/동:경계;접하다
@@ -170,15 +157,12 @@ budget:명/동:경비;예산을 세우다
 burden:명/동:짐;짐을 지우다
 burst:동/명:갑자기 ~하다;폭발
 calculate:동:추정하다;산출하다
-calm:형/동:고요한;진정시키다
-cancel:동:무효로 하다;철회하다
 candidate:명:지원자;응시자
 capture:동/명:붙잡다;포착하다
 casual:형:평상복의;무심한
 category:명:부류;분류
 cease:동:그치다;끝나다
 ceremony:명:식;예식
-chase:동/명:쫓다;추격
 cheat:동/명:속이다;사기꾼
 chemical:형/명:화학적인;화학 물질
 chief:명/형:최고의;주된
@@ -192,9 +176,7 @@ command:동/명:지휘하다;명령
 comment:명/동:의견;언급하다
 commercial:형/명:상업적인;광고 방송
 committee:명:위원;협의회
-community:명:지역 사회;단체
 companion:명:친구;동료
-complete:동/형:완전한;끝내다
 compose:동:구성하다;작문하다
 confess:동:고백하다;인정하다
 confuse:동:혼동하다;당황하게 하다
@@ -210,14 +192,10 @@ contract:명/동:줄어들다;병에 걸리다
 convert:동:바꾸다;개종시키다
 convey:동:나르다;운반하다
 council:명:협의회;이사회
-crash:동/명:추락하다;충돌 사고
 creature:명:동물;피조물
 credit:명/동:학점;믿다
 crime:명:죄;범행
 critical:형:중대한;위독한
-crowd:명/동:무리;붐비다
-cruel:형:무자비한;혹독한
-cure:동/명:고치다;치료법
 currency:명:통화;유통
 current:형/명:흐름;해류
 custom:명:풍습;습관
@@ -225,27 +203,19 @@ debate:명/동:논쟁;토론하다
 debt:명:부채;신세
 decade:명:10년간;연대
 declare:동:선포하다;신고하다
-decorate:동:꾸미다;훈장을 주다
 defeat:동/명:이기다;패배
-defend:동:지키다;변호하다
 define:동:규정하다;뜻을 밝히다
-degree:명:학위;도
-delay:동/명:미루다;지체
 delicate:형:연약한;미묘한
 delight:명/동:즐거움;기쁘게 하다
 democracy:명:민주 국가;민주 정치
 department:명:학과;매장
 depress:동:낙담시키다;누르다
 depth:명:깊은 곳;심도
-desert:명/동:황무지;버리다
 despair:명/동:낙담;절망하다
 desperate:형:절망적인;절실한
 destination:명:도착지;행선지
-detail:명/동:상세;자세히 말하다
 detect:동:발견하다;감지하다
-dig:동:캐다;탐구하다
 digest:동/명:이해하다;요약
-direct:형/동:지시하다;감독하다
 disabled:형:몸이 불편한;고장 난
 disadvantage:명:불리한 점;약점
 disappoint:동:낙담시키다;기대를 저버리다
@@ -254,18 +224,14 @@ display:동/명:보여주다;진열
 dispute:명/동:논쟁;반박하다
 distribute:동:나눠주다;유통시키다
 district:명:지구;지역
-divide:동:분할하다;갈라지다
 document:명/동:서류;기록하다
 domestic:형:가정의;길들여진
-doubt:명/동:의혹;의심하다
 draft:명/동:징병;초안을 쓰다
 drag:동:질질 끌다;끌고 가다
 dramatic:형:연극의;인상적인
 drown:동:물에 빠지다;잠기게 하다
-dull:형:둔한;흐릿한
 duty:명:임무;세금
 eager:형:간절히 바라는;열심인
-earn:동:얻다;받을 만하다
 edge:명:끝;날
 edit:동:수정하다;교정하다
 election:명:투표;당선
@@ -278,12 +244,9 @@ enemy:명:원수;적군
 entertain:동:대접하다;품다
 enthusiasm:명:열의;열광
 envy:동/명:시기하다;부러움
-equal:형/동:같은;필적하다
 equipment:명:설비;용품
-escape:동/명:벗어나다;도피
 eventually:부:마침내;드디어
 evil:형/명:나쁜;악
-examine:동:검사하다;진찰하다
 exceed:동:넘다;능가하다
 exception:명:제외;특례
 excuse:명/동:핑계;용서하다
@@ -300,12 +263,10 @@ extreme:형/명:극도의;극단
 facility:명:편의 시설;설비
 fade:동:희미해지다;시들다
 faith:명:신앙;신뢰
-false:형:틀린;가짜의
 fame:명:유명함;명예
 fancy:형/동:고급의;상상하다
 fascinate:동:마음을 사로잡다;황홀하게 하다
 fate:명:숙명;앞날
-fault:명:결점;책임
 favor:명/동:부탁;찬성하다
 fee:명:수수료;수업료
 female:형/명:암컷의;여성
@@ -314,45 +275,34 @@ figure:명/동:인물;생각하다
 finance:명/동:재무;자금을 대다
 firm:형/명:확고한;회사
 flavor:명/동:맛;맛을 내다
-float:동:떠다니다;띄우다
-flood:명/동:범람;물에 잠기게 하다
 flow:동/명:흐름;흘러가다
-fold:동/명:개다;주름
 forecast:명/동:예측;예보하다
-forgive:동:눈감아 주다;탕감하다
 formal:형:공식적인;정식의
 former:형/명:이전의;전자
 fortune:명:재산;운
 foundation:명:재단;설립
 frame:명/동:액자;뼈대
-freeze:동:얼리다;꼼짝 않다
 frequent:형/동:잦은;자주 가다
 frighten:동:놀라게 하다;무섭게 하다
 frustrate:동:좌절감을 주다;방해하다
-fuel:명/동:땔감;연료를 공급하다
 fulfill:동:성취하다;충족시키다
 fund:명/동:자금;자금을 대다
 funeral:명:장례;장례 행렬
 furniture:명:가구류;집기
 gain:동/명:얻다;이익
 gap:명:틈;차이
-gather:동:모이다;수집하다
 gaze:동/명:바라보다;시선
 gender:명:성;남녀 구별
 gene:명:유전 인자;유전 정보
-general:형/명:보편적인;장군
 genius:명:비범한 재능;천부적 재능
-gentle:형:부드러운;친절한
 genuine:형:진실한;진품의
 glance:동/명:힐끗 보다;흘긋 봄
 glory:명:영예;장관
 grab:동:붙잡다;잡아채다
-graduate:동/명:졸업생;대학원생
 grain:명:낟알;결
 grant:동/명:승인하다;보조금
 gravity:명:심각성;무게
 greed:명:욕심;식탐
-greet:동:맞이하다;환영하다
 grief:명:비탄;큰 슬픔
 guard:명/동:지키다;경계
 guilty:형:죄책감을 느끼는;죄를 지은
@@ -402,26 +352,22 @@ interrupt:동:방해하다;중단시키다
 invest:동:쏟다;들이다
 investigate:동:수사하다;연구하다
 item:명:물품;품목
-journey:명/동:여행;여행하다
 justice:명:공정;사법
 keen:형:열망하는;날카로운
 labor:명/동:근로;애쓰다
 landscape:명:경치;풍경화
 launch:동/명:시작하다;출시
-lawyer:명:법률가;변호인
 layer:명:겹;막
 leak:동/명:누설하다;누출
 lean:동/형:기울다;마른
 lecture:명/동:강연;잔소리하다
 legal:형:합법적인;법적인
-legend:명:전설적 인물;범례
 leisure:명:여유;한가한 시간
 license:명/동:자격증;허가하다
 limit:명/동:제한;제한하다
 liquid:명/형:유동체;액체의
 literature:명:문헌;문예
 load:명/동:싣다;작업량
-local:형/명:현지의;주민
 location:명:장소;야외 촬영지
 logic:명:논리학;이치
 loose:형:느슨한;풀린
@@ -429,7 +375,6 @@ loyal:형:충실한;성실한
 luxury:명:호화로움;사치품
 magnificent:형:웅장한;훌륭한
 male:형/명:수컷의;남성
-manage:동:경영하다;간신히 해내다
 manner:명:태도;예의
 manufacture:동/명:생산하다;제조
 mass:명/형:다수;대량의
@@ -438,10 +383,9 @@ means:명:방법;재산
 mechanic:명:기계공;수리공
 medical:형:의료의;의사의
 medium:명/형:수단;중간의
-melt:동:녹이다;누그러지다
 mental:형:마음의;지능의
 merchant:명:무역상;상점 주인
-mercy:명:인정;다행
+mercy:명:인정;용서
 mess:명/동:혼란;어지르다
 military:형/명:군대의;군대
 minimum:명/형:최저;최소한의
@@ -454,17 +398,13 @@ motivate:동:자극하다;의욕을 높이다
 multiply:동:증가하다;번식하다
 murder:명/동:살해;살해하다
 muscle:명:근력;힘
-mystery:명:신비;추리 소설
-narrow:형/동:가까스로의;좁히다
 neat:형:깔끔한;멋진
 nerve:명:용기;신경과민
 neutral:형:중간의;무채색의
 noble:형/명:귀족의;귀족
-nod:동/명:고개를 숙이다;끄덕임
 nuclear:형:원자력의;핵무기의
 numerous:형:다수의;셀 수 없이 많은
 nutrition:명:영양물;영양 섭취
-obey:동:따르다;순종하다
 object:명/동:대상;반대하다
 objective:형/명:목표;목적
 occasion:명:때;행사
@@ -484,14 +424,11 @@ pace:명/동:걸음;서성거리다
 pale:형:창백해진;연한
 panic:명/동:공황;당황하다
 particular:형:특별한;까다로운
-passenger:명:탑승객;여객
 passion:명:열정;격정
 passive:형:소극적인;수동태의
 pause:동/명:중단하다;멈춤
 peak:명/형:산꼭대기;최고의
 penalty:명:처벌;벌칙
-perform:동:수행하다;연주하다
-period:명:시대;마침표
 permanent:형:영원한;종신의
 permit:동/명:허락하다;허가증
 personality:명:성격;유명인
@@ -499,7 +436,6 @@ persuade:동:납득시키다;구슬리다
 physical:형:육체의;물리적인
 pile:명/동:쌓아 올리다;많음
 plain:형/명:평범한;평원
-pleasant:형:즐거운;상냥한
 poison:명/동:독약;독살하다
 policy:명:방침;보험 증권
 polish:동/명:다듬다;광택제
@@ -508,14 +444,10 @@ portion:명:부분;1인분
 portrait:명:인물 사진;묘사
 possess:동:가지다;지배하다
 postpone:동:미루다;늦추다
-pour:동:따르다;퍼붓다
 poverty:명:빈곤;결핍
-praise:동/명:찬양하다;칭찬
-pray:동:빌다;간절히 바라다
 precious:형:귀중한;값비싼
 pregnant:형:아이를 밴;가득 찬
 prejudice:명/동:선입견;편견을 갖게 하다
-pretend:동:가장하다;~인 척하다
 previous:형:앞의;사전의
 pride:명:긍지;자만심
 priest:명:신부;사제
@@ -523,12 +455,11 @@ primitive:형:원초적인;초기의
 principal:명/형:학장;주요한
 principle:명:원칙;신념
 prison:명:교도소;감금
-private:형:개인의;비공개의
 privilege:명:특전;영광
 procedure:명:순서;수술
 process:명/동:진행;처리하다
 professional:형/명:직업의;전문가
-professor:명:대학 교수;교수님
+professor:명:교수님;대학 선생
 profit:명/동:이익;이익을 얻다
 progress:명/동:발전;진행하다
 proper:형:적절한;고유의
@@ -536,19 +467,14 @@ property:명:부동산;특성
 proportion:명:균형;부분
 prosper:동:번창하다;성공하다
 protest:동/명:시위하다;항의
-prove:동:입증하다;판명되다
 proverb:명:격언;금언
 psychology:명:심리;심리 상태
-publish:동:발행하다;발표하다
-punish:동:벌주다;혼내다
 purchase:동/명:사다;구입품
 pure:형:깨끗한;순전한
 qualify:동:자격을 얻다;제한하다
 quantity:명:양;분량
 quarrel:명/동:언쟁;다투다
-quit:동:끊다;떠나다
 quote:동/명:인용구;견적을 내다
-race:명/동:인종;경주하다
 range:명/동:폭;범위에 이르다
 rapid:형:빠른;신속한
 rare:형:희귀한;덜 익힌
@@ -559,7 +485,6 @@ rear:명/동:후방;기르다
 reasonable:형:합리적인;적당한
 recall:동/명:기억해 내다;회수
 receipt:명:수령;받음
-recent:형:근래의;새로운
 recover:동:되찾다;회수하다
 reflect:동:반영하다;숙고하다
 reform:동/명:개선하다;개혁
@@ -567,7 +492,6 @@ refund:명/동:환불금;환불하다
 regard:동/명:간주하다;관심
 region:명:지방;부위
 register:동/명:기록하다;명부
-regret:동/명:유감스럽게 생각하다;유감
 regular:형:정기적인;보통의
 regulate:동:조절하다;단속하다
 reject:동:거절하다;물리치다
@@ -577,12 +501,10 @@ religion:명:신앙;신조
 remarkable:형:주목할 만한;뛰어난
 remind:동:생각나게 하다;일깨우다
 remote:형:먼;원격의
-remove:동:제거하다;벗다
 rent:동/명:빌리다;집세
 represent:동:나타내다;상징하다
 reputation:명:명성;평
 request:명/동:부탁;요청하다
-rescue:동/명:구하다;구출
 research:명/동:조사;연구하다
 resemble:동:비슷하다;~와 같다
 reserve:동/명:비축하다;보호 구역
@@ -599,8 +521,6 @@ risk:명/동:위험성;~을 걸다
 rival:명/동:맞수;~에 필적하다
 rob:동:털다;빼앗다
 role:명:배역;구실
-root:명/동:근원;뿌리내리다
-rough:형:대략적인;힘든
 routine:명/형:일상;판에 박힌
 row:명/동:열;노를 젓다
 rub:동:비비다;문질러 바르다
@@ -612,15 +532,12 @@ satellite:명:인공위성;위성 도시
 scale:명/동:저울;비늘
 scarce:형:드문;희귀한
 scatter:동:흩어지다;퍼뜨리다
-scene:명:현장;경치
 scholar:명:장학생;학식 있는 사람
-scream:동/명:소리치다;비명
 secure:형/동:확보하다;확실한
 seek:동:구하다;추구하다
 seize:동:잡다;압수하다
 senior:명/형:상급생;손위의
 sensitive:형:세심한;예민한
-sentence:명/동:선고;형을 선고하다
 separate:동/형:헤어지다;별개의
 servant:명:종;고용인
 settle:동:해결하다;진정시키다
@@ -634,16 +551,12 @@ sigh:동/명:한탄하다;한숨
 signal:명/동:신호를 보내다;징후
 silence:명/동:고요;침묵시키다
 sincere:형:진실한;성실한
-sink:동/명:침몰하다;싱크대
 site:명/동:현장;위치시키다
 slave:명:종;노예처럼 일하는 사람
 slight:형/동:사소한;무시하다
 slip:동/명:빠져나가다;실수
-smooth:형/동:순조로운;매끄럽게 하다
 soak:동:담그다;흠뻑 젖다
-soil:명/동:흙;더럽히다
 solar:형:햇빛의;태양열의
-soldier:명:병사;군인
 solid:명/형:단단한;확실한
 solution:명:해답;용액
 sore:형/명:쓰린;상처
@@ -652,11 +565,8 @@ soul:명:넋;사람
 spare:형/동:예비의;아끼다
 species:명:종;종류
 specific:형:특정한;구체적인
-spill:동/명:쏟다;유출
-spirit:명:기분;영혼
 split:동/명:나누다;분열
 spoil:동:망치다;버릇없게 만들다
-spread:동/명:펴다;확산
 stable:형/명:안정적인;마구간
 standard:명/형:기준;표준의
 stare:동/명:노려보다;응시
@@ -666,7 +576,6 @@ status:명:신분;상태
 steady:형:안정된;한결같은
 steep:형:급격한;터무니없는
 stiff:형:딱딱한;결리는
-stir:동/명:자극하다;소동
 stock:명/동:주식;비축하다
 storage:명:보관;저장고
 strategy:명:계획;작전
@@ -680,29 +589,22 @@ stuff:명/동:것;채워 넣다
 submit:동:굴복하다;내다
 substance:명:본질;실체
 suburb:명:근교;도시 주변 지역
-suffer:동:앓다;겪다
 sum:명/동:총액;요약하다
 summary:명:개요;요점
 superior:형/명:우수한;상사
-supply:명/동:공급하다;보급품
 suppose:동:생각하다;추측하다
-surface:명/동:겉;드러나다
-surgery:명:외과;수술실
+surgery:명:외과;진료실
 surround:동:에워싸다;포위하다
 survey:명/동:조사;살피다
 suspect:명/동:의심하다;짐작하다
-swallow:동/명:참다;제비
 swear:동:욕하다;선서하다
-sweep:동:휩쓸다;청소하다
 swing:동/명:휘두르다;그네
-symbol:명:기호;상징물
 sympathy:명:연민;공감
 symptom:명:징후;조짐
 talent:명:소질;인재
 target:명/동:목표;겨냥하다
 task:명:일;임무
 tax:명/동:조세;과세하다
-tear:동/명:눈물;뜯다
 temper:명:화;기분
 temporary:형:임시의;잠깐의
 tempt:동:꾀다;부추기다
@@ -723,11 +625,8 @@ trace:명/동:자취;추적하다
 trade:명/동:거래;교환하다
 tragedy:명:비극적 사건;참사
 transfer:동/명:갈아타다;이동
-translate:동:통역하다;해석하다
 transport:동/명:운송하다;교통수단
 trap:명/동:함정;가두다
-treasure:명/동:귀중품;소중히 하다
-treat:동/명:치료하다;한턱
 tremble:동:흔들리다;떨리다
 trend:명:경향;유행
 trial:명:시험;시련
@@ -738,10 +637,8 @@ tropical:형:열대 지방의;무더운
 typical:형:대표적인;보통의
 ultimate:형:최후의;최고의
 union:명:조합;결합
-unique:형:유일한;특별한
 unite:동:통합하다;연합하다
 universe:명:만물;세계
-upset:형/동:화난;뒤엎다
 urban:형:도회지의;시내의
 urge:동/명:재촉하다;충동
 urgent:형:시급한;다급한
@@ -759,53 +656,33 @@ visible:형:가시적인;명백한
 vision:명:미래상;환상
 vivid:형:선명한;강렬한
 volume:명:음량;책 한 권
-vote:동/명:투표;표
 wage:명/동:급료;전쟁을 벌이다
 wander:동:헤매다;거닐다
-warn:동:주의를 주다;예고하다
-wealth:명:부;재산
 weapon:명:병기;무기류
 weed:명/동:풀;잡초를 뽑다
-weigh:동:무게가 나가다;따져 보다
 welfare:명:행복;복리
 wheat:명:밀알;밀 곡물
-whisper:동/명:소곤거리다;귓속말
 widespread:형:광범위한;보급된
 willing:형:자발적인;흔쾌한
-wipe:동:지우다;훔치다
 witness:명/동:목격하다;증인
-worth:형/명:~의 가치가 있는;값어치
-wound:명/동:부상;상처를 입히다
-wrap:동/명:감싸다;포장지
-youth:명:청년;청춘
 barely:부:겨우;거의 ~않다
 nearly:부:하마터면;대략
 merely:부:그저;오직
-rarely:부:좀처럼 ~않다;거의 ~않다
-immediately:부:곧;당장
-recently:부:요즘;최근
-mostly:부:대개;대부분
 somewhat:부:어느 정도;약간
 approximately:부:약;거의
-actually:부:사실은;실은
 moreover:부:더욱이;또한
-therefore:부:따라서;그래서
 nevertheless:부:그런데도;그래도
 meanwhile:부:한편;그 사이에
 apparently:부:보아하니;듣자 하니
 definitely:부:분명히;틀림없이
-properly:부:적절히;올바르게
 increasingly:부:갈수록;더욱더
 entirely:부:완전히;온전히
 relatively:부:상대적으로;꽤
 extremely:부:매우;몹시
-indeed:부:실로;사실
 somehow:부:왠지;그럭저럭
 frequently:부:흔히;빈번히
 largely:부:주로;크게
-fortunately:부:운 좋게;다행스럽게도
 slightly:부:조금;살짝
-exactly:부:꼭;틀림없이
 analyze:동:분해하다;검토하다
 appropriate:형/동:알맞은;도용하다
 conduct:동/명:지휘하다;행동
