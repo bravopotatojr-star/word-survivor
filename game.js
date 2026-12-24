@@ -23,10 +23,18 @@ function layout() { // 판 도중에는 해상도를 바꾸지 않고 배율만 
   wrap.style.transform = `scale(${Math.min(innerWidth / W, innerHeight / H)})`;
 }
 addEventListener('resize', layout);
+// 문제 제한 시간용 시계: 화면을 떠났거나 가로로 돌려 둔 동안은 멈춘다
+let awayAt = 0, awayMs = 0, rotOn = false;
+const qnow = () => (awayAt || performance.now()) - awayMs;
+function setAway() {
+  const on = document.hidden || rotOn;
+  if (on && !awayAt) awayAt = performance.now();
+  else if (!on && awayAt) { awayMs += performance.now() - awayAt; awayAt = 0; }
+}
 function rotateGuard() {
-  const on = TOUCH && innerWidth > innerHeight && Math.min(innerWidth, innerHeight) < 520;
-  document.getElementById('rot').style.display = on ? 'flex' : 'none';
-  if (on && S && !S.over && !S.paused) togglePause();
+  rotOn = TOUCH && innerWidth > innerHeight && Math.min(innerWidth, innerHeight) < 520;
+  document.getElementById('rot').style.display = rotOn ? 'flex' : 'none'; setAway();
+  if (rotOn && S && !S.over && !S.paused) togglePause();
 }
 addEventListener('resize', rotateGuard);
 
@@ -104,7 +112,7 @@ function music(k) {
   curBgm = next;
   if (next && !muted && !(S && S.bot)) next.play().catch(() => {});
 }
-function toggleMute() { muted = !muted; if (curBgm) muted ? curBgm.pause() : curBgm.play().catch(() => {}); const b = document.getElementById('pm'); if (b) b.textContent = '소리 ' + (muted ? '켜기' : '끄기'); }
+function toggleMute() { muted = !muted; if (curBgm) muted ? curBgm.pause() : curBgm.play().catch(() => {}); const b = document.getElementById('pm'); if (b) b.textContent = '소리 ' + (muted ? '켜기' : '끄기'); const t = document.getElementById('snd'); if (t) t.textContent = muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'; }
 let enVoice = null;
 const findVoice = () => { try { const vs = speechSynthesis.getVoices(); enVoice = vs.find(v => v.lang === 'en-US') || vs.find(v => v.lang.startsWith('en')) || null; } catch (e) {} };
 try { findVoice(); speechSynthesis.addEventListener('voiceschanged', findVoice); } catch (e) {}
@@ -154,12 +162,14 @@ function pos(ko, en = '') {
   return adj ? 'a' : 'n';
 }
 
-// 판 사이에 남는 것: 골드, 영구 강화, 난이도별 최고 기록, 연속 출석, 칭호
-let meta = { gold: 0, up: { hp: 0, atk: 0, xp: 0 }, best: {}, hi: {}, ach: {}, day: '', streak: 0 };
+// 판 사이에 남는 것: 골드, 영구 강화, 난이도별 최고 기록, 연속 접속, 칭호
+const SAVE_V = 2; // 점수 체계가 바뀌면 올린다: 옛 최고 기록은 새 기준과 비교할 수 없어 비운다
+let meta = { v: SAVE_V, gold: 0, up: { hp: 0, atk: 0, xp: 0 }, best: {}, hi: {}, hg: {}, ach: {}, day: '', streak: 0 };
 // 등급: 점수로 정하되, S는 끝까지 살아남아야 받는다
 const GRADES = [[40000, 'S', '#ffd75e'], [28000, 'A', '#ff7b8a'], [16000, 'B', '#5ee0ff'], [7000, 'C', '#8ef0a0'], [0, 'D', '#cfd8ff']];
-const COURSE_MULT = [1, 1.3, 1.6]; // 어려운 난이도일수록 단어 점수가 크고, 등급 기준도 그만큼 높다
-const gradeCut = (q, ci) => Math.round(q[0] * (COURSE_MULT[ci] || 1) / 100) * 100;
+const COURSE_MULT = [1, 1.3, 1.6]; // 어려운 난이도일수록 단어 점수가 크다
+const GRADE_MULT = [1, 1.75, 2.4]; // 어려운 단어는 기본 점수도 높아서, 등급 기준은 그보다 더 올린다
+const gradeCut = (q, ci) => Math.round(q[0] * (GRADE_MULT[ci] || 1) / 100) * 100;
 const gradeOf = (sc, win, ci) => GRADES.find(q => sc >= gradeCut(q, ci) && (win || q[1] !== 'S'));
 const num = n => n.toLocaleString('en-US');
 const dayStr = off => { const d = new Date(Date.now() + off * 864e5); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
@@ -169,8 +179,10 @@ const streakNow = () => meta.day === dayStr(0) || meta.day === dayStr(-1) ? meta
   const obj = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {}, n = (v, lo, hi) => clamp(Math.floor(+v) || 0, lo, hi);
   let m = {}; try { m = obj(JSON.parse(localStorage.getItem('ws_meta') || '{}')); } catch (e) {}
   const up = obj(m.up);
-  meta = { gold: n(m.gold, 0, 1e7), up: { hp: n(up.hp, 0, 5), atk: n(up.atk, 0, 5), xp: n(up.xp, 0, 5) }, best: obj(m.best), hi: obj(m.hi), ach: obj(m.ach), day: typeof m.day === 'string' ? m.day : '', streak: n(m.streak, 0, 1e4) };
-  for (const k in meta.hi) meta.hi[k] = n(meta.hi[k], 0, 1e9);
+  const cur = m.v === SAVE_V;
+  meta = { v: SAVE_V, gold: n(m.gold, 0, 1e6), up: { hp: n(up.hp, 0, 5), atk: n(up.atk, 0, 5), xp: n(up.xp, 0, 5) }, best: cur ? obj(m.best) : {}, hi: cur ? obj(m.hi) : {}, hg: cur ? obj(m.hg) : {}, ach: obj(m.ach), day: typeof m.day === 'string' ? m.day : '', streak: n(m.streak, 0, 1e4) };
+  for (const k in meta.hi) meta.hi[k] = n(meta.hi[k], 0, 1e6);
+  for (const k in meta.hg) if (!GRADES.some(q => q[1] === meta.hg[k])) delete meta.hg[k];
   if (!stats || typeof stats !== 'object' || Array.isArray(stats)) stats = {};
   for (const k in stats) { const s = stats[k]; if (!s || typeof s !== 'object') delete stats[k]; else { s.c = n(s.c, 0, 1e6); s.w = n(s.w, 0, 1e6); s.b = n(s.b, 0, 5); s.d = +s.d || 0; } }
 })();
@@ -180,9 +192,9 @@ const ACH = [
   { id: 'combo', n: '콤보 장인', d: '15콤보 달성', ok: S => S.bestCombo >= 15 },
   { id: 'meteor', n: '메테오 술사', d: '한 판에 메테오 3번', ok: S => (S.meteors || 0) >= 3 },
   { id: 'evo', n: '진화의 목격자', d: '진화 강화 얻기', ok: S => S.p.storm || S.p.rain || S.p.lance },
-  { id: 'revenge', n: '복수의 화신', d: '리벤지 매치 클리어', ok: (S, win) => win && S.only },
+  { id: 'revenge', n: '리벤지의 화신', d: '리벤지 매치 클리어', ok: (S, win) => win && S.only },
   { id: 'easy', n: 'EASY 생존자', d: 'EASY 클리어', ok: (S, win) => win && !S.only && S.ci === 0 },
-  { id: 'streak', n: '단골 마법사', d: '7일 연속 출석', ok: () => meta.streak >= 7 },
+  { id: 'streak', n: '단골 마법사', d: '7일 연속 접속', ok: () => meta.streak >= 7 },
   { id: 'normal', n: 'NORMAL 정복자', d: 'NORMAL 클리어', ok: (S, win) => win && !S.only && S.ci === 1 },
   { id: 'evo3', n: '완전체', d: '한 판에 진화 3종', ok: S => S.p.storm && S.p.rain && S.p.lance },
   { id: 'perfect', n: '퍼펙트 클리어', d: '명중 90% 이상으로 클리어', ok: (S, win) => win && !S.only && S.right / Math.max(1, S.right + S.wrong) >= 0.9 },
@@ -236,7 +248,7 @@ cv.addEventListener('pointermove', e => {
   if (l > 60) { touch.ox += touch.dx / l * (l - 60); touch.oy += touch.dy / l * (l - 60); touch.dx *= 60 / l; touch.dy *= 60 / l; } // 중심이 손가락을 따라온다
 });
 const endTouch = e => { if (e.pointerId === touch.id) touch.id = null; };
-document.addEventListener('visibilitychange', () => { if (document.hidden && S && !S.over && !S.paused && !S.bot) togglePause(); }); // 다른 앱으로 넘어가면 멈춘다
+document.addEventListener('visibilitychange', () => { setAway(); if (document.hidden && S && !S.over && !S.paused && !S.bot) togglePause(); }); // 다른 앱으로 넘어가면 멈춘다
 cv.addEventListener('pointerup', endTouch); cv.addEventListener('pointercancel', endTouch);
 
 // ---------- 판 진행표 ----------
@@ -256,9 +268,9 @@ const SPAWN = [
 const RINGS = [140, 228];  // 포위 링이 나오는 시각
 // 보스: 3초 예고 → 잡몹 정리 → 결계 안에서 싸움. 마지막 보스를 잡으면 승리.
 const BOSSES = [
-  { at: 85, k: 'bull', name: '잉크 황소', r: 40, hp: 170, speed: 64, dmg: 13, size: 170, c: '#ff9a3c', tip: '돌진 선이 보이면 옆으로 피하세요' },
-  { at: 175, k: 'owl', name: '부엉이 사서', r: 38, hp: 440, speed: 80, dmg: 18, size: 160, c: '#3fe08a', tip: '탄막 사이 빈틈으로 빠져나가세요' },
-  { at: 265, k: 'boss', name: '저주받은 마도서', r: 46, hp: 1100, speed: 58, dmg: 23, size: 170, c: '#c04cff', tip: '바닥의 붉은 원에서 벗어나세요', final: true },
+  { at: 85, k: 'bull', name: '잉크 황소', r: 40, hp: 170, speed: 64, dmg: 13, size: 170, c: '#ff9a3c', tip: '돌진 선이 보이면 옆으로 피해' },
+  { at: 175, k: 'owl', name: '부엉이 사서', r: 38, hp: 440, speed: 80, dmg: 18, size: 160, c: '#3fe08a', tip: '탄막 사이 빈틈으로 빠져나가' },
+  { at: 265, k: 'boss', name: '저주받은 마도서', r: 46, hp: 1100, speed: 58, dmg: 23, size: 170, c: '#c04cff', tip: '바닥의 붉은 원에서 벗어나', final: true },
 ];
 const UPGRADES = [
   { n: '🔥 공격력 +1', d: '마법탄과 책이 더 아프다', f: p => p.dmg += 1 },
@@ -290,10 +302,10 @@ function newGame(ci, only) {
 }
 
 // ---------- 출제 ----------
-function pickWord() {
+function pickWord(noRev) {
   S.qn++;
   // 틀린 단어는 두세 문제 뒤에 다시 나온다. 단, 최근 네 문제 중 둘이 리벤지였으면 한 번 쉰다(복습만 하다 판이 끝나지 않게).
-  const again = S.revLog.slice(-4).filter(Boolean).length >= 2 ? null : S.review.find(r => r.due <= S.qn);
+  const again = noRev || S.revLog.slice(-4).filter(Boolean).length >= 2 ? null : S.review.find(r => r.due <= S.qn);
   S.revenge = !!again; S.revLog.push(!!again);
   if (again) { S.review.splice(S.review.indexOf(again), 1); return again.w; }
   if (S.only) { // 오답 복습 판: 오답 노트의 단어만 낸다
@@ -372,13 +384,13 @@ function quiz() {
     <div class="bar"><i id="tb"></i></div><div id="fb"></div></div>`, true);
   if (mode !== 'toEn') speak(w.en);
   const rp = document.getElementById('rp'); if (rp) rp.onclick = () => speak(w.en);
-  const btns = [...ui.querySelectorAll('.opts button')], tb = document.getElementById('tb'), t0 = performance.now();
+  const btns = [...ui.querySelectorAll('.opts button')], tb = document.getElementById('tb'), t0 = qnow();
   let done = false;
   const choose = i => {
     const fb = document.getElementById('fb');
-    if (done || !fb || (i >= 0 && performance.now() - t0 < 350)) return; // 이동하던 손가락이 답을 누르지 않게
+    if (done || !fb || (i >= 0 && qnow() - t0 < 350)) return; // 이동하던 손가락이 답을 누르지 않게
     done = true; clearInterval(quizTimer); onKey = null;
-    const ok = opts[i] === w, fast = ok && performance.now() - t0 < 3000;
+    const ok = opts[i] === w, fast = ok && qnow() - t0 < 3000;
     applyAnswer(w, ok, fast);
     btns[opts.indexOf(w)].classList.add('ok');
     if (mode === 'toEn') speak(w.en);
@@ -401,7 +413,7 @@ function quiz() {
   onKey = k => { if (k >= '1' && k <= '4') choose(+k - 1); else if (k.toLowerCase() === 'r' && mode === 'listen') speak(w.en); };
   clearInterval(quizTimer);
   quizTimer = setInterval(() => {
-    const left = 1 - (performance.now() - t0) / 1000 / limit;
+    const left = 1 - (qnow() - t0) / 1000 / limit;
     tb.style.width = Math.max(0, left * 100) + '%';
     if (left < 0.3) tb.style.background = '#ff5c6f';
     if (left <= 0) choose(-1);
@@ -411,7 +423,7 @@ function quiz() {
 const RUSH_N = 3, RUSH_SEC = 10;
 function spellRush() {
   S.paused = true;
-  const t0 = performance.now();
+  const t0 = qnow();
   let hits = 0, lock = false, choose = () => {};
   const finish = () => { clearInterval(quizTimer); resume(); hits ? nova(hits) : spellFail(); };
   const stop = msg => { // 연타 종료: 놓친 단어의 뜻을 잠깐 보여 주고 주문을 쏜다
@@ -420,17 +432,17 @@ function spellRush() {
     setTimeout(() => { if (S && !S.over) finish(); }, hits >= RUSH_N ? 350 : 1100);
   };
   const next = () => {
-    const w = pickWord(), toEn = Math.random() < 0.4, opts = shuffle([w, ...distractors(w)]), tq = performance.now();
+    const w = pickWord(true), toEn = Math.random() < 0.4, opts = shuffle([w, ...distractors(w)]), tq = qnow();
     panel(`<div class="panel rushp"><div class="tag">⚡ 필살 주문 ${hits + 1}/${RUSH_N} · 틀리면 거기서 발사</div>
       <div class="rush">${SPELLS.slice(1).map((sp, i) => `<i class="${i < hits ? 'on' : ''}" style="--c:${sp.c}">${sp.name}</i>`).join('')}</div>
       <div class="q">${toEn ? w.ko : w.en}</div>${optButtons(opts, toEn)}
       <div class="bar"><i id="tb"></i></div><div id="fb"></div></div>`, true);
     const btns = [...ui.querySelectorAll('.opts button')];
     choose = i => {
-      if (lock || (i >= 0 && performance.now() - tq < 300)) return;
+      if (lock || (i >= 0 && qnow() - tq < 300)) return;
       lock = true;
       const ok = opts[i] === w;
-      applyAnswer(w, ok, ok && performance.now() - tq < 2500);
+      applyAnswer(w, ok, ok && qnow() - tq < 2500);
       btns[opts.indexOf(w)].classList.add('ok');
       if (!ok) { sfx('wrong'); if (btns[i]) btns[i].classList.add('no'); return stop(`${i < 0 ? '타임 오버!' : '빗나갔다!'} <b>${w.en}</b> = ${w.ko}${hits ? `<br>${SPELLS[hits].name} 발동!` : '<br>주문 실패'}`); }
       sfx('correct'); hits++;
@@ -443,7 +455,7 @@ function spellRush() {
   onKey = k => { if (k >= '1' && k <= '4') choose(+k - 1); };
   clearInterval(quizTimer);
   quizTimer = setInterval(() => {
-    const left = 1 - (performance.now() - t0) / 1000 / RUSH_SEC, tb = document.getElementById('tb');
+    const left = 1 - (qnow() - t0) / 1000 / RUSH_SEC, tb = document.getElementById('tb');
     if (tb) { tb.style.width = Math.max(0, left * 100) + '%'; if (left < 0.3) tb.style.background = '#ff5c6f'; }
     if (left <= 0 && !lock) choose(-1);
   }, 50);
@@ -455,7 +467,7 @@ function applyUp(u) { u.f(S.p); S.ups[u.n] = (S.ups[u.n] || 0) + 1; return u; }
 function upgradeChoices(n = 3) { const ok = UPGRADES.filter(u => !u.ok || u.ok(S.p)); return [...ok.filter(u => u.evo), ...shuffle(ok.filter(u => !u.evo))].slice(0, n); }
 function showUpgrades(bonus) {
   const picks = upgradeChoices();
-  panel(`<div class="panel"><div class="tag">강화를 고르세요</div>
+  panel(`<div class="panel"><div class="tag">강화를 골라라</div>
     <div class="opts col" style="margin-top:12px">${picks.map((u, i) => `<button class="${u.evo ? 'gold evo' : ''}"><b>${i + 1}</b>${u.n}${u.evo ? '' : ` <i class="ulv">Lv.${(S.ups[u.n] || 0) + 1}</i>`} <small>${u.d}</small></button>`).join('')}</div></div>`, true);
   const t0 = performance.now();
   const take = i => { if (!picks[i] || performance.now() - t0 < 400) return; applyUp(picks[i]); if (bonus) { const u = rnd(upgradeChoices()); applyUp(u); S.texts.push({ hud: true, y: H * 0.36, t: 2, s: '🔁 리벤지 성공! ' + u.n, c: '#ffd75e', big: true }); } resume(); burst(); };
@@ -466,14 +478,14 @@ function resume() { clearInterval(quizTimer); panel(''); onKey = null; S.paused 
 // 레벨업 충격파: 주변 적을 밀어내 숨 돌릴 틈을 준다
 function burst() { S.burstT = 0.35; for (const e of S.enemies) { const d = Math.hypot(e.x - S.p.x, e.y - S.p.y); if (d < 220 && !e.boss) { e.kb = 420; hit(e, S.p.dmg); } } }
 function togglePause() {
-  if (S.paused && !S.userPause) return;
+  if ((S.paused && !S.userPause) || S.won) return;
   S.userPause = !S.userPause; S.paused = S.userPause; touch.id = null;
   panel(S.userPause ? `<div class="panel"><h1>일시정지</h1><div class="opts col"><button id="pc">계속하기</button><button id="pm">소리 ${muted ? '켜기' : '끄기'}</button><button id="pq" style="margin-top:22px">그만두기</button></div></div>` : '');
   if (!S.userPause) { onKey = null; return; }
   document.getElementById('pc').onclick = togglePause;
   document.getElementById('pm').onclick = toggleMute;
   const pq = document.getElementById('pq'); let sure = 0;
-  pq.onclick = () => { if (performance.now() - sure < 2500) return end(false, true); sure = performance.now(); pq.textContent = '정말 그만둘까? 한 번 더'; pq.classList.add('no'); };
+  pq.onclick = () => { if (sure) return end(false, true); sure = 1; pq.textContent = '정말 그만둘까? 한 번 더'; pq.style.background = '#7a2230'; };
   onKey = k => { if (k === 'Escape' || k.toLowerCase() === 'p') togglePause(); };
 }
 
@@ -483,7 +495,7 @@ const SPELLS = [null,
   { name: '썬더', c: '#b48cff', mul: 1.4, range: 520, stun: 1.2, shake: 0.3, stopT: 0.06, dur: 0.65 },
   { name: '메테오', c: '#ffd75e', mul: 2.6, range: 1e4, stun: 2.2, shake: 0.6, stopT: 0.12, dur: 1 },
 ];
-function castSpell() { if (!S.paused && S.charge >= S.chargeNeed) { S.charge = 0; S.casts = (S.casts || 0) + 1; if (S.autoQuiz) S.autoQuiz('spell'); else spellRush(); } }
+function castSpell() { if (!S.paused && !S.won && S.charge >= S.chargeNeed) { S.charge = 0; S.casts = (S.casts || 0) + 1; if (S.autoQuiz) S.autoQuiz('spell'); else spellRush(); } }
 function spellFail() { S.chargeNeed = Math.min(170, S.chargeNeed + 8); S.charge = S.chargeNeed * 0.35; } // 하나도 못 맞힘: 게이지 일부가 남고, 다음 게이지는 조금만 길어진다
 function nova(lv) {
   const p = S.p, sp = SPELLS[lv], mul = sp.mul * (1 + Math.min(S.combo, 6) * 0.1);
@@ -507,17 +519,17 @@ const COURSE_TAG = ['몸풀기 · 쉬운 단어', '진검승부 · 단어 점수
 function title() {
   S = null; layout(); music('title');
   const m = TIERS.reduce((a, t) => a + t.words.filter(isMastered).length, 0), all = TIERS.reduce((a, t) => a + t.words.length, 0);
-  const seen = Object.keys(stats).length, owe = wrongNote().length, played = Object.keys(meta.hi).length > 0, st = streakNow();
+  const seen = TIERS.reduce((a, t) => a + t.words.filter(w => stats[w.en]).length, 0), owe = wrongNote().length, played = Object.keys(meta.hi).length > 0, st = streakNow();
   const canBuy = SHOP.some(it => meta.up[it.k] < 5 && meta.gold >= shopCost(meta.up[it.k])), got = ACH.filter(a => meta.ach[a.id]).length;
   const hook = !played ? `<p>${TOUCH ? '<b>화면을 끌어서</b> 이동' : '<b>드래그</b> 또는 WASD로 이동'} · 공격은 자동<br>게이지가 차면 <b>⚡필살 주문</b>으로 쓸어버려</p>`
-    : `<p class="hook">${st ? `🔥 <b>${st}일 연속</b>${meta.day === dayStr(0) ? ' · 내일도 오면 보너스' : ' · 오늘 한 판이면 이어진다'}` : '오늘 첫 판에 연속 출석 보너스'}${topAch() ? `<br>🏅 ${topAch()}` : ''}</p>`;
-  const best = i => { const h = meta.hi[i]; if (!h) return ''; const q = gradeOf(h, String(meta.best[i]).startsWith('클리어'), i); return ` · 최고 <b style="color:${q[2]}">${q[1]}</b> ${num(h)}`; };
+    : `<p class="hook">${st ? `🔥 <b>${st}일 연속</b>${meta.day === dayStr(0) ? ' · 내일도 오면 보너스' : ' · 오늘 한 판이면 이어진다'}` : '오늘 첫 판에 연속 보너스'}${topAch() ? `<br>🏅 ${topAch()}` : ''}</p>`;
+  const best = i => { const h = meta.hi[i]; if (!h) return ''; const q = GRADES.find(x => x[1] === meta.hg[i]); return ` · 최고 ${q ? `<b style="color:${q[2]}">${q[1]}</b> ` : ''}${num(h)}`; };
   panel(`<div class="panel"><h1 class="logo">WORD SURVIVOR</h1><p>끝없는 도서관, 몰려오는 괴물. 5분만 버텨 봐.</p>${hook}
     <div class="opts col" style="margin-top:10px">${COURSES.map((c, i) => `<button><b>${i + 1}</b>${c.name}<small>${COURSE_TAG[i]}${best(i)}</small></button>`).join('')}</div>
     <div class="row"><button id="tb1">📖 도감<small>${seen ? `${seen}/${all} 발견` : '단어 수집'}</small></button><button id="tb2">🔁 리벤지<small>${owe ? owe + '개 대기' : '되갚기'}</small></button><button id="tb3" class="gold">💰 상점${canBuy ? ' <i class="dot">!</i>' : ''}<small>${meta.gold ? num(meta.gold) + ' 골드' : '영구 강화'}</small></button></div>
     <div class="row"><button id="ach" class="mini">🏅 칭호 ${got}/${ACH.length}</button><button id="snd" class="mini">${muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'}</button></div>
     <p class="copy">© 2026 Gamjas${m ? ` · 정복한 단어 ${m}개` : ''}</p></div>`);
-  document.getElementById('snd').onclick = () => { toggleMute(); title(); };
+  document.getElementById('snd').onclick = toggleMute;
   document.getElementById('ach').onclick = titles;
   const NT = TIERS.length;
   [...ui.querySelectorAll('.opts button')].forEach((b, i) => b.onclick = () => newGame(i));
@@ -556,7 +568,7 @@ function wordbook(ti) {
 }
 function shop() {
   panel(`<div class="panel"><h1>💰 상점</h1><p>${num(meta.gold)} 골드 · 한 번 사면 모든 판에 적용된다</p>
-    <div class="opts col">${SHOP.map((it, i) => { const lv = meta.up[it.k], max = lv >= 5, cost = shopCost(lv); return `<button ${max || meta.gold < cost ? 'disabled' : ''}><b>${i + 1}</b>${it.n} <span class="pips">${'●'.repeat(lv)}${'○'.repeat(5 - lv)}</span><small>${it.d} · ${max ? '최대' : cost + ' 골드'}</small></button>`; }).join('')}
+    <div class="opts col">${SHOP.map((it, i) => { const lv = meta.up[it.k], max = lv >= 5, cost = shopCost(lv); return `<button ${max || meta.gold < cost ? 'disabled' : ''}><b>${i + 1}</b>${it.n} <span class="pips">${'●'.repeat(lv)}${'○'.repeat(5 - lv)}</span><small>${it.d} · ${max ? 'MAX' : meta.gold < cost ? `${cost} 골드 (${cost - meta.gold} 부족)` : cost + ' 골드'}</small></button>`; }).join('')}
     <button>닫기</button></div></div>`);
   const buy = i => { const it = SHOP[i], lv = meta.up[it.k], cost = shopCost(lv); if (lv >= 5 || meta.gold < cost) return; meta.gold -= cost; meta.up[it.k]++; store('ws_meta', meta); sfx('chest'); shop(); };
   [...ui.querySelectorAll('.opts button')].forEach((b, i) => b.onclick = () => i < SHOP.length ? buy(i) : title());
@@ -611,7 +623,7 @@ function end(win, quit) {
   S.over = true; S.paused = true; clearInterval(quizTimer);
   Object.values(bgm).forEach(a => a && a.pause());
   if (quit && S.time < 30) return title(); // 막 시작한 판은 그냥 나간다. 그 뒤로는 그만둬도 결과와 골드를 받는다.
-  sfx(win ? 'win' : 'lose');
+  sfx(win ? 'win' : quit ? 'chest' : 'lose');
   const total = S.right + S.wrong, acc = total ? Math.round(S.right / total * 100) : 0;
   const mm = Math.floor(S.time / 60), ss = String(Math.floor(S.time % 60)).padStart(2, '0');
   const gold = Math.floor(S.kills / 20) + S.right * 3 + S.bossKills * 15 + (win ? 40 : 0);
@@ -620,7 +632,7 @@ function end(win, quit) {
   const isNew = !S.bot && !S.only && score > (meta.hi[S.ci] || 0);
   let daily = 0; const fresh = [];
   if (!S.bot) {
-    if (isNew) meta.hi[S.ci] = score;
+    if (isNew) { meta.hi[S.ci] = score; meta.hg[S.ci] = gr[1]; }
     if (meta.day !== dayStr(0) && (S.time >= 60 || total >= 5)) { meta.streak = streakNow() + 1; meta.day = dayStr(0); daily = 20 * Math.min(meta.streak, 7); }
     meta.gold += gold + daily;
     if (!S.only) { const rec = win ? `클리어 ${mm}:${ss}` : `${mm}:${ss}`, old = meta.best[S.ci]; if (typeof old !== 'string' || (win && !old.startsWith('클리어')) || (win === old.startsWith('클리어') && (win ? rec < old : rec > old))) meta.best[S.ci] = rec; }
@@ -629,10 +641,11 @@ function end(win, quit) {
   }
   // 다음 목표 한 줄: 등급까지 남은 점수, 다음 난이도, 살 수 있는 강화 가운데 가장 가까운 것
   const gi = GRADES.findIndex(q => q[1] === gr[1]), nextG = gi > 0 ? GRADES[gi - 1] : null, canBuy = SHOP.some(it => meta.up[it.k] < 5 && meta.gold >= shopCost(meta.up[it.k]));
-  const goal = S.only ? '' : nextG && (win || nextG[1] !== 'S') ? `${nextG[1]}등급까지 <b>${num(gradeCut(nextG, S.ci) - score)}점</b>` : nextG ? `점수는 충분하다 · <b>끝까지 버티면 S</b>` : S.ci < 2 && !meta.hi[S.ci + 1] ? `다음은 <b>${COURSES[S.ci + 1].name}</b> · 단어 점수 ×${COURSE_MULT[S.ci + 1]}` : !win ? '' : '최고 기록을 갈아 치워 봐';
+  const gap = nextG ? gradeCut(nextG, S.ci) - score : 0;
+  const goal = S.only ? '' : nextG && gap > 0 ? `${nextG[1]}등급까지 <b>${num(gap)}점</b>${!win && nextG[1] === 'S' ? ' · 끝까지 버텨야 S' : ''}` : nextG ? `점수는 충분하다 · <b>끝까지 버티면 S</b>` : S.ci < 2 && !meta.hi[S.ci + 1] ? `다음은 <b>${COURSES[S.ci + 1].name}</b> · 단어 점수 ×${COURSE_MULT[S.ci + 1]}` : !win ? '' : '최고 기록을 갈아 치워 봐';
   const tiers = TIERS.map((t, i) => { const s = S.tierStat[i]; return s.r + s.w ? `<span style="color:${t.color};white-space:nowrap">${t.name} ${s.r}/${s.r + s.w}</span>` : ''; }).filter(Boolean).join(' · ');
-  panel(`<div class="panel"><h1>${isNew && !win ? '🏆 신기록!' : win ? '🎉 CLEAR!' : '💀 GAME OVER'}</h1>
-    <div class="score"><span class="grade" style="color:${gr[2]};border-color:${gr[2]}">${gr[1]}</span><div><b>${num(score)}</b><small>${isNew ? '🏆 신기록!' : S.only ? '리벤지 매치' : '최고 ' + num(meta.hi[S.ci] || score)} · ${S.course.name}</small></div></div>
+  panel(`<div class="panel"><h1>${win ? '🎉 CLEAR!' : isNew ? '🏆 신기록!' : quit ? '🚪 여기까지!' : '💀 GAME OVER'}</h1>
+    <div class="score"><span class="grade" style="color:${gr[2]};border-color:${gr[2]}">${gr[1]}</span><div><b>${num(score)}</b><small>${S.only ? '리벤지 매치' : (isNew && win ? '🏆 신기록!' : '최고 ' + num(meta.hi[S.ci] || score)) + ' · ' + S.course.name}</small></div></div>
     ${goal || canBuy ? `<p class="goal">${goal}${goal && canBuy ? ' · ' : ''}${canBuy ? '💰 상점에서 강화를 살 수 있다' : ''}</p>` : ''}
     ${fresh.length ? `<p class="goal" style="color:#8ef0a0">🏅 새 칭호: ${fresh.join(', ')}</p>` : ''}
     <div class="cells"><div><b>${S.right}/${total}</b>명중 ${acc}%</div><div><b>${S.bestCombo}</b>최고 콤보</div><div><b>${num(S.kills)}</b>처치</div><div><b>${S.bossKills}/3</b>보스</div><div><b>${mm}:${ss}</b>생존</div><div><b style="color:#ffd75e">+${gold + daily}</b>골드</div></div>
@@ -1031,7 +1044,8 @@ function draw(now) {
 
   // ----- 화면 고정 요소 -----
   g.setTransform(Q, 0, 0, Q, 0, 0);
-  const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.42, W / 2, H / 2, Math.max(W, H) * 0.72); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,10,.55)');
+  if (!draw.vg || draw.vgK !== W + 'x' + H) { draw.vgK = W + 'x' + H; draw.vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.42, W / 2, H / 2, Math.max(W, H) * 0.72); draw.vg.addColorStop(0, 'rgba(0,0,0,0)'); draw.vg.addColorStop(1, 'rgba(0,0,10,.55)'); }
+  const vg = draw.vg;
   g.fillStyle = vg; g.fillRect(0, 0, W, H);
   if (p.hp / p.maxHp < 0.3) { g.fillStyle = `rgba(255,0,30,${0.1 + Math.sin(now / 150) * 0.05})`; g.fillRect(0, 0, W, H); }
   if (fev) { g.strokeStyle = `rgba(255,215,94,${0.5 + Math.sin(now / 90) * 0.25})`; g.lineWidth = 10; g.strokeRect(0, 0, W, H); }
@@ -1098,14 +1112,15 @@ loading.then(() => { title(); rotateGuard(); requestAnimationFrame(loop); });
 
 // ---------- 자동 플레이 테스트 (콘솔에서 __sim(정답률, 코스) 호출) ----------
 // 화면 없이 한 판을 끝까지 돌려 난이도와 출제 분포를 확인한다. 실제 플레이와 같은 update/applyAnswer를 쓰고, 학습 기록과 골드는 건드리지 않는다.
-window.__sim = (accuracy = 0.7, ci = 0, useSpell = true) => {
+if (/^(localhost|127\.)/.test(location.hostname) || /[?&]debug\b/.test(location.search)) window.__sim = (accuracy = 0.7, ci = 0, useSpell = true) => {
   const save = stats, m = muted; stats = {}; muted = true;
+  try {
   newGame(ci); S.bot = true;
   const tiers = TIERS.map(() => 0), log = [];
   S.autoQuiz = kind => {
     if (kind === 'spell') { // 연타: 틀릴 때까지 최대 RUSH_N개
       let hits = 0;
-      while (hits < RUSH_N) { const w = pickWord(); tiers[w.tier]++; const ok = Math.random() < accuracy; applyAnswer(w, ok, false); if (!ok) break; hits++; }
+      while (hits < RUSH_N) { const w = pickWord(true); tiers[w.tier]++; const ok = Math.random() < accuracy; applyAnswer(w, ok, false); if (!ok) break; hits++; }
       return hits ? nova(hits) : spellFail();
     }
     const w = pickWord(), revenge = S.revenge; tiers[w.tier]++;
@@ -1142,6 +1157,6 @@ window.__sim = (accuracy = 0.7, ci = 0, useSpell = true) => {
     if (n % 900 === 0 && !S.over) log.push({ t: Math.round(S.time), hp: Math.round(S.p.hp), lv: S.level, enemies: S.enemies.length, boss: S.boss ? Math.round(S.boss.hp) : 0 });
   }
   const r = { win: S.bossKills === 3, time: Math.round(S.time), level: S.level, kills: S.kills, bossKills: S.bossKills, quizzes: S.right + S.wrong, right: S.right, tiers, maxEnemies: maxE, lowHpMoments: lows, hp: Math.round(S.p.hp), score: S.score, bossSec: S.bossLog, casts: S.casts || 0, log };
-  S.over = true; stats = save; muted = m; title();
-  return r;
+  S.over = true; return r;
+  } finally { stats = save; muted = m; title(); }
 };
