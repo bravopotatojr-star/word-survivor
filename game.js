@@ -9,14 +9,18 @@ let W = 960, H = 540;    // 논리 해상도. 세로 화면(휴대폰)에서는 
 let Q = 1;               // 논리 1px당 실제 캔버스 픽셀 수(선명도)
 let S = null;            // 진행 중인 판
 
+let LOW = 0, slowT = 0, frameMs = 16; // 느린 기기에서는 스스로 화질을 낮춘다
+function sizeCanvas() {
+  Q = clamp(Math.min(innerWidth / W, innerHeight / H) * (window.devicePixelRatio || 1), 1, LOW === 2 ? 1 : LOW === 1 ? 1.5 : 2);
+  cv.width = Math.round(W * Q); cv.height = Math.round(H * Q); g.imageSmoothingEnabled = false;
+}
 function layout() { // 판 도중에는 해상도를 바꾸지 않고 배율만 맞춘다
   if (!S || S.over) {
     const pt = innerHeight > innerWidth;
     // 짧은 변을 540으로 두고, 긴 변은 화면 비율에 맞춰 늘려 검은 여백이 없게 한다
     const ratio = Math.max(innerWidth, innerHeight) / Math.min(innerWidth, innerHeight), long = Math.round(clamp(540 * ratio, 860, 1240) / 2) * 2;
     W = pt ? 540 : long; H = pt ? long : 540;
-    Q = clamp(Math.min(innerWidth / W, innerHeight / H) * (window.devicePixelRatio || 1), 1, 2);
-    cv.width = Math.round(W * Q); cv.height = Math.round(H * Q); cv.style.width = W + 'px'; cv.style.height = H + 'px'; g.imageSmoothingEnabled = false;
+    sizeCanvas(); cv.style.width = W + 'px'; cv.style.height = H + 'px';
     wrap.style.width = W + 'px'; wrap.style.height = H + 'px'; wrap.style.margin = `${-H / 2}px 0 0 ${-W / 2}px`;
     wrap.classList.toggle('pt', pt);
   }
@@ -944,7 +948,7 @@ function director(dt) {
     }
   }
 }
-function puff(e, n) { for (let i = 0; i < n; i++) { const a = Math.random() * 7, v = 60 + Math.random() * 170; S.fx.push({ x: e.x, y: e.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0.5, c: e.c }); } }
+function puff(e, n) { if (LOW) n = Math.ceil(n / 2); if (S.fx.length > (LOW ? 120 : 260)) return; for (let i = 0; i < n; i++) { const a = Math.random() * 7, v = 60 + Math.random() * 170; S.fx.push({ x: e.x, y: e.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0.5, c: e.c }); } }
 // 사부님과의 겨루기가 끝난다. won이면 쓰러뜨린 것(쌍절곤), 아니면 버틴 것(강화 하나).
 function sifuDone(e, won) {
   const p = S.p; e.hp = 0; e.gone = true; S.boss = null; S.arena = null; S.eb.length = 0; S.zones.length = 0; S.calm = 4; S.bossFree = S.time + 8; S.guestT = 0;
@@ -1226,11 +1230,23 @@ function stepFx(dt) {
 function sprite(k, x, y, size, flip, flash, outline) {
   const base = IMG[k];
   if (!base) { g.fillStyle = '#f0f'; g.fillRect(x - 10, y - 10, 20, 20); return; }
-  const im = flash ? tinted(k, '#ffffff') : outline ? outlined(k, outline) : base, s = size * im.width / base.width;
-  g.save(); g.translate(Math.round(x), Math.round(y)); if (flip) g.scale(-1, 1);
-  g.drawImage(im, -s / 2, -s / 2, s, s); g.restore();
+  let im = flash ? tinted(k, '#ffffff') : outline ? outlined(k, outline) : base; const s = size * im.width / base.width;
+  if (flip) im = flipped(im);
+  g.drawImage(im, Math.round(x) - s / 2, Math.round(y) - s / 2, s, s);
 }
-function shadow(x, y, w) { g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(x, y, w, w * 0.35, 0, 0, 7); g.fill(); }
+// 좌우로 뒤집은 그림은 한 번만 만든다
+const flipCache = new Map();
+function flipped(im) {
+  let c = flipCache.get(im);
+  if (!c) { c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.translate(im.width, 0); x.scale(-1, 1); x.drawImage(im, 0, 0); flipCache.set(im, c); }
+  return c;
+}
+// 그림자: 타원을 매번 그리지 않고 미리 그린 한 장을 늘려 찍는다
+let shadowIm;
+function shadow(x, y, w) {
+  if (!shadowIm) { shadowIm = document.createElement('canvas'); shadowIm.width = 64; shadowIm.height = 24; const c = shadowIm.getContext('2d'); c.fillStyle = 'rgba(0,0,0,.35)'; c.beginPath(); c.ellipse(32, 12, 32, 12, 0, 0, 7); c.fill(); }
+  g.drawImage(shadowIm, x - w, y - w * 0.35, w * 2, w * 0.7);
+}
 function cover(im, a) { const s = Math.max(W / im.width, H / im.height), w = im.width * s, h = im.height * s; g.globalAlpha = a; g.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); g.globalAlpha = 1; }
 function ground(cx, cy) { // 좌우·상하로 뒤집어 가며 이어 붙여 끝없는 바닥을 만든다
   const im = IMG[S.st.bg] || IMG.ground;
@@ -1240,9 +1256,22 @@ function ground(cx, cy) { // 좌우·상하로 뒤집어 가며 이어 붙여 �
     g.save(); g.translate(Math.round(i * tw - cx) + (i & 1 ? tw : 0), Math.round(j * th - cy) + (j & 1 ? th : 0)); g.scale(i & 1 ? -1 : 1, j & 1 ? -1 : 1); g.drawImage(im, 0, 0, tw + 1, th + 1); g.restore();
   }
 }
-function glow(x, y, r, color, a) { g.globalAlpha = a; g.fillStyle = color; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.globalAlpha = 1; }
+function glow(x, y, r, color, a) { if (LOW) return; g.globalAlpha = a; g.fillStyle = color; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.globalAlpha = 1; }
 const BODY_FONT = '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif', DISP_FONT = '"Black Han Sans", ' + BODY_FONT;
 function F(px) { return px >= 24 ? px + 'px ' + DISP_FONT : '700 ' + px + 'px ' + BODY_FONT; }
+const stampCache = new Map();
+function stamp(s, x, y, color, px) {
+  const id = s + color + px + '@' + Q;
+  let c = stampCache.get(id);
+  if (!c) {
+    if (stampCache.size > 400) stampCache.clear();
+    const font = F(px); g.font = font; const w = Math.ceil(g.measureText(s).width) + 10, h = px + 12;
+    c = document.createElement('canvas'); c.width = Math.ceil(w * Q); c.height = Math.ceil(h * Q); c.w = w; c.h = h;
+    const x2 = c.getContext('2d'); x2.scale(Q, Q); x2.font = font; x2.textAlign = 'center'; x2.textBaseline = 'middle'; x2.lineWidth = 4; x2.strokeStyle = 'rgba(0,0,0,.85)'; x2.strokeText(s, w / 2, h / 2); x2.fillStyle = color; x2.fillText(s, w / 2, h / 2);
+    stampCache.set(id, c);
+  }
+  g.drawImage(c, x - c.w / 2, y - c.h / 2, c.w, c.h);
+}
 function label(s, x, y, color, font) { g.font = font; g.lineWidth = 4; g.strokeStyle = 'rgba(0,0,0,.85)'; g.strokeText(s, x, y); g.fillStyle = color; g.fillText(s, x, y); }
 function arrow(tx, ty, color, mark) { // 화면 밖 목표를 가리키는 화살표
   const p = S.p, a = Math.atan2(ty - p.y, tx - p.x), m = 46, x = clamp(W / 2 + Math.cos(a) * 1e4, m, W - m), y = clamp(H / 2 + Math.sin(a) * 1e4, m + 70, H - m - 60);
@@ -1252,6 +1281,7 @@ function arrow(tx, ty, color, mark) { // 화면 밖 목표를 가리키는 화�
   g.font = F(18); g.fillStyle = '#fff'; g.fillText(mark, clamp(ax, m, W - m) - Math.cos(a) * 26, clamp(ay, m + 70, H - m - 60) - Math.sin(a) * 26);
 }
 
+const byY = (a, b) => a.y - b.y;
 function draw(now) {
   g.setTransform(Q, 0, 0, Q, 0, 0);
   if (!S) { // 타이틀 배경
@@ -1313,7 +1343,7 @@ function draw(now) {
     g.strokeStyle = lance ? 'rgba(140,220,255,.7)' : fev ? 'rgba(255,240,150,.6)' : 'rgba(255,200,100,.5)'; g.lineWidth = br + (lance ? 1 : 0); g.beginPath(); g.moveTo(b.x, b.y); g.lineTo(b.x - b.vx * tail, b.y - b.vy * tail); g.stroke();
     glow(b.x, b.y, br * 2, lance ? '#5ec8ff' : '#ffb300', lance ? 0.15 : 0.3); g.fillStyle = bc; g.beginPath(); g.arc(b.x, b.y, br, 0, 7); g.fill();
   }
-  const list = S.enemies.filter(e => inView(e, 120)); list.push(p); list.sort((a, b) => a.y - b.y); // 아래쪽이 앞에 오도록
+  const list = draw.list || (draw.list = []); list.length = 0; for (const e of S.enemies) if (inView(e, 120)) list.push(e); list.push(p); list.sort(byY); // 아래쪽이 앞에 오도록
   for (const e of list) {
     if (e === p) {
       shadow(p.x, p.y + 28, 16);
@@ -1391,7 +1421,7 @@ function draw(now) {
     g.globalAlpha = [0, 0.12, 0.3, 0.65][lv] * (1 - k) * (1 - k); g.fillStyle = lv >= 3 ? '#fff6d0' : sp.c; g.fillRect(cx - 20, cy - 20, W + 40, H + 40);
     g.globalAlpha = 1;
   }
-  for (const x of S.texts) if (!x.hud) { g.globalAlpha = Math.min(1, x.t * 3); label(x.s, x.x, x.y, x.c, x.big ? F(24) : F(18)); }
+  for (const x of S.texts) if (!x.hud) { g.globalAlpha = Math.min(1, x.t * 3); stamp(x.s, x.x, x.y, x.c, x.big ? 24 : 18); }
   g.globalAlpha = 1;
 
   // ----- 화면 고정 요소 -----
@@ -1459,13 +1489,22 @@ function draw(now) {
 
 let last = performance.now();
 function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  requestAnimationFrame(loop); // 먼저 예약한다: 한 프레임이 실패해도 게임이 멈추지 않는다
+  const raw = now - last, dt = Math.min(0.05, raw / 1000); last = now;
+  requestAnimationFrame(loop);
+  // 판 도중 프레임이 계속 느리면(약 42fps 미만이 3초) 화질을 한 단계 낮춘다. 한 번 낮추면 그 기기에서는 그대로 둔다.
+  if (S && !S.over && !S.paused && raw < 250) {
+    frameMs += (raw - frameMs) * 0.05;
+    if (frameMs > 24 && LOW < 2) { slowT += dt; if (slowT > 3) { LOW++; slowT = 0; frameMs = 16; sizeCanvas(); stampCache.clear(); } } else slowT = Math.max(0, slowT - dt);
+  } // 먼저 예약한다: 한 프레임이 실패해도 게임이 멈추지 않는다
   if (S && !S.paused) { if (S.stop > 0) S.stop -= dt; else update(dt); } // stop: 큰 타격 순간의 짧은 멈춤
   draw(now);
 }
 layout();
-loading.then(() => { title(); rotateGuard(); requestAnimationFrame(loop); });
+loading.then(() => {
+  for (const k of Object.keys(ENEMIES)) if (IMG[k]) for (const c of ['#cfe0ff', '#ffd75e', '#c77bff']) flipped(outlined(k, c)), flipped(tinted(k, '#ffffff'));
+  for (const k of ['bull', 'owl', 'boss', 'worm', 'knight', 'dragon', 'sifu']) if (IMG[k]) flipped(outlined(k, '#ff5060')), flipped(tinted(k, '#ffffff'));
+  if (IMG.hero) flipped(outlined('hero', '#e8f0ff'));
+  title(); rotateGuard(); requestAnimationFrame(loop); });
 
 // ---------- 자동 플레이 테스트 (콘솔에서 __sim(정답률, 코스) 호출) ----------
 // 화면 없이 한 판을 끝까지 돌려 난이도와 출제 분포를 확인한다. 실제 플레이와 같은 update/applyAnswer를 쓰고, 학습 기록과 골드는 건드리지 않는다.
