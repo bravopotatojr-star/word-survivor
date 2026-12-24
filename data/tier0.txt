@@ -709,7 +709,7 @@ direct:직접적인
 excellent:우수한
 nearby:근처의
 opposite:반대의
-bitter:쓴
+bitter:맛이 쓴
 salty:짠
 sharp:날카로운
 general:일반적인

@@ -178,7 +178,7 @@ const spellBtn = () => ({ x: W - 70, y: H - 92, r: 52 });
 cv.addEventListener('pointerdown', e => {
   if (!S || S.over || S.paused) return;
   const [x, y] = toLocal(e), b = spellBtn();
-  if (Math.hypot(x - b.x, y - b.y) < b.r + 10) return castSpell();
+  if (Math.hypot(x - b.x, y - b.y) < b.r + 10 && S.charge >= S.chargeNeed) return castSpell(); // 덜 찼을 때는 그 자리에서도 이동
   if (x > W - 76 && y < 76) return togglePause();
   touch.id = e.pointerId; touch.cx = x; touch.cy = y; reanchor();
   try { cv.setPointerCapture(e.pointerId); } catch (err) {}
@@ -190,6 +190,7 @@ cv.addEventListener('pointermove', e => {
   if (l > 60) { touch.ox += touch.dx / l * (l - 60); touch.oy += touch.dy / l * (l - 60); touch.dx *= 60 / l; touch.dy *= 60 / l; } // 중심이 손가락을 따라온다
 });
 const endTouch = e => { if (e.pointerId === touch.id) touch.id = null; };
+document.addEventListener('visibilitychange', () => { if (document.hidden && S && !S.over && !S.paused && !S.bot) togglePause(); }); // 다른 앱으로 넘어가면 멈춘다
 cv.addEventListener('pointerup', endTouch); cv.addEventListener('pointercancel', endTouch);
 
 // ---------- 판 진행표 ----------
@@ -306,7 +307,7 @@ const optButtons = (opts, toEn) => `<div class="opts">${opts.map((o, i) => `<but
 // 레벨업 문제: 한 문제를 맞히면 강화를 고른다. 틀리면 강화 없이 넘어가고, 그 단어는 곧 리벤지 찬스로 돌아온다.
 function quiz() {
   S.paused = true;
-  const w = pickWord(), revenge = S.revenge, limit = 10;
+  const w = pickWord(), revenge = S.revenge, limit = S.qn <= 1 ? 15 : 10; // 첫 문제는 여유 있게
   const r = Math.random(), mode = hasVoice() && !muted && r < 0.12 ? 'listen' : r < 0.6 ? 'toKo' : 'toEn';
   const opts = shuffle([w, ...distractors(w)]), tier = TIERS[w.tier];
   const qText = mode === 'listen' ? '<span id="rp" style="cursor:pointer">🔊 <span style="font-size:.5em">듣고 뜻 고르기 (눌러서 다시 듣기)</span></span>' : mode === 'toKo' ? w.en : w.ko;
@@ -320,7 +321,7 @@ function quiz() {
   let done = false;
   const choose = i => {
     const fb = document.getElementById('fb');
-    if (done || !fb) return;
+    if (done || !fb || (i >= 0 && performance.now() - t0 < 350)) return; // 이동하던 손가락이 답을 누르지 않게
     done = true; clearInterval(quizTimer); onKey = null;
     const ok = opts[i] === w, fast = ok && performance.now() - t0 < 3000;
     applyAnswer(w, ok, fast);
@@ -365,13 +366,13 @@ function spellRush() {
   };
   const next = () => {
     const w = pickWord(), toEn = Math.random() < 0.4, opts = shuffle([w, ...distractors(w)]), tq = performance.now();
-    panel(`<div class="panel"><div class="tag">⚡ 필살 주문! 연속으로 맞힐수록 강해진다</div>
+    panel(`<div class="panel rushp"><div class="tag">⚡ 필살 주문 ${hits + 1}/${RUSH_N} · 틀리면 거기서 발사</div>
       <div class="rush">${SPELLS.slice(1).map((sp, i) => `<i class="${i < hits ? 'on' : ''}" style="--c:${sp.c}">${sp.name}</i>`).join('')}</div>
       <div class="q">${toEn ? w.ko : w.en}</div>${optButtons(opts, toEn)}
       <div class="bar"><i id="tb"></i></div><div id="fb"></div></div>`, true);
     const btns = [...ui.querySelectorAll('.opts button')];
     choose = i => {
-      if (lock) return;
+      if (lock || (i >= 0 && performance.now() - tq < 300)) return;
       lock = true;
       const ok = opts[i] === w;
       applyAnswer(w, ok, ok && performance.now() - tq < 2500);
@@ -404,7 +405,7 @@ function showUpgrades(bonus) {
   [...ui.querySelectorAll('button')].forEach((b, i) => b.onclick = () => take(i));
   onKey = k => { if (k >= '1' && k <= '3') take(+k - 1); };
 }
-function resume() { clearInterval(quizTimer); panel(''); onKey = null; S.paused = false; touch.dx = touch.cx - touch.ox; touch.dy = touch.cy - touch.oy; S.p.inv = Math.max(S.p.inv, 1); }
+function resume() { clearInterval(quizTimer); panel(''); onKey = null; S.paused = false; touch.dx = touch.cx - touch.ox; touch.dy = touch.cy - touch.oy; S.p.inv = Math.max(S.p.inv, 1.5); }
 // 레벨업 충격파: 주변 적을 밀어내 숨 돌릴 틈을 준다
 function burst() { S.burstT = 0.35; for (const e of S.enemies) { const d = Math.hypot(e.x - S.p.x, e.y - S.p.y); if (d < 220 && !e.boss) { e.kb = 420; hit(e, S.p.dmg); } } }
 function togglePause() {
@@ -425,7 +426,7 @@ const SPELLS = [null,
   { name: '메테오', c: '#ffd75e', mul: 2.6, range: 1e4, stun: 2.2, shake: 0.6, stopT: 0.12, dur: 1 },
 ];
 function castSpell() { if (!S.paused && S.charge >= S.chargeNeed) { S.charge = 0; S.casts = (S.casts || 0) + 1; if (S.autoQuiz) S.autoQuiz('spell'); else spellRush(); } }
-function spellFail() { S.chargeNeed = Math.min(110, S.chargeNeed + 14); S.charge = S.chargeNeed * 0.3; } // 하나도 못 맞힘: 게이지 일부만 남는다
+function spellFail() { S.charge = S.chargeNeed * 0.5; } // 하나도 못 맞힘: 게이지 절반이 남고, 다음 게이지는 길어지지 않는다
 function nova(lv) {
   const p = S.p, sp = SPELLS[lv], mul = sp.mul * (1 + Math.min(S.combo, 6) * 0.1);
   sfx('nova'); shout(lv); S.shake = sp.shake; S.stop = sp.stopT; S.novaT = sp.dur; S.novaLv = lv;
@@ -437,18 +438,20 @@ function nova(lv) {
     if (e.boss) e.stun = sp.stun; else e.kb = 200 + lv * 120;
   }
   S.texts.push({ hud: true, y: H * 0.36, t: 1.2 + lv * 0.3, s: '⚡'.repeat(lv) + ' ' + sp.name + (lv >= 3 ? '!!' : '!'), c: sp.c, big: true });
-  S.chargeNeed = Math.min(110, S.chargeNeed + 14);
+  S.chargeNeed = Math.min(90, S.chargeNeed + 10);
+  S.lvCd = Math.max(S.lvCd, 5); // 주문 직후에는 레벨업 문제가 바로 이어지지 않게
   S.charge = 0; // 주문으로 잡은 적은 게이지를 채우지 않는다
 }
 
 // ---------- 화면: 시작 / 단어장 / 상점 / 상자 / 결과 ----------
+const COURSE_TAG = ['몸풀기 · 쉬운 단어', '진검승부 · 어려운 단어가 섞인다', '고인물 전용 · 제일 어려운 단어']; // 난이도는 단어만 바꾼다(괴물은 같다)
 function title() {
   S = null; layout(); music('title');
   const m = TIERS.reduce((a, t) => a + t.words.filter(isMastered).length, 0), all = TIERS.reduce((a, t) => a + t.words.length, 0);
   const seen = Object.keys(stats).length;
   panel(`<div class="panel"><h1 class="logo">WORD SURVIVOR</h1><p>끝없는 도서관, 몰려오는 괴물. 5분만 버텨 봐.</p>
     <p>${TOUCH ? '<b>화면을 끌어서</b> 이동' : '<b>드래그</b> 또는 WASD로 이동'} · 공격은 자동<br>게이지가 차면 <b>⚡필살 주문</b>으로 쓸어버려</p>
-    <div class="opts col" style="margin-top:10px">${COURSES.map((c, i) => `<button><b>${i + 1}</b>${c.name}${meta.hi && meta.hi[i] ? ` <small>최고 ${num(meta.hi[i])}점</small>` : ''}</button>`).join('')}</div>
+    <div class="opts col" style="margin-top:10px">${COURSES.map((c, i) => `<button><b>${i + 1}</b>${c.name}<small>${COURSE_TAG[i]}${meta.hi && meta.hi[i] ? ` · 최고 ${num(meta.hi[i])}점` : ''}</small></button>`).join('')}</div>
     <div class="row"><button id="tb1">📖 도감<small>${seen}/${all} 발견</small></button><button id="tb2">🔁 리벤지<small>${wrongNote().length}개</small></button><button id="tb3" class="gold">💰 상점<small>${meta.gold} 골드</small></button></div>
     <p style="font-size:.8em">${streakNow() ? `🔥 ${streakNow()}일 연속${meta.day === dayStr(0) ? '' : ' (오늘 한 판이면 유지)'} · ` : ''}정복한 단어 ${m}개 · <u id="snd" style="cursor:pointer">${muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'}</u></p>
     <p class="copy">© 2026 Gamjas</p></div>`);
@@ -677,6 +680,7 @@ function update(dt) {
     dy = (keys['s'] || keys['arrowdown'] ? 1 : 0) - (keys['w'] || keys['arrowup'] ? 1 : 0);
     if (touch.id !== null && Math.hypot(touch.dx, touch.dy) > 8) { dx = touch.dx; dy = touch.dy; }
   }
+  if ((dx || dy) && !S.bot) S.movedT = (S.movedT || 0) + dt;
   if (dx || dy) { const l = Math.hypot(dx, dy); p.x += dx / l * p.speed * dt; p.y += dy / l * p.speed * dt; p.walk += dt * 12; if (Math.abs(dx) > 0.01) p.face = dx > 0 ? 1 : -1; }
   if (S.arena) { const a = S.arena, d = Math.hypot(p.x - a.x, p.y - a.y); if (d > a.r - p.r) { p.x = a.x + (p.x - a.x) / d * (a.r - p.r); p.y = a.y + (p.y - a.y) / d * (a.r - p.r); } }
   p.inv -= dt; if (S.fever > 0) S.fever -= dt;
@@ -768,7 +772,7 @@ function update(dt) {
 
   S.lvCd -= dt;
   if (S.xp >= S.need && S.lvCd <= 0 && !S.paused && !S.over && !S.won) {
-    S.lvCd = 3; S.xp -= S.need; S.level++; S.need = Math.round(6 + S.level * 5 + S.level * S.level * 0.35); sfx('levelup');
+    S.lvCd = 7; S.xp -= S.need; S.level++; S.need = Math.round(6 + S.level * 5 + S.level * S.level * 0.35); sfx('levelup');
     if (S.autoQuiz) S.autoQuiz('level'); else quiz();
   }
 }
@@ -945,6 +949,10 @@ function draw(now) {
   }
   for (const x of S.texts) if (x.hud) { g.globalAlpha = Math.min(1, x.t * 2); label(x.s, W / 2, x.y, x.c, F(24)); }
   g.globalAlpha = 1;
+  if ((S.movedT || 0) < 0.8 && !S.paused) { // 아직 움직여 보지 않았다: 조작 안내
+    g.globalAlpha = 0.65 + Math.sin(now / 200) * 0.35; label(TOUCH ? '👆 화면을 끌어서 이동!' : '드래그 · WASD로 이동!', W / 2, H * 0.66, '#fff', F(26));
+    label('가만히 있으면 잡힌다', W / 2, H * 0.66 + 36, '#ffd75e', F(18)); g.globalAlpha = 1;
+  }
   if (fev) label(`🔥 FEVER ${Math.ceil(S.fever)}`, W / 2, 150, '#ffd75e', F(24));
 
   // 단어 주문 버튼(오른쪽 아래, 엄지 위치)

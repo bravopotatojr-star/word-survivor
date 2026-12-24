@@ -31,8 +31,12 @@
   button b { display: inline-block; min-width: 24px; height: 24px; line-height: 24px; margin-right: 8px; border-radius: 6px; background: #3a4a80; font-size: 14px; }
   button small { display: block; font-size: 13px; color: #9fb0e8; margin-top: 3px; }
   button:disabled { opacity: .4; cursor: default; }
-  button.ok { background: #1d6b3f; border-color: #58e08f; }
-  button.no { background: #7a2530; border-color: #ff7b8a; }
+  button.ok { background: #1d6b3f; border-color: #58e08f; animation: pop .32s cubic-bezier(.2, 1.6, .4, 1); box-shadow: 0 0 18px rgba(88, 224, 143, .55); }
+  button.no { background: #7a2530; border-color: #ff7b8a; animation: shake .3s; }
+  @keyframes pop { 0% { transform: scale(1); } 45% { transform: scale(1.07); } 100% { transform: scale(1); } }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(4px); } }
+  .panel.rushp { border-color: #ffd75e; box-shadow: 0 0 0 3px rgba(255, 215, 94, .22), 0 0 34px rgba(255, 215, 94, .28); }
+  .rush i.on { animation: pop .3s cubic-bezier(.2, 1.6, .4, 1); }
   button.gold { border-color: #ffd75e; }
   #fb { min-height: 26px; margin-top: 10px; font-size: 18px; }
   .tier { display: inline-block; margin-top: 8px; padding: 2px 12px; border: 1px solid; border-radius: 20px; font-size: 13px; }

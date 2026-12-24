@@ -155,7 +155,7 @@ beg:간청하다
 belong:속하다
 bend:구부리다
 bet:내기
-bitter:쓴
+bitter:맛이 쓴
 blame:비난하다
 bless:축복하다
 blind:눈먼
