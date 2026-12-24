@@ -1243,6 +1243,7 @@ function update(dt) {
     if (touch.id !== null && Math.hypot(touch.dx, touch.dy) > 8) { dx = touch.dx; dy = touch.dy; }
   }
   if ((dx || dy) && !S.bot) S.movedT = (S.movedT || 0) + dt;
+  p.moving = !!(dx || dy);
   if (dx || dy) { const l = Math.hypot(dx, dy); p.x += dx / l * p.speed * dt; p.y += dy / l * p.speed * dt; p.walk += dt * 12; if (Math.abs(dx) > 0.01) p.face = dx > 0 ? 1 : -1; }
   if (S.arena) { const a = S.arena, d = Math.hypot(p.x - a.x, p.y - a.y); if (d > a.r - p.r) { p.x = a.x + (p.x - a.x) / d * (a.r - p.r); p.y = a.y + (p.y - a.y) / d * (a.r - p.r); } }
   p.inv -= dt; if (S.fever > 0) S.fever -= dt;
@@ -1405,12 +1406,32 @@ function stepFx(dt) {
 }
 
 // ---------- 그리기 ----------
-function sprite(k, x, y, size, flip, flash, outline) {
+function sprite(k, x, y, size, flip, flash, outline, pose) { // pose: [가로 배율, 세로 배율, 기울기] — 발을 축으로 늘이고 기울인다
   const base = IMG[k];
   if (!base) { g.fillStyle = '#f0f'; g.fillRect(x - 10, y - 10, 20, 20); return; }
   let im = flash ? tinted(k, '#ffffff') : outline ? outlined(k, outline) : base; const s = size * im.width / base.width;
   if (flip) im = flipped(im);
-  g.drawImage(im, Math.round(x) - s / 2, Math.round(y) - s / 2, s, s);
+  if (!pose) { g.drawImage(im, Math.round(x) - s / 2, Math.round(y) - s / 2, s, s); return; }
+  const fy = size * 0.4, c = Math.cos(pose[2]), n = Math.sin(pose[2]); // 발 높이를 축으로
+  g.setTransform(DPR_T[0] * c * pose[0], DPR_T[0] * n * pose[0], -DPR_T[3] * n * pose[1], DPR_T[3] * c * pose[1], DPR_T[0] * Math.round(x) + DPR_T[4], DPR_T[3] * (Math.round(y) + fy) + DPR_T[5]);
+  g.drawImage(im, -s / 2, -s / 2 - fy, s, s);
+  g.setTransform(DPR_T[0], 0, 0, DPR_T[3], DPR_T[4], DPR_T[5]);
+}
+const DPR_T = [1, 0, 0, 1, 0, 0]; // 그리기 시작할 때의 변환(화면 배율과 카메라)을 적어 둔다
+function keepT() { const m = g.getTransform(); DPR_T[0] = m.a; DPR_T[3] = m.d; DPR_T[4] = m.e; DPR_T[5] = m.f; }
+// 걷는 움직임: 그림 한 장을 통통 튀기고, 눌렀다 늘이고, 좌우로 기울인다
+function heroDraw(now) {
+  const p = S.p, a = p.walk, mv = p.moving && !S.paused;
+  const pose = mv ? [1 - Math.sin(a * 2) * 0.06, 1 + Math.sin(a * 2) * 0.08, p.face * 0.07 + Math.sin(a) * 0.05] : [1 + Math.sin(now / 320) * 0.02, 1 - Math.sin(now / 320) * 0.03, 0];
+  sprite('hero', p.x, p.y - 4 - (mv ? Math.abs(Math.sin(a)) * 7 : 0), 80, p.face < 0, false, '#e8f0ff', pose);
+}
+const FLYER = { bat: 1, owl: 1, boss: 1, dragon: 1 };
+function mobPose(e, t) {
+  if (e.stun > 0 || S.freeze > 0) return [0, null]; // 얼거나 기절하면 굳는다
+  if (FLYER[e.k]) { const a = t * 6 + e.ph; return [Math.sin(a) * 5 - 8, [1 + Math.sin(a * 2.4) * (e.boss ? 0.03 : 0.09), 1 - Math.sin(a * 2.4) * (e.boss ? 0.02 : 0.05), Math.sin(a * 0.5) * 0.06]]; }
+  const a = t * (e.k === 'slime' ? 6 : 8) + e.ph, q = Math.sin(a * 2), k = e.boss ? 0.5 : 1;
+  if (e.k === 'slime' || e.k === 'worm') return [-Math.abs(Math.sin(a)) * 5 * k, [1 - q * 0.13 * k, 1 + q * 0.16 * k, 0]]; // 말랑하게 눌렸다 늘어난다
+  return [-Math.abs(Math.sin(a)) * 5 * k, [1 - q * 0.05 * k, 1 + q * 0.07 * k, Math.sin(a) * 0.09 * k]]; // 뒤뚱뒤뚱
 }
 // 좌우로 뒤집은 그림은 한 번만 만든다
 const flipCache = new Map();
@@ -1475,7 +1496,7 @@ function draw(now) {
   S.camX += (tx - S.camX) * (ar ? 0.1 : 0.35); S.camY += (ty - S.camY) * (ar ? 0.1 : 0.35);
   const cx = S.camX - W / 2 + (Math.random() - .5) * sh, cy = S.camY - H / 2 + (Math.random() - .5) * sh;
   ground(cx, cy);
-  g.translate(-Math.round(cx), -Math.round(cy));
+  g.translate(-Math.round(cx), -Math.round(cy)); keepT();
   g.textAlign = 'center'; g.textBaseline = 'middle';
   const inView = (o, m) => o.x > cx - m && o.x < cx + W + m && o.y > cy - m && o.y < cy + H + m;
 
@@ -1539,18 +1560,18 @@ function draw(now) {
       if (S.fever > 0) glow(p.x, p.y, 34 + Math.sin(now / 80) * 4, '#ffd75e', 0.3);
       if (S.surge > 0) glow(p.x, p.y, 40 + Math.sin(now / 60) * 6, S.surgeC, Math.min(0.5, S.surge * 0.3)); // 방금 얻은 강화의 색으로 빛난다
       g.globalAlpha = S.dying ? 0 : p.inv > 0 && Math.floor(p.inv * 14) % 2 ? 0.7 : 1;
-      sprite('hero', p.x, p.y - 4 - Math.abs(Math.sin(p.walk)) * 3, 80, p.face < 0, false, '#e8f0ff');
+      heroDraw(now);
       g.globalAlpha = 1;
       continue;
     }
-    const bob = e.k === 'bat' || e.k === 'owl' || e.k === 'boss' || e.k === 'dragon' ? Math.sin(t * 6 + e.ph) * 5 - 8 : Math.abs(Math.sin(t * 5 + e.ph)) * -3;
+    const [bob, pose] = mobPose(e, t);
     shadow(e.x, e.y + e.size * 0.36, e.r * 0.95);
     if (e.state === 'cast') { // 탄막 예고: 붉은 고리가 조여 든다
       const k = e.st / 0.8; glow(e.x, e.y, e.r + 40, '#ff4040', 0.25 + (1 - k) * 0.25);
       g.strokeStyle = '#ff5c6f'; g.lineWidth = 5; g.beginPath(); g.arc(e.x, e.y, e.r + 20 + k * 90, 0, 7); g.stroke();
       label('!', e.x, e.y - e.size / 2 - 14, '#ff5c6f', F(34));
     }
-    sprite(e.skin || e.k, e.x, e.y + bob, e.size, e.x > p.x, e.flash > 0, e.boss ? '#ff5060' : e.broken ? '#ff9a3c' : e.elite ? '#ffd75e' : S.st.oc || '#cfe0ff');
+    sprite(e.skin || e.k, e.x, e.y + bob, e.size, e.x > p.x, e.flash > 0, e.boss ? '#ff5060' : e.broken ? '#ff9a3c' : e.elite ? '#ffd75e' : S.st.oc || '#cfe0ff', pose);
     if (e.stun > 0) label('💫', e.x, e.y - e.size / 2 - 10, '#fff', F(22));
     if (!e.boss && e.hp < e.maxHp) { const w = e.r * 2, y = e.y - e.size / 2 - 6; g.fillStyle = '#000'; g.fillRect(e.x - w / 2 - 1, y - 1, w + 2, 6); g.fillStyle = e.elite ? '#ffd75e' : '#ff5c6f'; g.fillRect(e.x - w / 2, y, w * Math.max(0, e.hp) / e.maxHp, 4); }
   }
@@ -1577,7 +1598,7 @@ function draw(now) {
   }
   g.globalAlpha = 1;
   // 효과에 묻히면 안 되는 것들을 맨 위에 다시: 주인공, 보스의 시전 표시, 경고 원 테두리, 적 탄
-  g.globalAlpha = S.dying ? Math.max(0, S.dying) : p.inv > 0 && Math.floor(p.inv * 14) % 2 ? 0.4 : 1; sprite('hero', p.x, p.y - 4 - Math.abs(Math.sin(p.walk)) * 3, 80, p.face < 0, false, '#e8f0ff'); g.globalAlpha = 1;
+  g.globalAlpha = S.dying ? Math.max(0, S.dying) : p.inv > 0 && Math.floor(p.inv * 14) % 2 ? 0.4 : 1; heroDraw(now); g.globalAlpha = 1;
   for (const z of S.zones) { g.strokeStyle = '#ff5c6f'; g.lineWidth = 4; g.beginPath(); g.arc(z.x, z.y, z.r, 0, 7); g.stroke(); }
   for (const b of S.eb) { glow(b.x, b.y, b.r + 7, '#ff3030', 0.4); g.fillStyle = '#ff4040'; g.beginPath(); g.arc(b.x, b.y, b.r + 1, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(b.x, b.y, b.r - 4, 0, 7); g.fill(); }
   if (S.upFx) { // 강화 획득: 빛기둥과 번갈아 퍼지는 고리
