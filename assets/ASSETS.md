@@ -54,3 +54,14 @@ bull·owl·imp·chest와 효과음의 정확한 프롬프트 문구는 기록해
 | sprites/w_drone.png | generate_image 640² (dpxl 1.0) | small round floating brass magic drone, one glowing cyan eye, propeller wings | 81 | pixelize 64 + remove_bg |
 | sprites/w_rocket.png | 〃 | small red and white rocket pointing right, flame at the back | 82 | 〃 |
 | sprites/w_boom.png | 〃 | wooden V-shaped boomerang with blue runes and golden tips | 83 | 〃 |
+
+## 스테이지 바닥 (2~5스테이지)
+
+generate_image 1024×576 (dpxl 0.6)로 만든 뒤, 벽이 보이는 가장자리를 잘라내고(ffmpeg crop) 밝기·채도를 낮춰 webp로 저장했다. 게임에서는 좌우·상하로 뒤집어 이어 붙인다.
+
+| 파일 | 프롬프트 요지 | seed | 후처리 |
+|---|---|---|---|
+| backgrounds/ws_ground2.webp | ancient magic archive floor, warm sandstone and amber flagstones, scroll fragments, golden arcane circles | 22 | crop 780×370, brightness −0.26, saturation 0.7 |
+| backgrounds/ws_ground3.webp | flooded overgrown library floor, dark green mossy flagstones, roots and mushrooms | 23 | crop 780×400, brightness −0.14, saturation 0.4 |
+| backgrounds/ws_ground4.webp | dark obsidian throne hall floor, black and crimson flagstones, glowing red cracks | 24 | crop 780×400, brightness +0.07, contrast 1.15 |
+| backgrounds/ws_ground5.webp | celestial observatory library floor, violet marble, golden star map inlaid | 25 | crop 760×390, brightness −0.08 |
