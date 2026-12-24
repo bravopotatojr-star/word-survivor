@@ -87,3 +87,13 @@ generate_image 640² (dpxl 1.0, "pixel art game monster sprite of …, full body
 | 3 | 독두꺼비 204 / 늪 모기 205 / 독버섯 206 | 늪 두꺼비 대왕 224 / 독버섯 마녀 225 / 늪의 괴수 226 |
 | 4 | 흑갑 병사 207 / 가고일 208 / 붉은 마법사 209 | 흑철 대장군 227 / 쌍검 처형자 228 / 핏빛 왕 229 |
 | 5 | 별 도깨비 210 / 우주 나방 211 / 점성술사 212 | 별자리 거인 230 / 혜성 마법사 231 / 천구의 용 232 |
+
+## NPC (sprites/npc_*.png, 96×96)
+
+generate_image 640² (dpxl 1.0, "pixel art game character portrait sprite of …, half body, front view") → pixelize 96, remove_bg.
+
+| 파일 | 누구 | seed |
+|---|---|---|
+| npc_goblin.png | 상점의 비열한 고블린 상인 (큰 배낭, 돈주머니) | 301 |
+| npc_lib.png | 도감의 유령 사서 (둥근 안경, 빛나는 책) | 302 |
+| npc_rev.png | 리벤지의 외눈 검객 (안대, 붉은 목도리) | 303 |
