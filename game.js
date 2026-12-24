@@ -112,7 +112,7 @@ function music(k) {
   curBgm = next;
   if (next && !muted && !(S && S.bot)) heard(next.play());
 }
-function toggleMute() { muted = !muted; if (!muted) setListenOff(false); if (curBgm) muted ? curBgm.pause() : curBgm.play().catch(() => {}); const b = document.getElementById('pm'); if (b) b.textContent = '소리 ' + (muted ? '켜기' : '끄기'); const t = document.getElementById('snd'); if (t) t.textContent = muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'; }
+function toggleMute() { muted = !muted; if (muted) try { speechSynthesis.cancel(); } catch (e) {} if (curBgm) muted ? curBgm.pause() : curBgm.play().catch(() => {}); const b = document.getElementById('pm'); if (b) b.textContent = '소리 ' + (muted ? '켜기' : '끄기'); const t = document.getElementById('snd'); if (t) t.textContent = muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'; }
 // ---------- 영어 음성 ----------
 // 기기에 깔린 목소리 가운데 사람 말소리에 가까운 것을 고른다. 장난용 목소리(로봇, 속삭임, 노래 등)는 쓰지 않는다.
 const VOICE_BAD = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|junior|organ|pipe|princess|ralph|superstar|trinoids|whisper|wobble|zarvox|fred|kathy|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|novelty|espeak/i;
@@ -128,12 +128,14 @@ const voiceScore = v => {
 const findVoice = () => { try { const vs = speechSynthesis.getVoices().map(v => [voiceScore(v), v]).filter(q => q[0] >= 0).sort((x, y) => y[0] - x[0]); enVoice = vs.length ? vs[0][1] : null; } catch (e) { enVoice = null; } };
 try { findVoice(); speechSynthesis.addEventListener('voiceschanged', findVoice); } catch (e) {}
 // 첫 터치에서 소리 없는 한 마디를 해 본다: iOS의 말하기 잠금이 풀리고, 말하기가 실제로 되는 기기인지도 알 수 있다
-addEventListener('pointerdown', () => { try { const u = new SpeechSynthesisUtterance('a'); u.lang = 'en-US'; u.volume = 0; if (enVoice) u.voice = enVoice; u.onstart = u.onend = () => { voiceOK = true; }; speechSynthesis.speak(u); } catch (e) {} }, { once: true });
+let probed = false;
+const probeVoice = () => { if (probed) return; probed = true; try { const u = new SpeechSynthesisUtterance('a'); u.lang = 'en-US'; u.volume = 0; if (enVoice) u.voice = enVoice; u.onstart = u.onend = () => { voiceOK = true; }; speechSynthesis.speak(u); } catch (e) {} };
+addEventListener('pointerdown', probeVoice); addEventListener('keydown', probeVoice);
 let audioOK = false; // 효과음이나 음악이 실제로 재생된 적이 있다(브라우저가 소리를 막고 있지 않다)
 const heard = p => { if (p && p.then) p.then(() => { audioOK = true; }, () => {}); };
 // 듣기 문제를 내도 되는가: 소리를 껐거나, 목소리가 없거나, 소리가 재생된 적이 없거나, "안 들려"를 눌렀으면 내지 않는다
 const canListen = () => !muted && !listenOff && !!enVoice && voiceOK && audioOK && !document.hidden;
-// 말하기. 1.5초 안에 시작되지 않거나 오류가 나면 fail을 부른다. again을 주면 다 읽은 뒤 잠깐 쉬고 한 번 더 읽는다(again()이 참일 때만).
+// 말하기. 3초 안에 시작되지 않거나 오류가 나면 fail을 부른다. again을 주면 다 읽은 뒤 잠깐 쉬고 한 번 더 읽는다(again()이 참일 때만).
 let speakSeq = 0;
 function speak(text, fail, again) {
   if (muted) return fail && fail();
@@ -143,9 +145,10 @@ function speak(text, fail, again) {
     let started = false; const bad = () => { if (!started) { started = true; voiceOK = false; if (enVoice) { badVoice.add(enVoice.name); findVoice(); } fail && fail(); } };
     if (curBgm && !curBgm.paused) { const a = curBgm; a.volume = a.base * 0.3; clearTimeout(a.duck); a.duck = setTimeout(() => { a.volume = a.base; }, again ? 3200 : 1500); } // 읽는 동안 음악을 줄인다
     u.onstart = () => { started = true; voiceOK = true; };
-    if (again) u.onend = () => setTimeout(() => { if (seq === speakSeq && again()) speak(text); }, 700); u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') bad(); };
-    speechSynthesis.cancel(); setTimeout(() => { try { speechSynthesis.speak(u); } catch (e) { bad(); } }, 50); // cancel 직후의 speak는 씹힐 수 있다
-    setTimeout(bad, 1500);
+    if (again) u.onend = () => setTimeout(() => { if (seq === speakSeq && again()) speak(text); }, 700);
+    u.onerror = e => { if (seq === speakSeq && e.error !== 'interrupted' && e.error !== 'canceled') bad(); };
+    speechSynthesis.cancel(); setTimeout(() => { if (seq !== speakSeq) return; try { speechSynthesis.speak(u); } catch (e) { bad(); } }, 50); // cancel 직후의 speak는 씹힐 수 있다
+    setTimeout(() => { if (seq === speakSeq) bad(); }, 3000); // 그 사이 다른 말하기가 시작됐으면 이 말하기는 취소된 것이지 실패가 아니다
   } catch (e) { fail && fail(); }
 }
 // 소리만으로는 가릴 수 없거나 읽는 법이 둘인 단어: 듣기 문제로 내지 않는다
@@ -299,7 +302,8 @@ const BOSSES = [
    { at: 318, k: 'dragon', name: '먹물 용', r: 44, hp: 2200, speed: 56, dmg: 27, size: 180, c: '#ff4fd8', tip: '소용돌이는 돌며 피해 · 원이 둘러싸면 가운데로', final: true }],
 ];
 // 첫 판은 늘 같은 셋으로 시작하고, 그 뒤로는 자리마다 무작위
-const pickBosses = () => BOSSES.map(pair => pair[Object.keys(meta.hi).length ? Math.floor(Math.random() * pair.length) : 0]);
+const hasPlayed = () => Object.keys(meta.hi).length > 0 || Object.keys(meta.ach).length > 0 || meta.streak > 0 || meta.gold > 0;
+const pickBosses = () => BOSSES.map(pair => pair[hasPlayed() ? Math.floor(Math.random() * pair.length) : 0]);
 const UPGRADES = [
   { n: '🔥 공격력 +1', d: '마법탄과 책이 더 아프다', f: p => p.dmg += 1 },
   { n: '⚡ 연사 속도 +20%', d: '마법탄을 더 자주 쏜다', f: p => p.rate *= 0.8, ok: p => p.rate > 0.16 },
@@ -511,10 +515,11 @@ function burst() { S.burstT = 0.35; for (const e of S.enemies) { const d = Math.
 function togglePause() {
   if ((S.paused && !S.userPause) || S.won || S.dying) return;
   S.userPause = !S.userPause; S.paused = S.userPause; touch.id = null;
-  panel(S.userPause ? `<div class="panel"><h1>일시정지</h1><div class="opts col"><button id="pc">계속하기</button><button id="pm">소리 ${muted ? '켜기' : '끄기'}</button><button id="pq" style="margin-top:22px">그만두기</button></div></div>` : '');
+  panel(S.userPause ? `<div class="panel"><h1>일시정지</h1><div class="opts col"><button id="pc">계속하기</button><button id="pm">소리 ${muted ? '켜기' : '끄기'}</button><button id="pl">듣기 문제 ${listenOff ? '켜기' : '끄기'}</button><button id="pq" style="margin-top:22px">그만두기</button></div></div>` : '');
   if (!S.userPause) { onKey = null; return; }
   document.getElementById('pc').onclick = togglePause;
   document.getElementById('pm').onclick = toggleMute;
+  document.getElementById('pl').onclick = e => { setListenOff(!listenOff); e.currentTarget.textContent = '듣기 문제 ' + (listenOff ? '켜기' : '끄기'); };
   const pq = document.getElementById('pq'); let sure = 0;
   pq.onclick = () => { if (sure) return end(false, true); sure = 1; pq.textContent = '정말 그만둘까? 한 번 더'; pq.style.background = '#7a2230'; };
   onKey = k => { if (k === 'Escape' || k.toLowerCase() === 'p') togglePause(); };
@@ -526,7 +531,7 @@ const SPELLS = [null,
   { name: '썬더', c: '#b48cff', mul: 1.4, range: 520, stun: 1.2, shake: 0.3, stopT: 0.06, dur: 0.65 },
   { name: '메테오', c: '#ffd75e', mul: 2.6, range: 1e4, stun: 2.2, shake: 0.6, stopT: 0.12, dur: 1 },
 ];
-function castSpell() { if (!S.paused && !S.won && !S.dying && S.charge >= S.chargeNeed) { S.charge = 0; S.casts = (S.casts || 0) + 1; if (S.autoQuiz) S.autoQuiz('spell'); else spellRush(); } }
+function castSpell() { if (!S.paused && !S.won && !S.dying && S.p.hp > 0 && S.charge >= S.chargeNeed) { S.charge = 0; S.casts = (S.casts || 0) + 1; if (S.autoQuiz) S.autoQuiz('spell'); else spellRush(); } }
 function spellFail() { S.chargeNeed = Math.min(170, S.chargeNeed + 8); S.charge = S.chargeNeed * 0.35; } // 하나도 못 맞힘: 게이지 일부가 남고, 다음 게이지는 조금만 길어진다
 function nova(lv) {
   const p = S.p, sp = SPELLS[lv], mul = sp.mul * (1 + Math.min(S.combo, 6) * 0.1);
@@ -551,7 +556,7 @@ const COURSE_TAG = ['몸풀기 · 쉬운 단어', '진검승부 · 단어 점수
 function title() {
   S = null; layout(); music('title');
   const m = TIERS.reduce((a, t) => a + t.words.filter(isMastered).length, 0), all = TIERS.reduce((a, t) => a + t.words.length, 0);
-  const seen = TIERS.reduce((a, t) => a + t.words.filter(w => stats[w.en]).length, 0), owe = wrongNote().length, played = Object.keys(meta.hi).length > 0, st = streakNow();
+  const seen = TIERS.reduce((a, t) => a + t.words.filter(w => stats[w.en]).length, 0), owe = wrongNote().length, played = hasPlayed(), st = streakNow();
   const canBuy = SHOP.some(it => meta.up[it.k] < 5 && meta.gold >= shopCost(meta.up[it.k])), got = ACH.filter(a => meta.ach[a.id]).length;
   const hook = !played ? `<p>${TOUCH ? '<b>화면을 끌어서</b> 이동' : '<b>드래그</b> 또는 WASD로 이동'} · 공격은 자동<br>게이지가 차면 <b>⚡필살 주문</b>으로 쓸어버려</p>`
     : `<p class="hook">${st ? `🔥 <b>${st}일 연속</b>${meta.day === dayStr(0) ? ' · 내일도 오면 보너스' : ' · 오늘 한 판이면 이어진다'}` : '오늘 첫 판에 연속 보너스'}${topAch() ? `<br>🏅 ${topAch()}` : ''}</p>`;
@@ -559,10 +564,11 @@ function title() {
   panel(`<div class="panel"><h1 class="logo">WORD SURVIVOR</h1><p>끝없는 도서관, 몰려오는 괴물. 보스 셋을 쓰러뜨려라.</p>${hook}
     <div class="opts col" style="margin-top:10px">${COURSES.map((c, i) => `<button><b>${i + 1}</b>${c.name}<small>${COURSE_TAG[i]}${best(i)}</small></button>`).join('')}</div>
     <div class="row"><button id="tb1">📖 도감<small>${seen ? `${seen}/${all} 발견` : '단어 수집'}</small></button><button id="tb2">🔁 리벤지<small>${owe ? owe + '개 대기' : '되갚기'}</small></button><button id="tb3" class="gold">💰 상점${canBuy ? ' <i class="dot">!</i>' : ''}<small>${meta.gold ? num(meta.gold) + ' 골드' : '영구 강화'}</small></button></div>
-    <div class="row"><button id="ach" class="mini">🏅 칭호 ${got}/${ACH.length}</button><button id="snd" class="mini">${muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'}</button></div>
+    <div class="row"><button id="ach" class="mini">🏅 칭호 ${got}/${ACH.length}</button><button id="snd" class="mini">${muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'}</button><button id="lis" class="mini">🎧 듣기 ${listenOff ? '꺼짐' : '켜짐'}</button></div>
     <p class="copy">© 2026 Gamjas${m ? ` · 정복한 단어 ${m}개` : ''}</p></div>`);
   document.getElementById('snd').onclick = toggleMute;
   document.getElementById('ach').onclick = titles;
+  document.getElementById('lis').onclick = e => { setListenOff(!listenOff); e.currentTarget.textContent = '🎧 듣기 ' + (listenOff ? '꺼짐' : '켜짐'); };
   const NT = TIERS.length;
   [...ui.querySelectorAll('.opts button')].forEach((b, i) => b.onclick = () => newGame(i));
   document.getElementById('tb1').onclick = () => wordbook(0);
@@ -652,7 +658,8 @@ function shareCard(c) {
 }
 const SHARE_URL = /^https?:/.test(location.protocol) && !/^(localhost|127\.)/.test(location.hostname) ? location.origin + location.pathname : 'https://bravopotatojr-star.github.io/word-survivor/';
 function end(win, quit) {
-  S.over = true; S.paused = true; clearInterval(quizTimer);
+  if (S.over) return; // 한 판의 결과(골드·기록)는 한 번만 매긴다
+  S.over = true; S.won = 0; S.dying = 0; S.paused = true; clearInterval(quizTimer);
   Object.values(bgm).forEach(a => a && a.pause());
   if (quit && S.time < 30) return title(); // 막 시작한 판은 그냥 나간다. 그 뒤로는 그만둬도 결과와 골드를 받는다.
   sfx(win ? 'win' : quit ? 'chest' : 'lose');
@@ -674,10 +681,10 @@ function end(win, quit) {
   // 다음 목표 한 줄: 등급까지 남은 점수, 다음 난이도, 살 수 있는 강화 가운데 가장 가까운 것
   const gi = GRADES.findIndex(q => q[1] === gr[1]), nextG = gi > 0 ? GRADES[gi - 1] : null, canBuy = SHOP.some(it => meta.up[it.k] < 5 && meta.gold >= shopCost(meta.up[it.k]));
   const gap = nextG ? gradeCut(nextG, S.ci) - score : 0;
-  const goal = S.only ? '' : nextG && gap > 0 ? `${nextG[1]}등급까지 <b>${num(gap)}점</b>${!win && nextG[1] === 'S' ? ' · 끝까지 버텨야 S' : ''}` : nextG ? `점수는 충분하다 · <b>끝까지 버티면 S</b>` : S.ci < 2 && !meta.hi[S.ci + 1] ? `다음은 <b>${COURSES[S.ci + 1].name}</b> · 단어 점수 ×${COURSE_MULT[S.ci + 1]}` : !win ? '' : '최고 기록을 갈아 치워 봐';
+  const goal = S.only ? '' : nextG && gap > 0 ? `${nextG[1]}등급까지 <b>${num(gap)}점</b>${!win && nextG[1] === 'S' ? ' · 최종 보스를 잡아야 S' : ''}` : nextG ? `점수는 충분하다 · <b>최종 보스를 잡으면 S</b>` : S.ci < 2 && !meta.hi[S.ci + 1] ? `다음은 <b>${COURSES[S.ci + 1].name}</b> · 단어 점수 ×${COURSE_MULT[S.ci + 1]}` : !win ? '' : '최고 기록을 갈아 치워 봐';
   const tiers = TIERS.map((t, i) => { const s = S.tierStat[i]; return s.r + s.w ? `<span style="color:${t.color};white-space:nowrap">${t.name} ${s.r}/${s.r + s.w}</span>` : ''; }).filter(Boolean).join(' · ');
-  panel(`<div class="panel"><h1>${win ? '🎉 CLEAR!' : isNew ? '🏆 신기록!' : quit ? '🚪 여기까지!' : '💀 GAME OVER'}</h1>
-    <div class="score"><span class="grade" style="color:${gr[2]};border-color:${gr[2]}">${gr[1]}</span><div><b>${num(score)}</b><small>${S.only ? '리벤지 매치' : (isNew && win ? '🏆 신기록!' : '최고 ' + num(meta.hi[S.ci] || score)) + ' · ' + S.course.name}</small></div></div>
+  panel(`<div class="panel"><h1>${win ? '🎉 CLEAR!' : quit ? '🚪 여기까지!' : '💀 GAME OVER'}</h1>
+    <div class="score"><span class="grade" style="color:${gr[2]};border-color:${gr[2]}">${gr[1]}</span><div><b>${num(score)}</b><small>${S.only ? '리벤지 매치' : (isNew ? '🏆 신기록!' : '최고 ' + num(meta.hi[S.ci] || score)) + ' · ' + S.course.name}</small></div></div>
     ${goal || canBuy ? `<p class="goal">${goal}${goal && canBuy ? ' · ' : ''}${canBuy ? '💰 상점에서 강화를 살 수 있다' : ''}</p>` : ''}
     ${fresh.length ? `<p class="goal" style="color:#8ef0a0">🏅 새 칭호: ${fresh.join(', ')}</p>` : ''}
     <div class="cells"><div><b>${S.right}/${total}</b>명중 ${acc}%</div><div><b>${S.bestCombo}</b>최고 콤보</div><div><b>${num(S.kills)}</b>처치</div><div><b>${S.bossKills}/3</b>보스</div><div><b>${mm}:${ss}</b>${win ? '클리어' : '생존'}</div><div><b style="color:#ffd75e">+${gold + daily}</b>골드</div></div>
@@ -740,7 +747,7 @@ function director(dt) {
   if (S.warn) {
     S.warn.t -= dt;
     if (S.warn.t <= 0) {
-      const b = S.warn.b; S.warn = null; if (b.final) S.finalK = b.k;
+      const b = S.warn.b; S.warn = null; S.finalK = b.k;
       for (const e of S.enemies) { e.hp = 0; S.gems.push({ x: e.x, y: e.y, v: 1 }); puff(e, 5); } // 잡몹은 보석이 되어 사라진다
       S.enemies = [];
       const dps = p.dmg * p.shots / p.rate * (p.lance ? 1.5 : 1) + p.orbit * 3 * (p.storm ? 2.5 : 1) + (p.rain ? p.dmg * 2 : 0), tough = clamp(dps * (b.final ? 30 : 18) / b.hp, 1, b.final ? 3.6 : 2.6); // 센 빌드에는 더 단단하게: 몇 초 만에 녹지 않도록
@@ -837,15 +844,23 @@ function bossAI(e, dt) {
   }
 }
 
+// 체력이 바닥났으면 쓰러지는 연출을 시작한다(1초 뒤 결과 화면). 이긴 것으로 치던 것도 취소한다.
+function fallen() {
+  const p = S.p; if (p.hp > 0) return false;
+  p.hp = 0; S.won = 0; S.quizIn = 0; if (S.bot) { end(false); return true; }
+  S.dying = 1; S.shake = 0.4; S.stop = 0.2; sfx('hurt'); puff({ x: p.x, y: p.y, c: '#e8f0ff' }, 16); S.eb.length = 0; S.zones.length = 0;
+  S.texts.push({ hud: true, y: H * 0.3, t: 1, s: '쓰러졌다…', c: '#ff7b8a', big: true }); return true;
+}
 function update(dt) {
   const p = S.p;
+  if (S.over) return;
+  if (S.dying) { S.dying -= dt; stepFx(dt * 0.5); if (S.dying <= 0) end(false); return; }
   if (S.won) { // 승리 연출: 보석이 모두 날아와 쌓인다
     S.won -= dt; S.enemies = S.enemies.filter(e => e.hp > 0); stepFx(dt);
     for (const m of S.gems) { const d = Math.hypot(p.x - m.x, p.y - m.y) || 1, v = 900 * dt; if (d < v + 16) { m.dead = true; S.score += 1; sfx('gem', 50); } else { m.x += (p.x - m.x) / d * v; m.y += (p.y - m.y) / d * v; } }
     S.gems = S.gems.filter(m => !m.dead);
     if (S.won <= 0) end(true); return;
   }
-  if (S.dying) { S.dying -= dt; stepFx(dt * 0.5); if (S.dying <= 0) end(false); return; }
   S.time += dt; if (S.calm > 0) S.calm -= dt;
   director(dt);
 
@@ -893,11 +908,7 @@ function update(dt) {
       if (Math.hypot(bx - e.x, by - e.y) < e.r + (p.storm ? 26 : 14)) { hit(e, (p.dmg + 1) * (p.storm ? 2 : 1)); e.oc = 0.35; if (!e.boss) e.kb = 140; break; }
     }
   }
-  if (p.hp <= 0) { // 쓰러짐: 1초 동안 천천히 사라진 뒤 결과 화면
-    p.hp = 0; if (S.bot) return end(false);
-    S.dying = 1; S.shake = 0.4; S.stop = 0.2; sfx('hurt'); puff({ x: p.x, y: p.y, c: '#e8f0ff' }, 16); S.eb.length = 0;
-    S.texts.push({ hud: true, y: H * 0.3, t: 1, s: '쓰러졌다…', c: '#ff7b8a', big: true }); return;
-  }
+  if (fallen()) return;
 
   if (p.rain) { // 진화: 유성우. 화면에 보이는 적을 골라 떨어뜨린다. 피해는 유성이 땅에 닿는 순간 들어간다(stepFx).
     S.rainT = (S.rainT || 0) - dt;
@@ -949,6 +960,7 @@ function update(dt) {
     if (z.t <= 0) { if (Math.hypot(z.x - p.x, z.y - p.y) < z.r + p.r) hurt(z.dmg); S.fx.push({ x: z.x, y: z.y, ring: z.r, t: 0.3, c: '#ff5c6f' }); }
   }
   S.zones = S.zones.filter(z => z.t > 0);
+  if (fallen()) return; // 탄이나 장판에 맞아 쓰러졌으면 상자·레벨업으로 넘어가지 않는다
 
   const xpMul = 1 + meta.up.xp * 0.08;
   for (const m of S.gems) {
@@ -973,7 +985,7 @@ function update(dt) {
 function stepFx(dt) {
   for (const t of S.texts) { t.t -= dt; if (!t.big) t.y -= 34 * dt; }
   S.texts = S.texts.filter(t => t.t > 0);
-  for (const f of S.fx) if (f.met && f.t - dt <= 0 && !f.done) { // 유성 착지: 폭발과 피해
+  for (const f of S.fx) if (f.met && f.t - dt <= 0 && !f.done && !S.dying) { // 유성 착지: 폭발과 피해
     f.done = 1; const p = S.p; S.shake = Math.max(S.shake, 0.05); sfx('kill', 120);
     S.fx.push({ x: f.x, y: f.y, ring: 110, t: 0.4, c: '#ffd75e' }, { x: f.x, y: f.y, ring: 64, t: 0.3, c: '#fff3c4' }, { x: f.x, y: f.y, flash: 96, t: 0.1 });
     for (let i = 0; i < 8; i++) { const a = Math.random() * 7, v = 120 + Math.random() * 220; S.fx.push({ x: f.x, y: f.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 0.45, c: i % 2 ? '#ffd75e' : '#ff7b3c' }); }
