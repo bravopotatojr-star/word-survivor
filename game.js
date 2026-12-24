@@ -346,7 +346,7 @@ const UPGRADES = [
   { n: '🔥 공격력 +1', d: '마법탄과 책이 더 아프다', k: 'dmg', c: '#ff7b5e', f: p => p.dmg += 1, fin: p => p.dmg += 2, fd: '공격력이 추가로 +2' },
   { n: '⚡ 연사 속도 +20%', d: '마법탄을 더 자주 쏜다', k: 'rate', c: '#ffe45e', f: p => p.rate *= 0.8, fin: p => p.rate *= 0.8, fd: '연사가 한 단계 더 빨라진다' },
   { n: '✨ 발사 수 +1', d: '마법탄이 부채꼴로 나간다', k: 'shots', c: '#a8f0ff', f: p => p.shots++, fin: p => p.shots += 2, fd: '마법탄이 2발 더 나간다' },
-  { n: '📚 회전하는 책 +1', d: '주위를 돌며 닿은 적을 때린다', k: 'orbit', c: '#c9a0ff', f: p => p.orbit++, fin: p => { p.orbit++; p.orbitX = 1.6; }, fd: '책이 하나 더 늘고 1.6배로 아프다' },
+  { n: '📚 회전하는 책 +1', d: '주위를 돌며 적을 때리고 탄을 막는다', k: 'orbit', c: '#c9a0ff', f: p => p.orbit++, fin: p => { p.orbit++; p.orbitX = 1.6; }, fd: '책이 하나 더 늘고 1.6배로 아프다' },
   { n: '💥 폭발탄', d: '마법탄이 터져 주변 적도 맞는다', k: 'aoe', c: '#ff9a3c', f: p => p.aoe += 1, fin: p => { p.aoe += 2; p.aoeX = 1; }, fd: '폭발이 훨씬 넓고 제 위력으로 터진다' },
   { n: '🎯 관통 +1', d: '마법탄이 적을 뚫고 지나간다', k: 'pierce', c: '#7fd0ff', f: p => p.pierce++, fin: p => p.pierce += 4, ok: p => !p.lance, fd: '관통이 4 더 늘어난다' },
   { n: '👟 이동 속도 +12%', d: '더 빨리 피한다', k: 'speed', c: '#8ef0a0', f: p => p.speed *= 1.12, fin: p => { p.speed *= 1.1; p.dodge = 0.12; }, fd: '더 빨라지고 12% 확률로 피해를 흘린다' },
@@ -366,7 +366,7 @@ const UPGRADES = [
 // elite는 정예 확률, poison은 죽을 때 독 웅덩이를 남길 확률, gem은 보석 가치 배수, impFrom은 원거리 적이 나오기 시작하는 시각.
 const STAGES = [
   { name: '잊힌 도서관', tag: '기본기', bg: 'ground', rate: {}, floor: 1, hp: 1, dmg: 1, size: 1, elite: 0.07, poison: 0, gem: 1, spd: 1, boss: 1 },
-  { name: '잉크 궁수의 탑', tag: '멀리서 쏘는 적', bg: 'ground2', rate: { slime: 0.4, bat: 0.4, imp: 5 }, impFrom: 10, floor: 0.4, hp: 1, dmg: 0.9, size: 1, elite: 0.07, poison: 0, gem: 1.3, spd: 1.05, boss: 1.1, skin: 's2_', mc: '#ffb84a', bossNames: ['궁수 대장', '쇠뇌 골렘', '잉크 궁수왕'] },
+  { name: '잉크 궁수의 탑', tag: '멀리서 쏘는 적', bg: 'ground2', rate: { slime: 0.4, bat: 0.4, imp: 10 }, impFrom: 10, floor: 0.4, hp: 1, dmg: 0.9, size: 1, elite: 0.07, poison: 0, gem: 1.3, spd: 1.05, boss: 1.1, skin: 's2_', mc: '#ffb84a', bossNames: ['궁수 대장', '쇠뇌 골렘', '잉크 궁수왕'] },
   { name: '독 늪 서고', tag: '죽으면 독을 남기는 적', bg: 'ground3', rate: {}, floor: 1, hp: 1.05, dmg: 1, size: 1, elite: 0.07, poison: 0.3, gem: 1.15, spd: 1.08, boss: 1.2, skin: 's3_', mc: '#7bd84a', bossNames: ['늪 두꺼비 대왕', '독버섯 마녀', '늪의 괴수'] },
   { name: '정예의 전당', tag: '적은 수, 강한 적', bg: 'ground4', rate: { slime: 0.3, bat: 0.3, imp: 0.5, golem: 0.6 }, floor: 0.15, hp: 3, dmg: 1.3, size: 1.25, elite: 0.2, poison: 0, gem: 3, spd: 1.12, boss: 1.3, skin: 's4_', mc: '#ff4a5c', bossNames: ['흑철 대장군', '쌍검 처형자', '핏빛 왕'] },
   { name: '별의 서고', tag: '전부 다 나온다', bg: 'ground5', rate: { imp: 2, golem: 1.3 }, impFrom: 40, floor: 1, hp: 1.2, dmg: 1.05, size: 1, elite: 0.12, poison: 0.12, gem: 1.1, spd: 1.15, boss: 1.4, skin: 's5_', mc: '#b98aff', bossNames: ['별자리 거인', '혜성 마법사', '천구의 용'] },
@@ -1176,6 +1176,11 @@ function update(dt) {
   S.enemies = es.filter(e => e.hp > 0);
 
   for (const b of S.eb) { // 적의 탄
+    if (p.orbit && b.t > 0) for (let k = 0; k < p.orbit; k++) { // 회전하는 책이 탄을 막아 낸다
+      const R = p.storm ? 132 : 76, a = S.time * 3.2 + (S.spinA || 0) + k * 6.283 / p.orbit, bx = p.x + Math.cos(a) * R, by = p.y + Math.sin(a) * R;
+      if (Math.hypot(bx - b.x, by - b.y) < b.r + (p.storm ? 30 : 18)) { b.t = 0; if (S.fx.length < 200) for (let i = 0; i < 4; i++) { const q = Math.random() * 7; S.fx.push({ x: b.x, y: b.y, vx: Math.cos(q) * 90, vy: Math.sin(q) * 90, t: 0.3, c: '#c9a0ff' }); } S.fx.push({ x: b.x, y: b.y, ring: 22, t: 0.25, c: '#c9a0ff' }); sfx('gem', 80); break; }
+    }
+    if (b.t <= 0) continue;
     b.x += b.vx * dt; b.y += b.vy * dt; b.t -= dt;
     if (Math.hypot(b.x - p.x, b.y - p.y) < b.r + p.r - 3) { hurt(b.dmg); b.t = 0; }
   }
