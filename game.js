@@ -508,17 +508,17 @@ function quiz() {
   S.paused = true;
   const w = pickWord(), revenge = S.revenge; let limit = ((S.lvQ = (S.lvQ || 0) + 1) <= 1 ? 18 : 12) + meta.up.think; // 첫 문제는 여유 있게
   const r = Math.random(), canBuild = /^[a-z]{4,11}$/.test(w.en) && (revenge || box(w.en) >= 1 || S.asked.has(w.en)); // 조립은 한 번이라도 본 단어만
-  const mode = S.echo === 'build' || S.echo === 'toEn' ? 'toKo' : canBuild && S.qn - (S.lastBuild || -9) > 3 && Math.random() < (revenge ? 0.5 : 0.3) ? 'build' : S.echo ? 'toEn' : canListen() && r < 0.12 && !NO_LISTEN.has(w.en) ? 'listen' : r < 0.6 ? 'toKo' : 'toEn';
+  const mode = S.echo === 'build' || S.echo === 'toEn' ? 'toKo' : canBuild && S.qn - (S.lastBuild || -9) > 3 && Math.random() < (revenge ? 0.25 : 0.15) ? 'build' : S.echo ? 'toEn' : canListen() && r < 0.12 && !NO_LISTEN.has(w.en) ? 'listen' : r < 0.6 ? 'toKo' : 'toEn';
   if (mode === 'build') limit += 4 + (w.en.length > 8 ? 3 : 0);
   S.qMode = mode; if (mode === 'build') S.lastBuild = S.qn;
   const opts = mode === 'build' ? [w] : shuffle([w, ...distractors(w)]), tier = TIERS[w.tier];
   const AZ = 'abcdefghijklmnopqrstuvwxyz', LOOK = { b: 'dp', d: 'bt', p: 'bq', q: 'pg', m: 'n', n: 'm', c: 'ks', k: 'c', s: 'cz', z: 's', f: 'v', v: 'fw', w: 'v', g: 'j', j: 'g', l: 'r', r: 'l', a: 'eu', e: 'ai', i: 'ey', o: 'u', u: 'o', y: 'i', t: 'd', h: 'n', x: 's' };
   const decoy = () => { const near = shuffle([...new Set([...w.en].flatMap(c => [...(LOOK[c] || '')]))].filter(c => !w.en.includes(c))), far = shuffle([...AZ].filter(c => !w.en.includes(c) && !near.includes(c))); return [...near, ...far].slice(0, Math.min(4, Math.max(3, Math.ceil(w.en.length / 2.5)))); }; // 헷갈리기 쉬운 글자부터
-  const tiles = mode === 'build' ? shuffle([...w.en, ...decoy()]) : [];
+  const tiles = mode === 'build' ? shuffle([...w.en.slice(1), ...decoy()]) : []; // 첫 글자는 미리 보여 준다
   const qText = mode === 'listen' ? '<span id="rp" style="cursor:pointer">🔊<span style="display:block;font-size:.42em;line-height:1.3;font-weight:500">두 번 들려준다 · 누르면 다시</span></span><button id="nh" class="mini" style="display:block;margin:8px auto 0">🔇 안 들려 · 글자로 보기</button>' : mode === 'toKo' ? qEn(w) : qKo(w);
   panel(`<div class="panel${revenge ? ' revp' : ''}">${revenge ? '<div class="revb">🔁 리벤지 찬스 · 보상 2배</div>' : ''}<div class="tag">LEVEL ${S.level}! 맞히면 강화 선택</div>
     <div class="tier" style="color:${tier.color};border-color:${tier.color}">${tier.name}${S.combo >= 2 ? ` · 🔥 ${S.combo}콤보` : ''}</div>
-    <div class="q">${mode === 'build' ? `${w.ko}<span style="display:block;font-size:.42em;line-height:1.3;font-weight:500">글자 순서대로 탭! <b id="sl">❤️❤️</b></span>` : qText}</div>${mode === 'build' ? `<div class="slots">${[...w.en].map(() => '<i></i>').join('')}</div><div class="tiles">${tiles.map(c => `<button>${c}</button>`).join('')}</div>` : optButtons(opts, mode === 'toEn')}
+    <div class="q">${mode === 'build' ? `${w.ko}<span style="display:block;font-size:.42em;line-height:1.3;font-weight:500">글자 순서대로 탭! <b id="sl">❤️❤️</b></span>` : qText}</div>${mode === 'build' ? `<div class="slots">${[...w.en].map((c, k) => k ? '<i></i>' : '<i class="on">' + c + '</i>').join('')}</div><div class="tiles">${tiles.map(c => `<button>${c}</button>`).join('')}</div>` : optButtons(opts, mode === 'toEn')}
     <div class="bar"><i id="tb"></i></div><div id="fb"></div></div>`, true);
   // 듣기 문제인데 소리가 안 나오면(말하기 실패, 또는 플레이어가 '안 들려'를 누름) 단어를 글자로 보여 준다
   const reveal = () => { const q = ui.querySelector('.q'); if (q && document.getElementById('rp')) q.textContent = w.en; };
@@ -554,7 +554,7 @@ function quiz() {
   };
   btns.forEach((b, i) => b.onclick = () => choose(i));
   // 조립: 다음 글자를 맞게 누르면 칸이 찬다. 두 번 잘못 누르면 실패.
-  let got = 0, slips = 0;
+  let got = 1, slips = 0; // 첫 글자는 이미 채워져 있다
   const tb2 = [...ui.querySelectorAll('.tiles button')], tap = b => {
     if (done || b.disabled || qnow() - t0 < 350) return;
     if (b.textContent === w.en[got]) { b.disabled = true; const el = ui.querySelectorAll('.slots i')[got]; el.textContent = w.en[got]; el.className = 'on'; got++; sfx('gem'); if (got === w.en.length) choose(0); }
