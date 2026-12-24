@@ -29,10 +29,10 @@
   .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .opts.col { grid-template-columns: 1fr; }
   .slots { display: flex; justify-content: center; gap: 5px; margin: 4px 0 12px; }
-  .slots i { width: 30px; height: 40px; border-bottom: 3px solid #5a6aa8; font: 700 26px/40px inherit; font-style: normal; color: #fff; text-align: center; }
+  .slots i { width: 30px; height: 40px; border-bottom: 3px solid #5a6aa8; font-size: 26px; font-weight: 700; line-height: 40px; font-style: normal; color: #fff; text-align: center; }
   .slots i.on { border-color: #58e08f; color: #58e08f; } .slots i.miss { border-color: #ff5c6f; color: #ff9aa5; }
   .tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .tiles button { width: 54px; min-height: 54px; padding: 0; font-size: 26px; font-weight: 700; }
+  .tiles button { flex: 0 0 48px; width: 48px; min-width: 48px; min-height: 54px; padding: 0; font-size: 26px; font-weight: 700; }
   .tiles button:disabled { opacity: .2; } .tiles button.no { background: #7a2333; border-color: #ff5c6f; }
   button { font: inherit; font-size: 19px; padding: 12px 14px; border-radius: 10px; border: 2px solid #3a4a80; background: #1f2b52; color: #eef2ff; cursor: pointer; touch-action: manipulation; }
   @media (hover: hover) { button:hover { background: #2b3b70; border-color: #7f9bff; } } /* 터치 화면에서는 누른 자리에 hover가 남는다 */
@@ -118,6 +118,7 @@
   .pt .panel h1 { font-size: 44px; }
   .pt .panel p { font-size: 18px; }
   .pt .opts { grid-template-columns: 1fr; gap: 12px; }
+  .pt .tiles button { flex-basis: 62px; width: 62px; min-height: 72px; font-size: 34px; } .pt .slots i { width: 36px; height: 50px; font-size: 32px; line-height: 50px; }
   .pt button { font-size: 25px; padding: 17px 14px; }
   .pt button small { font-size: 16px; }
   .pt .row button { font-size: 19px; padding: 18px 4px; }

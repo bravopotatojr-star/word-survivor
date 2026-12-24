@@ -300,16 +300,16 @@ palace:명:궁;대저택
 peace:명:평온;화해
 period:명:시대;마침표
 person:명:인물;개인
-planet:명:지구;혹성
+planet:명:지구;천체
 plant:명/동:공장;심다
 pleasure:명:기쁨;즐거운 일
-poem:명:시가;운문
+poem:명:운문;시 작품
 position:명:자세;입장
 power:명:권력;전력
 price:명:값;대가
 prize:명:상품;상금
 promise:명/동:약속하다;가능성
-race:명:인종;민족
+race:명/동:인종;경주하다
 rule:명/동:지배하다;원칙
 safety:명:안전성;무사
 scene:명:현장;풍경
@@ -319,15 +319,15 @@ shape:명/동:형태;만들다
 sight:명:광경;시야
 sign:명/동:서명하다;징후
 skill:명:기술;능력
-soldier:명:병사;병정
-space:명:공간;자리
+soldier:명:병사;군인
+space:명:우주;자리
 speech:명:말;화법
 spirit:명:영혼;기분
 stage:명:단계;시기
 station:명:정거장;방송국
 storm:명:폭풍우;큰 소동
 stranger:명:처음 온 사람;모르는 사람
-symbol:명:기호;표상
+symbol:명:기호;상징물
 taste:명/동:취향;맛보다
 temperature:명:체온;기온
 thief:명:절도범;좀도둑
@@ -338,7 +338,7 @@ truth:명:사실;진리
 valley:명:골짜기;유역
 victory:명:우승;성공
 view:명/동:견해;보다
-village:명:시골 마을;부락
+village:명:시골 마을;동네
 voice:명:음성;의견
 war:명:싸움;투쟁
 waste:명/동:낭비하다;쓰레기

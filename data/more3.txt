@@ -181,7 +181,7 @@ disparity:명:차이;불균형
 dissent:명/동:이의;반대하다
 distraction:명:기분 전환;방해물
 drawback:명:단점;문제점
-ecosystem:명:생태 환경;생태 체계
+ecosystem:명:생태 환경;생물과 환경
 emission:명:방출;배기가스
 enlightenment:명:깨우침;계몽주의
 entity:명:독립체;존재
@@ -300,12 +300,12 @@ stereotype:명/동:틀에 박힌 생각;정형화하다
 stigma:명:낙인;치욕
 subsidy:명:장려금;지원금
 surplus:명/형:흑자;남는
-surveillance:명:감독;감시 활동
+surveillance:명:감시 활동;지켜봄
 symmetry:명:균형;조화
 symptom:명:징후;조짐
 synthesis:명:종합;통합
 tariff:명:요금표;세율
-temperament:명:성미;기분
+temperament:명:성미;성격
 terrain:명:지대;지역
 testimony:명:증거;증명
 threshold:명:문지방;문턱
@@ -314,16 +314,16 @@ trait:명:특징;특색
 trajectory:명:탄도;진로
 transaction:명:업무 처리;매매
 transition:명:이행;과도기
-transparency:명:명료성;슬라이드 필름
+transparency:명:명료성;공개성
 turmoil:명:소란;동요
-upheaval:명:대변동;들어 올림
+upheaval:명:대변동;대혼란
 utility:명:유용성;공공 설비
 validity:명:유효성;정당성
 variable:명/형:변인;변하기 쉬운
 velocity:명:빠르기;속력
 verdict:명:판결;판단
 vicinity:명:근처;인근
-virtue:명:선;장점
+virtue:명:선행;장점
 vocation:명:소명;직업
 abstain:동:기권하다;끊다
 accommodate:동:숙박시키다;맞추다

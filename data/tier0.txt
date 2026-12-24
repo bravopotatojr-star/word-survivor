@@ -320,7 +320,7 @@ sight:시력
 sign:표지판
 skill:솜씨
 soldier:군인
-space:우주
+space:공간
 speech:연설
 spirit:정신
 stage:무대

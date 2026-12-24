@@ -297,14 +297,14 @@ explode:동:터지다;폭증하다
 export:동/명:수출품;내보내다
 extra:형/명:추가의;단역
 extreme:형/명:극도의;극단
-facility:명:편의 시설;재능
+facility:명:편의 시설;설비
 fade:동:희미해지다;시들다
 faith:명:신앙;신뢰
 false:형:틀린;가짜의
 fame:명:유명함;명예
 fancy:형/동:고급의;상상하다
 fascinate:동:마음을 사로잡다;황홀하게 하다
-fate:명:숙명;최후
+fate:명:숙명;앞날
 fault:명:결점;책임
 favor:명/동:부탁;찬성하다
 fee:명:수수료;수업료
@@ -333,7 +333,7 @@ fuel:명/동:땔감;연료를 공급하다
 fulfill:동:성취하다;충족시키다
 fund:명/동:자금;자금을 대다
 funeral:명:장례;장례 행렬
-furniture:명:세간;가구류
+furniture:명:가구류;집기
 gain:동/명:얻다;이익
 gap:명:틈;차이
 gather:동:모이다;수집하다
@@ -359,7 +359,7 @@ guilty:형:죄책감을 느끼는;죄를 지은
 harm:명/동:해;해치다
 harsh:형:혹독한;거친
 harvest:명/동:추수;거두어들이다
-hazard:명:위험;우연
+hazard:명:위험;위험물
 heal:동:낫다;고치다
 hesitate:동:주저하다;머뭇거리다
 honor:명/동:영광;존경하다
@@ -388,7 +388,7 @@ inspire:동:고무하다;격려하다
 install:동:장치하다;취임시키다
 instance:명:예;경우
 instant:형/명:즉각적인;순간
-instinct:명:직감;타고난 재능
+instinct:명:직감;본성
 institution:명:제도;협회
 instrument:명:기구;도구
 insult:동/명:모욕;무례
@@ -548,7 +548,7 @@ quantity:명:양;분량
 quarrel:명/동:언쟁;다투다
 quit:동:끊다;떠나다
 quote:동/명:인용구;견적을 내다
-race:명/동:경주;경주하다
+race:명/동:인종;경주하다
 range:명/동:폭;범위에 이르다
 rapid:형:빠른;신속한
 rare:형:희귀한;덜 익힌
@@ -643,7 +643,7 @@ smooth:형/동:순조로운;매끄럽게 하다
 soak:동:담그다;흠뻑 젖다
 soil:명/동:흙;더럽히다
 solar:형:햇빛의;태양열의
-soldier:명:병사;사병
+soldier:명:병사;군인
 solid:명/형:단단한;확실한
 solution:명:해답;용액
 sore:형/명:쓰린;상처
@@ -695,7 +695,7 @@ swallow:동/명:참다;제비
 swear:동:욕하다;선서하다
 sweep:동:휩쓸다;청소하다
 swing:동/명:휘두르다;그네
-symbol:명:기호;표상
+symbol:명:기호;상징물
 sympathy:명:연민;공감
 symptom:명:징후;조짐
 talent:명:소질;인재
@@ -754,7 +754,7 @@ vertical:형:세로의;수직선의
 victim:명:희생자;제물
 violate:동:어기다;침해하다
 violent:형:격렬한;난폭한
-virtue:명:덕;장점
+virtue:명:선행;장점
 visible:형:가시적인;명백한
 vision:명:비전;환상
 vivid:형:선명한;강렬한

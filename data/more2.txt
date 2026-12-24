@@ -164,7 +164,7 @@ expense:명:비용;희생
 experiment:명/동:시험;실험하다
 expert:명/형:숙련자;전문적인
 extinction:명:소멸;절멸
-facility:명:재능;편의
+facility:명:편의 시설;설비
 famine:명:굶주림;심한 부족
 fatigue:명:피곤;권태
 fiction:명:소설;꾸며낸 이야기
@@ -266,7 +266,7 @@ transition:명:변화;과도기
 tribe:명:종족;집단
 vehicle:명:탈것;수단
 victim:명:피해자;제물
-virtue:명:선;장점
+virtue:명:선행;장점
 vision:명:비전;환상
 volume:명:음량;책 한 권
 wage:명/동:급료;전쟁을 벌이다
@@ -310,11 +310,11 @@ diagnosis:명:진찰;분석
 dialect:명:사투리;지방어
 diplomat:명:외교 전문가;사교적인 사람
 dispute:명/동:논쟁;반박하다
-dormitory:명:기숙사 건물;공동 침실
-ecosystem:명:생태 환경;생태 체계
+dormitory:명:공동 침실;학생 숙소
+ecosystem:명:생태 환경;생물과 환경
 epidemic:명/형:전염병;유행성의
 equation:명:등식;동일시
-equator:명:적도선;지구의 중심선
+equator:명:적도선;지구의 한가운데 선
 faculty:명:능력;학부
 fertilizer:명:거름;퇴비
 flaw:명:흠;결함
@@ -322,26 +322,26 @@ formula:명:방식;분유
 fraction:명:일부;조각
 friction:명:불화;알력
 geography:명:지리;지형
-geometry:명:기하;형태
+geometry:명:기하;도형
 grief:명:비통;비탄
 hardship:명:어려움;곤궁
 harmony:명:화합;화음
-hazard:명:위험;우연
+hazard:명:위험;위험물
 hemisphere:명:반구체;뇌의 반구
-hostage:명:볼모;포로
+hostage:명:볼모;잡힌 사람
 hygiene:명:청결;보건
 infant:명/형:젖먹이;초기의
 infrastructure:명:사회 기반 시설;하부 구조
 inquiry:명:조사;질문
-instinct:명:직감;타고난 재능
+instinct:명:직감;본성
 interval:명:틈;쉬는 시간
 journalist:명:언론인;신문 기자
 jury:명:심사위원단;배심
 justice:명:공정;사법
 lawsuit:명:고소;재판
 legislation:명:법률;법령
-lifespan:명:수명 기간;일생
-livestock:명:가축류;축산
+lifespan:명:일생;살아 있는 기간
+livestock:명:가축류;기르는 짐승
 luxury:명:호화로움;사치품
 magnitude:명:크기;중요성
 margin:명:가장자리;차이
