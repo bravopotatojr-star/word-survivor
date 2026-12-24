@@ -177,7 +177,7 @@ function speak(text, fail, again) {
   } catch (e) { fail && fail(); }
 }
 // 소리만으로는 가릴 수 없거나 읽는 법이 둘인 단어: 듣기 문제로 내지 않는다
-const NO_LISTEN = new Set('principal principle desert dessert wound bow tear lead record refuse produce suspect live read wind close present object minute'.split(' '));
+const NO_LISTEN = new Set('principal principle cell sell pray prey site sight cite soul sole affect effect peace piece sale sail meat meet weak week weight wait plain plane steal steel role roll scene seen desert dessert wound bow tear lead record refuse produce suspect live read wind close present object minute'.split(' '));
 
 // ---------- 학습 기록 ----------
 // 간격 반복(라이트너 상자): 맞히면 상자가 올라가 다음 복습까지의 간격이 길어지고, 틀리면 0번 상자로 돌아간다.
@@ -234,7 +234,7 @@ const SHOP = [
   { k: 'revive', f: 1, n: '🪶 불사조 깃털', d: '판마다 한 번, 쓰러지면 체력 25%로 일어선다', c: [900] },
   { k: 'reroll', f: 2, n: '🎲 다시 뽑기', d: '강화 선택지를 판마다 한 번 더 바꿀 수 있다', c: [200, 400, 700] },
   { k: 'pick4', f: 2, n: '🃏 넷째 선택지', d: '강화를 고를 때 선택지가 4개', c: [800] },
-  { k: 'think', f: 2, n: '⏳ 느긋한 모래시계', d: '레벨업 타이머 +1초', c: [120, 240, 400] },
+  { k: 'think', f: 2, n: '⏳ 느긋한 모래시계', d: '고민 시간 +1초', c: [120, 240, 400] },
   { k: 'head', f: 2, n: '🎒 준비된 가방', d: '강화 하나를 들고 시작한다', c: [500] },
   { k: 'w_orbit', f: 3, n: '📚 회전하는 책', d: '들고 시작 · 탄을 막아 준다', c: [400], eq: 'orbit' },
   { k: 'w_frost', f: 3, n: '❄️ 서리 장판', d: '들고 시작 · 독을 얼린다', c: [400], eq: 'frost' },
@@ -242,7 +242,7 @@ const SHOP = [
   { k: 'w_boom', f: 3, n: '🪃 부메랑', d: '들고 시작 · 탄을 벤다', c: [400], eq: 'boom' },
   { k: 'gold', f: 4, n: '💰 두둑한 주머니', d: '버는 골드 +8%', c: COST_A.map(x => Math.round(x * 1.5)) },
   { k: 'luck', f: 4, n: '🍀 네잎클로버', d: '아이템이 15% 더 자주 떨어진다', c: COST_B },
-  { k: 'charge', f: 4, n: '⚡ 주문 축전지', d: '필살 주문이 8% 빨리 찬다', c: COST_B },
+  { k: 'charge', f: 4, n: '⚡ 주문 축전지', d: '필살 게이지가 8% 빨리 찬다', c: COST_B },
 ];
 let meta = { v: SAVE_V, gold: 0, up: { hp: 0, atk: 0, xp: 0 }, eq: '', spent: 0, best: {}, hi: {}, hg: {}, ach: {}, day: '', streak: 0, kings: {}, st: {} };
 // 등급: 점수로 정하되, S는 끝까지 살아남아야 받는다
@@ -285,11 +285,11 @@ const ACH = [
   { id: 'hard', n: 'HARD 지배자', d: 'HARD 클리어', ok: (S, win) => win && !S.only && S.ci === 2 },
 ];
 const topAch = () => { const a = ACH.filter(x => meta.ach[x.id]); return a.length ? a[a.length - 1].n : ''; };
-const RANKS = [[7000, 'VIP', 0.15], [3000, 'GOLD', 0.10], [1000, 'SILVER', 0.05], [0, 'WELCOME', 0]];
+const RANKS = [[7000, 'VIP', 0.15], [3000, 'GOLD', 0.10], [1000, 'SILVER', 0.05], [0, 'BRONZE', 0]];
 const shopRank = () => RANKS.find(r => (meta.spent || 0) >= r[0]);
 const cleared = () => Math.max(0, ...Object.values(meta.st).map(Number).filter(x => x > 0));
 const saleK = () => { const t = dayStr(0); let h = 0; for (const ch of t) h = (h * 31 + ch.charCodeAt(0)) % 9973; for (let i = 0; i < SHOP.length; i++) { const it = SHOP[(h + i) % SHOP.length]; if ((meta.up[it.k] || 0) < it.c.length) return it.k; } return ''; }; // 다 산 품목은 건너뛴다
-const shopPrice = it => { const lv = meta.up[it.k] || 0; if (lv >= it.c.length) return 0; return Math.max(10, Math.round(it.c[lv] * (1 - shopRank()[2]) * (saleK() === it.k ? 0.7 : 1) / 10) * 10); };
+const shopPrice = it => { const lv = meta.up[it.k] || 0; if (lv >= it.c.length) return 0; return Math.max(10, Math.round(it.c[lv] * (1 - shopRank()[2]) * (saleK() === it.k ? 0.7 : 1) / 5) * 5); };
 const canBuyAny = () => SHOP.some(it => FLOORS[it.f].need <= cleared() && (meta.up[it.k] || 0) < it.c.length && meta.gold >= shopPrice(it));
 
 // ---------- 입력 ----------
@@ -299,7 +299,7 @@ const wake = () => { if (curBgm && curBgm.paused && !muted) curBgm.play().catch(
 addEventListener('keydown', e => {
   const k = e.key;
   keys[k.toLowerCase()] = true; wake();
-  if (k.toLowerCase() === 'm') toggleMute();
+  if (k.toLowerCase() === 'm' && !ui.querySelector('.tiles')) toggleMute(); // 글자 조립 중의 m은 답이다
   if (onKey) onKey(k);
   else if (S && !S.over) {
     if (k === ' ') castSpell();
@@ -373,23 +373,23 @@ const SPARE = [
 ];
 const MAX_UP = 5; // 모든 강화는 5단계까지
 const UPGRADES = [
-  { n: '🔥 공격력 +1', d: '마법탄과 책이 더 아프다', k: 'dmg', c: '#ff7b5e', f: p => p.dmg += 1, fin: p => p.dmg += 2, fd: '공격력이 추가로 +2' },
-  { n: '⚡ 연사 속도 +20%', d: '마법탄을 더 자주 쏜다', k: 'rate', c: '#ffe45e', f: p => p.rate *= 0.8, fin: p => p.rate *= 0.8, fd: '연사가 한 단계 더 빨라진다' },
-  { n: '✨ 발사 수 +1', d: '마법탄이 부채꼴로 나간다', k: 'shots', c: '#a8f0ff', f: p => p.shots++, fin: p => p.shots += 2, fd: '마법탄이 2발 더 나간다' },
-  { n: '📚 회전하는 책 +1', d: '주위를 돌며 적을 때리고 탄을 막는다', k: 'orbit', c: '#c9a0ff', f: p => p.orbit++, fin: p => { p.orbit++; p.orbitX = 1.6; }, fd: '책이 하나 더 늘고 1.6배로 아프다' },
-  { n: '💥 폭발탄', d: '마법탄이 터져 주변 적도 맞는다', k: 'aoe', c: '#ff9a3c', f: p => p.aoe += 1, fin: p => { p.aoe += 2; p.aoeX = 1; }, fd: '폭발이 훨씬 넓고 제 위력으로 터진다' },
-  { n: '🎯 관통 +1', d: '마법탄이 적을 뚫고 지나간다', k: 'pierce', c: '#7fd0ff', f: p => p.pierce++, fin: p => p.pierce += 4, ok: p => !p.lance, fd: '관통이 4 더 늘어난다' },
-  { n: '👟 이동 속도 +12%', d: '더 빨리 피한다', k: 'speed', c: '#8ef0a0', f: p => p.speed *= 1.12, fin: p => { p.speed *= 1.1; p.dodge = 0.12; }, fd: '더 빨라지고 12% 확률로 피해를 흘린다' },
-  { n: '❤️ 최대 체력 +20', d: '체력도 20 회복', k: 'hp', c: '#ff7b8a', f: p => { p.maxHp += 20; p.hp = Math.min(p.maxHp, p.hp + 20); }, fin: p => { p.maxHp += 40; p.hp = p.maxHp; p.regen = 1; }, fd: '체력 +40, 전부 회복, 서서히 재생' },
-  { n: '🧲 자석 범위 +50%', d: '멀리 있는 보석도 끌려온다', k: 'magnet', c: '#5ee0ff', f: p => p.magnet *= 1.4, fin: p => p.magnet = 3000, fd: '화면의 보석이 전부 끌려온다' },
+  { n: '🔥 공격력 +1', d: '마법탄과 책이 더 아프다', k: 'dmg', fn: '🔥 지옥불 마법탄', c: '#ff7b5e', f: p => p.dmg += 1, fin: p => p.dmg += 2, fd: '공격력이 추가로 +2' },
+  { n: '⚡ 연사 속도 +25%', d: '마법탄을 더 자주 쏜다', k: 'rate', fn: '⚡ 기관총 지팡이', c: '#ffe45e', f: p => p.rate *= 0.8, fin: p => p.rate *= 0.8, fd: '연사가 한 단계 더 빨라진다' },
+  { n: '✨ 발사 수 +1', d: '마법탄이 부채꼴로 나간다', k: 'shots', fn: '✨ 별빛 산탄', c: '#a8f0ff', f: p => p.shots++, fin: p => p.shots += 2, fd: '마법탄이 2발 더 나간다' },
+  { n: '📚 회전하는 책 +1', d: '주위를 돌며 적을 때리고 탄을 막는다', k: 'orbit', fn: '📚 백과사전 방패', c: '#c9a0ff', f: p => p.orbit++, fin: p => { p.orbit++; p.orbitX = 1.6; }, fd: '책이 하나 더 늘고 1.6배로 아프다' },
+  { n: '💥 폭발탄', d: '마법탄이 터져 주변 적도 맞는다', k: 'aoe', fn: '💥 대폭발탄', c: '#ff9a3c', f: p => p.aoe += 1, fin: p => { p.aoe += 2; p.aoeX = 1; }, fd: '폭발 범위 대폭↑ · 폭발도 풀 데미지' },
+  { n: '🎯 관통 +1', d: '마법탄이 적을 뚫고 지나간다', k: 'pierce', fn: '🎯 저격 마탄', c: '#7fd0ff', f: p => p.pierce++, fin: p => p.pierce += 4, ok: p => !p.lance, fd: '관통 +4 · 한 줄로 서면 몰살' },
+  { n: '👟 이동 속도 +12%', d: '더 빨리 피한다', k: 'speed', fn: '👟 잔상 질주', c: '#8ef0a0', f: p => p.speed *= 1.12, fin: p => { p.speed *= 1.1; p.dodge = 0.12; }, fd: '더 빨라지고 12% 확률로 피해를 흘린다' },
+  { n: '❤️ 최대 체력 +20', d: '체력도 20 회복', k: 'hp', fn: '❤️ 불굴의 심장', c: '#ff7b8a', f: p => { p.maxHp += 20; p.hp = Math.min(p.maxHp, p.hp + 20); }, fin: p => { p.maxHp += 40; p.hp = p.maxHp; p.regen = 1; }, fd: '체력 +40, 전부 회복, 서서히 재생' },
+  { n: '🧲 자석 범위 +40%', d: '멀리 있는 보석도 끌려온다', k: 'magnet', fn: '🧲 블랙홀', c: '#5ee0ff', f: p => p.magnet *= 1.4, fin: p => p.magnet = 3000, fd: '화면의 보석이 전부 끌려온다' },
   // 새 무기: 처음 고르면 생기고, 고를 때마다 강해진다
-  { n: '❄️ 서리 장판', d: '발밑의 얼음이 적을 늦추고 독도 얼린다', k: 'frost', c: '#a8f0ff', f: p => p.frost++, fin: p => p.frostX = 1, fd: '훨씬 넓어지고 적이 거의 멈춘다' },
-  { n: '🚀 로켓 드론', d: '곁을 떠다니며 유도 로켓을 쏜다', k: 'drone', c: '#ffb84a', f: p => p.drone++, fin: p => p.droneX = 1, fd: '로켓이 2발 더 나가고 폭발이 커진다' },
-  { n: '🪃 부메랑', d: '날아갔다 돌아오며 두 번 벤다', k: 'boom', c: '#7f9bff', f: p => p.boom++, fin: p => p.boomX = 1, fd: '부메랑이 2개 더, 더 멀리 날아간다' },
+  { n: '❄️ 서리 장판', d: '발밑의 얼음이 적을 늦추고 독도 얼린다', k: 'frost', fn: '❄️ 절대영도', c: '#a8f0ff', f: p => p.frost++, fin: p => p.frostX = 1, fd: '훨씬 넓어지고 적이 거의 멈춘다' },
+  { n: '🚀 로켓 드론', d: '곁을 떠다니며 유도 로켓을 쏜다', k: 'drone', fn: '🚀 폭격 편대', c: '#ffb84a', f: p => p.drone++, fin: p => p.droneX = 1, fd: '로켓이 2발 더 나가고 폭발이 커진다' },
+  { n: '🪃 부메랑', d: '날아갔다 돌아오며 두 번 벤다', k: 'boom', fn: '🪃 삼단 부메랑', c: '#7f9bff', f: p => p.boom++, fin: p => p.boomX = 1, fd: '부메랑이 2개 더, 더 멀리 날아간다' },
   // 진화: 두 강화를 충분히 올리면 열린다
   { n: '🌪️ 진화: 책 폭풍', d: '책이 커지고 넓게 돌며 2배로 아프다', evo: true, f: p => p.storm = 1, ok: p => p.orbit >= 2 && p.dmg >= 4 && !p.storm },
   { n: '☄️ 진화: 유성우', d: '하늘에서 유성이 계속 떨어진다', evo: true, f: p => p.rain = 1, ok: p => p.aoe >= 1 && p.shots >= 3 && !p.rain },
-  { n: '⚡ 진화: 번개 창', d: '마법탄이 커지고 1.5배로 아프며 모든 적을 꿰뚫는다', evo: true, f: p => { p.lance = 1; p.pierce = 99; }, ok: p => p.pierce >= 1 && p.rate < 0.32 && !p.lance },
+  { n: '⚡ 진화: 번개 창', d: '마법탄 거대화 · 1.5배 · 전부 관통', evo: true, f: p => { p.lance = 1; p.pierce = 99; }, ok: p => p.pierce >= 1 && p.rate < 0.32 && !p.lance },
 ];
 
 // 스테이지: 적 구성이 서로 다른 다섯 무대. rate는 종류별 등장 배수, floor는 잔챙이 떼, hp·dmg·size는 잡몹 배수,
@@ -441,17 +441,19 @@ function pickWord(noRev) {
   // 단계 안에서: 틀린 채 남은 단어 > 복습 때가 된 단어 > 새 단어. 최근 정답률이 낮으면 복습을, 높으면 새 단어를 더 낸다.
   const weak = ws.filter(w => stats[w.en] && !stats[w.en].b), due = ws.filter(isDue), fresh = ws.filter(w => !stats[w.en]);
   const known = ws.filter(w => stats[w.en] && stats[w.en].b > 0 && !isDue(w));
-  const acc = S.recent.length >= 5 ? S.recent.filter(Boolean).length / S.recent.length : 0.8, rev = acc < 0.6 ? 1.3 : acc > 0.9 ? 0.6 : 1, x = Math.random();
-  if (weak.length && x < 0.3 * rev) return rnd(weak);
-  if (fresh.length && Math.random() < 0.4) return rnd(fresh); // 새 단어 몫: 아는 단어 복습만으로 판이 차지 않게
-  if (due.length && x < 0.55 * rev) return due.sort((a, b) => stats[a.en].d - stats[b.en].d)[Math.floor(Math.random() * Math.min(5, due.length))];
-  if (known.length && x > 1 - REVISIT) { // 자주 맞힌 단어일수록 덜 나온다
+  const backlog = TIERS.reduce((n, T) => n + T.words.filter(w => stats[w.en] && !S.asked.has(w.en) && (!stats[w.en].b || isDue(w))).length, 0); // 밀린 복습
+  const mul = noRev ? 1.4 : 1, oldest = () => due.sort((a, b) => stats[a.en].d - stats[b.en].d)[Math.floor(Math.random() * Math.min(5, due.length))];
+  const newOk = () => (S.freshN || 0) < 6 || backlog < 40;
+  if (due.length && Math.random() < 0.5 * mul) return oldest();
+  if (weak.length && Math.random() < 0.4 * mul) return rnd(weak);
+  if (fresh.length && newOk()) { S.freshN = (S.freshN || 0) + 1; return rnd(fresh); }
+  if (known.length && Math.random() < REVISIT) { // 자주 맞힌 단어일수록 덜 나온다
     let tot = 0; const wt = known.map(w => (tot += 1 / (1 + stats[w.en].c * stats[w.en].b)));
     const y = Math.random() * tot; return known[wt.findIndex(v => v >= y)];
   }
-  if (fresh.length) return rnd(fresh);
+  if (due.length) return oldest();
   if (weak.length) return rnd(weak);
-  if (due.length) return rnd(due);
+  if (fresh.length) return rnd(fresh);
   let tot = 0; const wt = ws.map(w => (tot += 1 / (1 + (stats[w.en] ? stats[w.en].c * stats[w.en].b : 0)))); // 다 본 단계: 덜 맞힌 단어 위주
   const y = Math.random() * tot; return ws[wt.findIndex(v => v >= y)];
 }
@@ -503,19 +505,19 @@ const optButtons = (opts, toEn) => `<div class="opts">${opts.map((o, i) => `<but
 // 레벨업 문제: 한 문제를 맞히면 강화를 고른다. 틀리면 강화 없이 넘어가고, 그 단어는 곧 리벤지 찬스로 돌아온다.
 function quiz() {
   S.paused = true;
-  const w = pickWord(), revenge = S.revenge; let limit = (S.qn <= 1 ? 18 : 12) + meta.up.think; // 첫 문제는 여유 있게
+  const w = pickWord(), revenge = S.revenge; let limit = ((S.lvQ = (S.lvQ || 0) + 1) <= 1 ? 18 : 12) + meta.up.think; // 첫 문제는 여유 있게
   const r = Math.random(), canBuild = /^[a-z]{4,11}$/.test(w.en) && (revenge || box(w.en) >= 1 || S.asked.has(w.en)); // 조립은 한 번이라도 본 단어만
   const mode = S.echo === 'build' || S.echo === 'toEn' ? 'toKo' : canBuild && S.qn - (S.lastBuild || -9) > 3 && Math.random() < (revenge ? 0.5 : 0.3) ? 'build' : S.echo ? 'toEn' : canListen() && r < 0.12 && !NO_LISTEN.has(w.en) ? 'listen' : r < 0.6 ? 'toKo' : 'toEn';
   if (mode === 'build') limit += 4 + (w.en.length > 8 ? 3 : 0);
   S.qMode = mode; if (mode === 'build') S.lastBuild = S.qn;
   const opts = mode === 'build' ? [w] : shuffle([w, ...distractors(w)]), tier = TIERS[w.tier];
   const AZ = 'abcdefghijklmnopqrstuvwxyz', LOOK = { b: 'dp', d: 'bt', p: 'bq', q: 'pg', m: 'n', n: 'm', c: 'ks', k: 'c', s: 'cz', z: 's', f: 'v', v: 'fw', w: 'v', g: 'j', j: 'g', l: 'r', r: 'l', a: 'eu', e: 'ai', i: 'ey', o: 'u', u: 'o', y: 'i', t: 'd', h: 'n', x: 's' };
-  const decoy = () => { const near = shuffle([...new Set([...w.en].flatMap(c => [...(LOOK[c] || '')]))].filter(c => !w.en.includes(c))), far = shuffle([...AZ].filter(c => !w.en.includes(c) && !near.includes(c))); return [...near, ...far].slice(0, Math.min(4, Math.max(2, Math.ceil(w.en.length / 2.5)))); }; // 헷갈리기 쉬운 글자부터
+  const decoy = () => { const near = shuffle([...new Set([...w.en].flatMap(c => [...(LOOK[c] || '')]))].filter(c => !w.en.includes(c))), far = shuffle([...AZ].filter(c => !w.en.includes(c) && !near.includes(c))); return [...near, ...far].slice(0, Math.min(4, Math.max(3, Math.ceil(w.en.length / 2.5)))); }; // 헷갈리기 쉬운 글자부터
   const tiles = mode === 'build' ? shuffle([...w.en, ...decoy()]) : [];
   const qText = mode === 'listen' ? '<span id="rp" style="cursor:pointer">🔊<span style="display:block;font-size:.42em;line-height:1.3;font-weight:500">두 번 들려준다 · 누르면 다시</span></span><button id="nh" class="mini" style="display:block;margin:8px auto 0">🔇 안 들려 · 글자로 보기</button>' : mode === 'toKo' ? qEn(w) : qKo(w);
   panel(`<div class="panel${revenge ? ' revp' : ''}">${revenge ? '<div class="revb">🔁 리벤지 찬스 · 보상 2배</div>' : ''}<div class="tag">LEVEL ${S.level}! 맞히면 강화 선택</div>
     <div class="tier" style="color:${tier.color};border-color:${tier.color}">${tier.name}${S.combo >= 2 ? ` · 🔥 ${S.combo}콤보` : ''}</div>
-    <div class="q">${mode === 'build' ? `${w.ko}<span style="display:block;font-size:.42em;line-height:1.3;font-weight:500">철자 순서대로 탭! <b id="sl">❤️❤️</b></span>` : qText}</div>${mode === 'build' ? `<div class="slots">${[...w.en].map(() => '<i></i>').join('')}</div><div class="tiles">${tiles.map(c => `<button>${c}</button>`).join('')}</div>` : optButtons(opts, mode === 'toEn')}
+    <div class="q">${mode === 'build' ? `${w.ko}<span style="display:block;font-size:.42em;line-height:1.3;font-weight:500">글자 순서대로 탭! <b id="sl">❤️❤️</b></span>` : qText}</div>${mode === 'build' ? `<div class="slots">${[...w.en].map(() => '<i></i>').join('')}</div><div class="tiles">${tiles.map(c => `<button>${c}</button>`).join('')}</div>` : optButtons(opts, mode === 'toEn')}
     <div class="bar"><i id="tb"></i></div><div id="fb"></div></div>`, true);
   // 듣기 문제인데 소리가 안 나오면(말하기 실패, 또는 플레이어가 '안 들려'를 누름) 단어를 글자로 보여 준다
   const reveal = () => { const q = ui.querySelector('.q'); if (q && document.getElementById('rp')) q.textContent = w.en; };
@@ -583,7 +585,7 @@ function spellRush() {
       const go = () => { if (go.done || !S || S.over) return; go.done = true; finish(); }, t1 = performance.now();
       const b = document.getElementById('rgo'); if (b) b.onclick = () => { if (performance.now() - t1 > 500) go(); }; else setTimeout(go, 1100);
       onKey = k => { if ((k === ' ' || k === 'Enter') && performance.now() - t1 > 500) go(); };
-      setTimeout(go, 15000);
+      setTimeout(() => { if (!document.hidden) go(); }, 15000);
     }
   };
   const next = () => {
@@ -595,6 +597,7 @@ function spellRush() {
     const btns = [...ui.querySelectorAll('.opts button')];
     choose = i => {
       if (lock || (i >= 0 && qnow() - tq < 300)) return;
+      if (i < 0 && qnow() - tq < 1500) return stop('타임 오버!'); // 막 뜬 단어는 틀린 것으로 치지 않는다
       lock = true;
       const ok = opts[i] === w;
       applyAnswer(w, ok, ok && qnow() - tq < 2500);
@@ -619,7 +622,7 @@ function spellRush() {
 function grit() { S.xp += Math.round(S.need * 0.4); return null; } // 틀렸는데 강화를 주던 것은 없앴다. 틀린 단어는 곧 리벤지 찬스로 돌아오니 거기서 두 배로 되찾는다.
 // 강화 적용. 5단계째는 최종 진화: 그 강화의 fin이 한 번 더 붙는다. 돌려주는 값의 final로 연출이 갈린다.
 const isFinal = u => !u.evo && !u.spare && (S.ups[u.n] || 0) + 1 === MAX_UP;
-function applyUp(u) { const fin = isFinal(u); u.f(S.p); if (fin && u.fin) u.fin(S.p); S.ups[u.n] = (S.ups[u.n] || 0) + 1; return fin ? { ...u, final: true } : u; }
+function applyUp(u) { const fin = isFinal(u); u.f(S.p); if (fin && u.fin) u.fin(S.p); S.ups[u.n] = (S.ups[u.n] || 0) + 1; return fin ? { ...u, final: true, n: u.fn || u.n } : u; }
 // 진화(조건을 채운 강화)는 고를 수 있게 되는 즉시 첫 칸에 나온다
 function upgradeChoices(n = 3) { const ok = UPGRADES.filter(u => (u.evo || (S.ups[u.n] || 0) < MAX_UP) && (!u.ok || u.ok(S.p))); const first = !Object.keys(S.ups).length, wp = u => first && ['orbit', 'frost', 'drone', 'boom'].includes(u.k); return [...ok.filter(u => u.evo), ...shuffle(ok.filter(wp)), ...shuffle(ok.filter(u => !u.evo && !wp(u))), ...SPARE].slice(0, n); }
 const EVO_MAT = { orbit: 'storm', dmg: 'storm', aoe: 'rain', shots: 'rain', pierce: 'lance', rate: 'lance' }; // 어떤 강화가 어떤 진화의 재료인지
@@ -627,7 +630,7 @@ const EVO_NAME = { storm: '책 폭풍', rain: '유성우', lance: '번개 창' }
 function showUpgrades(bonus, avoid) {
   const n = 3 + meta.up.pick4, all = upgradeChoices(14), fresh = all.filter(u => u.evo || !avoid || !avoid.includes(u.n)), picks = (fresh.length >= n ? fresh : all).slice(0, n); // 다시 뽑으면 방금 본 것은 빼고 준다
   panel(`<div class="panel"><div class="tag">강화를 골라라</div>
-    <div class="opts col" style="margin-top:12px">${picks.map((u, i) => `<button class="${u.evo || isFinal(u) ? 'gold evo' : ''}"><b>${i + 1}</b>${u.n}${u.evo || u.spare ? '' : ` <i class="ulv">${isFinal(u) ? '최종 진화' : 'Lv.' + ((S.ups[u.n] || 0) + 1)}</i>`} <small>${isFinal(u) ? u.fd : u.d}${EVO_MAT[u.k] && !S.p[EVO_MAT[u.k]] ? ' · 🔗 ' + EVO_NAME[EVO_MAT[u.k]] + ' 재료' : ''}</small></button>`).join('')}</div>${S.rerolls > 0 && picks.some(u => !u.spare) ? `<button id="rr" class="wide" style="margin-top:10px">🎲 다시 뽑기 (${S.rerolls})</button>` : ''}</div>`, true);
+    <div class="opts col" style="margin-top:12px">${picks.map((u, i) => `<button class="${u.evo || isFinal(u) ? 'gold evo' : ''}"><b>${i + 1}</b>${isFinal(u) && u.fn ? u.fn : u.n}${u.evo || u.spare ? '' : ` <i class="ulv">${isFinal(u) ? '최종 진화' : 'Lv.' + ((S.ups[u.n] || 0) + 1)}</i>`} <small>${isFinal(u) ? u.fd : u.d}${EVO_MAT[u.k] && !S.p[EVO_MAT[u.k]] ? ' · 🔗 ' + EVO_NAME[EVO_MAT[u.k]] + ' 재료' : ''}</small></button>`).join('')}</div>${S.rerolls > 0 && picks.some(u => !u.spare) ? `<button id="rr" class="wide" style="margin-top:10px">🎲 다시 뽑기 (${S.rerolls})</button>` : ''}</div>`, true);
   const t0 = performance.now();
   const take = i => { if (!picks[i] || performance.now() - t0 < 400) return; const got = applyUp(picks[i]); if (bonus) { const u = rnd(upgradeChoices()); applyUp(u); S.texts.push({ hud: true, y: H * 0.36, t: 2, s: '🔁 리벤지 성공! ' + u.n, c: '#ffd75e', big: true }); } resume(); burst(); powerUp(got); };
   [...ui.querySelectorAll('.opts button')].forEach((b, i) => b.onclick = () => take(i));
@@ -726,7 +729,7 @@ function powerUp(u) {
     else if (u.k === 'frost') { S.freeze = Math.max(S.freeze, 1.5); S.fx.push({ x: p.x, y: p.y, ring: 260, t: 0.5, c }); }               // 주변이 잠깐 얼어붙는다
     else if (u.k === 'drone') { S.drone = S.drone || { x: p.x, y: p.y - 44 }; for (let i = 0; i < 5; i++) launchRocket(null, -1.57 + (i - 2) * 0.6); } // 로켓 다섯 발
     else if (u.k === 'boom') for (let i = 0; i < 4; i++) throwBoom(a0 + i * 1.571);                         // 네 방향으로 던진다
-    else if (u.k === 'hp') S.texts.push({ x: p.x, y: p.y - 40, t: 1, s: '+20 ♥', c: '#58e08f' });
+    else if (u.k === 'hp') S.texts.push({ x: p.x, y: p.y - 40, t: 1, s: '+' + (u.spare ? 40 : 20) + ' ♥', c: '#58e08f' });
   }
 }
 // 레벨업 충격파: 주변 적을 밀어내 숨 돌릴 틈을 준다
@@ -740,7 +743,7 @@ function togglePause() {
   document.getElementById('pm').onclick = toggleMute;
   document.getElementById('pl').onclick = e => { setListenOff(!listenOff); e.currentTarget.textContent = '듣기 문제 ' + (listenOff ? '켜기' : '끄기'); };
   const pq = document.getElementById('pq'); let sure = 0;
-  pq.onclick = () => { if (sure) return end(false, true); sure = 1; pq.textContent = '정말 그만둘까? 한 번 더'; pq.style.background = '#7a2230'; };
+  pq.onclick = () => { if (sure) return end(false, true); sure = 1; pq.textContent = '진짜 나가? 한 번 더 누르면 끝'; pq.style.background = '#7a2230'; };
   onKey = k => { if (k === 'Escape' || k.toLowerCase() === 'p') togglePause(); };
 }
 
@@ -784,7 +787,7 @@ function title() {
   panel(`<div class="panel"><h1 class="logo">WORD SURVIVOR</h1><p>끝없는 도서관, 몰려오는 괴물. 보스 셋을 쓰러뜨려라.</p>${hook}
     <button id="play" class="wide gold" style="font-size:1.5em;padding:16px 10px;margin-top:8px">▶ PLAY<small style="display:block;font-size:.5em;font-weight:500">${COURSES[pc].name} · STAGE ${ps + 1} ${STAGES[ps].name}</small></button>
     <div class="opts col" style="margin-top:10px">${COURSES.map((c, i) => `<button><b>${i + 1}</b>${c.name}<small>${COURSE_TAG[i]}${best(i)}</small></button>`).join('')}${DAYS ? '<button id="dayb"><b>D</b>DAY<small>하루치 단어만 골라서</small></button>' : ''}</div>
-    <div class="row"><button id="tb1">📖 도감<small>${seen ? `${seen}/${all} 발견` : '단어 수집'}</small></button><button id="tb2">🔁 리벤지<small>${owe ? owe + '개 대기' : '되갚기'}</small></button><button id="tb3" class="gold">💰 상점${canBuy ? ' <i class="dot">!</i>' : ''}<small>${meta.gold ? num(meta.gold) + ' 골드' : '영구 강화'}</small></button></div>
+    <div class="row"><button id="tb1">📖 도감<small>${seen ? `${seen}/${all} 발견` : '단어 수집'}</small></button><button id="tb2">🔁 리벤지<small>${owe ? owe + '개 대기' : '깨끗함'}</small></button><button id="tb3" class="gold">💰 상점${canBuy ? ' <i class="dot">!</i>' : ''}<small>${meta.gold ? num(meta.gold) + ' 골드' : '영구 강화'}</small></button></div>
     <div class="row"><button id="ach" class="mini">🏅 칭호 ${got}/${ACH.length}</button><button id="snd" class="mini">${muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'}</button><button id="lis" class="mini">🎧 듣기 ${listenOff ? '꺼짐' : '켜짐'}</button></div>
     <p class="copy">© 2026 Gamjas${m ? ` · 정복한 단어 ${m}개` : ''}</p></div>`);
   document.getElementById('play').onclick = () => newGame(pc, null, null, ps);
@@ -832,10 +835,10 @@ function wordbook(ti) {
   const row = w => { const s = stats[w.en]; if (!s) return ''; return `<div class="${isMastered(w) ? 'm' : s && s.w > s.c ? 'x' : s ? '' : 'u'}" data-en="${w.en}"><b>${isMastered(w) ? '★ ' : s && s.w > s.c ? '✗ ' : ''}${w.en}</b> ${s ? koFull(w) : '???'}${s ? ` <i>${note ? '놓침 ' + s.w : s.c + '/' + (s.c + s.w)}</i>` : ''}</div>`; };
   const seen = words.filter(w => stats[w.en]).length, won = words.filter(isMastered).length;
   panel(`<div class="panel wide"><div class="tabs">${TIERS.map((x, i) => `<button class="${i === ti ? 'on' : ''}" style="color:${x.color}">${x.name}</button>`).join('')}<button class="${note ? 'on' : ''}" style="color:#ff9aa5">리벤지</button><button>닫기</button></div>
-    ${note ? npcBox('rev', words.length ? rnd(NPC_SAY.rev) : '갚을 빚이 없군. 깨끗해서 좋다.') : npcBox('lib', seen ? rnd(NPC_SAY.lib) : '아직 빈 책장이에요. 만난 단어가 여기 꽂혀요.')}
+    ${note ? npcBox('rev', words.length ? rnd(NPC_SAY.rev) : '리벤지할 놈이 없군. 깔끔하네.') : npcBox('lib', seen ? rnd(NPC_SAY.lib) : '아직 빈 책장이에요. 만난 단어가 여기 꽂혀요.')}
     ${note ? '' : `<div class="prog"><i style="width:${seen / words.length * 100}%"></i><i class="w" style="width:${won / words.length * 100}%"></i><span>발견 ${seen} · 정복 ${won} / ${words.length}</span></div>`}
     <div class="book">${words.length ? words.map(row).join('') : ''}</div>
-    <p>${note ? `빚 ${words.length}개 · 두 번 이기면 삭제` : `초록: 정복 · 빨강: 천적 · 아직 못 만난 단어 ${words.length - seen}개`} · 탭하면 소리</p>
+    <p>${note ? `리벤지 ${words.length}개 · 두 번 이기면 끝` : `★ 정복 · ✗ 자꾸 놓침 · 못 만난 놈 ${words.length - seen}`} · 탭하면 소리</p>
     ${note ? (words.length >= 4 ? '<button id="rev" class="wide">이 단어들로 리벤지 매치</button>' : `<button class="wide" disabled>리벤지 매치는 4개부터 (지금 ${words.length}개)</button>`) : ''}
     <button id="bk" class="wide">닫기</button></div>`);
   document.getElementById('bk').onclick = title;
@@ -856,8 +859,8 @@ const NPC_SAY = {
     lock: ['거긴 아직 못 들어가. 더 센 놈이 돼서 와.', '위층? 스테이지부터 깨고 와. 크크.'],
     max: ['다 샀네? 크크… 다른 층도 보고 가.'],
   },
-  lib: ['★ 붙은 건 이제 완전히 네 거예요.', '단어를 누르면 소리로 들려드릴게요.', '아직 못 만난 녀석도 많아요. 곧 마주쳐요.', '빨간 단어는 자주 놓친 단어예요. 리벤지에서 갚아 주세요.', '오늘도 책장이 조금 더 찼네요.'],
-  rev: ['놓친 건 부끄러운 게 아니다. 안 갚는 게 부끄러운 거지.', '두 번 이겨야 끝이다. 한 번은 운일 수도 있거든.', '같은 놈한테 두 번 지지 마라.', '아는 것만으로는 부족하다고, 노란 옷 입은 양반이 그러더군.'],
+  lib: ['★ 붙은 건 이제 완전히 손에 넣은 거예요.', '톡 누르면 소리 나요. 몰래 따라 해 봐요.', '아직 못 만난 녀석도 많아요. 곧 마주쳐요.', '빨간 녀석들, 자꾸 도망가죠? 리벤지에서 잡아 와요.', '오늘도 책장이 조금 더 찼네요.'],
+  rev: ['도망간 놈은 끝까지 쫓는다. 그게 리벤지다.', '두 번 이겨야 끝. 한 번은 찍은 걸 수도 있잖아?', '같은 놈한테 두 번 지지 마라.', '아는 것만으로는 부족하다고, 노란 옷 입은 양반이 그러더군.'],
 };
 const npcBox = (k, line) => `<div class="npc"><img src="assets/sprites/npc_${k}.png" alt=""><p>${line}</p></div>`;
 function shop(fl = shop.fl || 0, say) {
@@ -867,12 +870,12 @@ function shop(fl = shop.fl || 0, say) {
   const G = NPC_SAY.goblin, line = say || rnd(!open ? G.lock : items.every(it => (meta.up[it.k] || 0) >= it.c.length) ? G.max : !canBuyAny() ? G.poor : G.hi);
   panel(`<div class="panel"><h1>💰 상점</h1>${npcBox('goblin', line)}
     <p>💰 ${num(meta.gold)} 골드 · 회원 <b style="color:#ffd75e">${rank[1]}</b>${rank[2] ? ' ' + rank[2] * 100 + '% 할인' : ''}${next ? ` · <span style="white-space:nowrap">${num(next[0] - (meta.spent || 0))} 골드 더 쓰면 ${next[1]}</span>` : ''}</p>
-    <p class="goal">오늘의 세일 · ${sale.n} 30% 할인 (${FLOORS[sale.f].n})</p>
+    ${sale ? `<p class="goal">오늘의 세일 · ${sale.n} 30% 할인 (${FLOORS[sale.f].n})</p>` : '<p class="goal">전부 사 버렸군. 더 팔 게 없어… 크크.</p>'}
     <div class="tabs">${FLOORS.map((f, i) => `<button class="${i === fl ? 'on' : ''}">${f.need > cl ? '🔒' : ''}${f.n}</button>`).join('')}</div>
     ${open ? `<div class="opts col">${items.map(it => { const lv = meta.up[it.k] || 0, mx = it.c.length, max = lv >= mx, cost = shopPrice(it), on = it.eq && meta.eq === it.eq, off = cost < it.c[Math.min(lv, mx - 1)];
       const right = it.eq && max ? (on ? '착용 중 · 누르면 벗는다' : '보유 · 누르면 착용') : max ? 'MAX' : meta.gold < cost ? `${cost} 골드 (${cost - meta.gold} 부족)` : cost + ' 골드' + (off ? ' ↓' : '');
       return `<button class="${on ? 'gold' : ''}" ${(max && !it.eq) || (!max && meta.gold < cost) ? 'disabled' : ''}>${it.n}${mx > 1 ? ` <span class="pips">${'●'.repeat(lv)}${'○'.repeat(mx - lv)}</span>` : ''}<small>${it.d} · ${right}</small></button>`; }).join('')}</div>`
-      : `<p style="padding:26px 0">🔒 STAGE ${F0.need} 클리어 시 열리는 층</p>`}
+      : `<p style="padding:26px 0">🔒 STAGE ${F0.need} 깨면 열림</p>`}
     <button id="shx" class="wide" style="margin-top:10px">닫기</button></div>`);
   [...ui.querySelectorAll('.tabs button')].forEach((b, i) => b.onclick = () => shop(i));
   const t0 = performance.now();
@@ -959,7 +962,7 @@ function end(win, quit) {
   // 다음 목표 한 줄: 등급까지 남은 점수, 다음 난이도, 살 수 있는 강화 가운데 가장 가까운 것
   const gi = GRADES.findIndex(q => q[1] === gr[1]), nextG = gi > 0 ? GRADES[gi - 1] : null, canBuy = canBuyAny();
   const gap = nextG ? gradeCut(nextG, S.ci) - score : 0;
-  const goal = S.only ? '' : nextG && gap > 0 ? `${nextG[1]}등급까지 <b>${num(gap)}점</b>${!win && nextG[1] === 'S' ? ' · 최종 보스를 잡아야 S' : ''}` : nextG ? `점수는 충분하다 · <b>최종 보스를 잡으면 S</b>` : S.ci < 2 && !meta.hi[S.ci + 1] ? `다음은 <b>${COURSES[S.ci + 1].name}</b> · 단어 점수 ×${COURSE_MULT[S.ci + 1]}` : !win ? '' : '최고 기록을 갈아 치워 봐';
+  const goal = S.only ? '' : nextG && gap > 0 ? `${nextG[1]}등급까지 <b>${num(gap)}점</b>${!win && nextG[1] === 'S' ? ' · 최종 보스를 잡아야 S' : ''}` : nextG ? `점수는 충분하다 · <b>최종 보스를 잡으면 S</b>` : S.ci < 2 && !meta.hi[S.ci + 1] ? `다음은 <b>${COURSES[S.ci + 1].name}</b> · 단어 점수 ×${COURSE_MULT[S.ci + 1]}` : !win ? '' : '최고 기록 갈아치워 봐';
   const tiers = TIERS.map((t, i) => { const s = S.tierStat[i]; return s.r + s.w ? `<span style="color:${t.color};white-space:nowrap">${t.name} ${s.r}/${s.r + s.w}</span>` : ''; }).filter(Boolean).join(' · ');
   panel(`<div class="panel"><h1>${win ? '🎉 CLEAR!' : quit ? '🚪 여기까지!' : '💀 GAME OVER'}</h1>
     <div class="score"><span class="grade" style="color:${gr[2]};border-color:${gr[2]}">${gr[1]}</span><div><b>${num(score)}</b><small>${S.only ? S.course.name : (isNew ? '🏆 신기록!' : '최고 ' + num(meta.hi[S.ci] || score)) + ' · ' + S.course.name}</small></div></div>
@@ -1023,7 +1026,7 @@ function director(dt) {
   }
   if (S.rings.length && t >= S.rings[0] && !S.boss && !S.warn && !(S.calm > 0)) {
     const late = S.rings.length <= 2; S.rings.shift(); spawnRing(late ? ENEMIES.bat : ENEMIES.slime, 26, hpMul() * (late ? 1.5 : 1)); sfx('warn');
-    S.texts.push({ hud: true, y: H * 0.3, t: 2.2, s: '⚠ 포위당했다! 뚫고 나가자', c: '#ff7b8a', big: true });
+    S.texts.push({ hud: true, y: H * 0.3, t: 2.2, s: '⚠ 포위다! 뚫어!', c: '#ff7b8a', big: true });
   }
   if (S.sifuAt && t >= S.sifuAt && !S.bot && !S.boss && !S.warn && !(S.calm > 0) && t >= (S.bossFree || 0)) {
     S.sifuAt = 0; S.warn = { b: SIFU, t: 5.5 }; sfx('warn'); sifuSay(0);
@@ -1055,7 +1058,7 @@ function sifuDone(e, won) {
   puff(e, 30); S.fx.push({ x: e.x, y: e.y, ring: 220, t: 0.6, c: '#ffd400' }); sifuSay(1);
   S.texts = S.texts.filter(x => !x.up);
   S.texts.push({ hud: true, up: true, y: H * 0.3 - 44, t: 4, s: SIFU_Q[2], c: '#ffd400', big: false }, { hud: true, up: true, y: H * 0.3 - 18, t: 4, s: SIFU_Q[3], c: '#fff' });
-  if (won) { S.sifuWin = true; S.score += 2000; p.nun = 1; S.ups['🥢 쌍절곤'] = 1; S.shake = 0.5; S.stop = 0.25; S.texts.push({ hud: true, up: true, pop: true, y: H * 0.3 + 20, t: 4, t0: 4, s: '🥢 사부님이 쌍절곤을 주신다!', c: '#ffd75e', big: true }); S.upFx = { t: 1.6, t0: 1.6, c: '#ffd400', evo: true }; }
+  if (won) { S.sifuWin = true; S.score += 2000; p.nun = 1; S.ups['🥢 쌍절곤'] = 1; S.shake = 0.5; S.stop = 0.25; S.texts.push({ hud: true, up: true, pop: true, y: H * 0.3 + 20, t: 4, t0: 4, s: '🥢 사부님의 쌍절곤 획득!', c: '#ffd75e', big: true }); S.upFx = { t: 1.6, t0: 1.6, c: '#ffd400', evo: true }; }
   else { const u = applyUp(rnd(upgradeChoices(9))); S.texts.push({ hud: true, up: true, pop: true, y: H * 0.3 + 20, t: 4, t0: 4, s: '잘 버텼다 · ' + u.n, c: '#ffd75e', big: true }); S.upFx = { t: 1, t0: 1, c: u.c || '#ffd75e' }; }
   for (const m of S.gems) m.pull = true; music('battle');
 }
@@ -1582,12 +1585,12 @@ function draw(now) {
   g.fillStyle = 'rgba(255,255,255,.14)'; g.beginPath(); g.arc(W - 36, 36, 24, 0, 7); g.fill();
   g.fillStyle = '#eef2ff'; g.fillRect(W - 44, 26, 6, 20); g.fillRect(W - 34, 26, 6, 20);
   g.font = F(19); g.textAlign = 'left'; g.fillStyle = '#ffd75e'; g.fillText(`Lv.${S.level}`, 10, 54); g.fillStyle = '#fff'; g.fillText(`★ ${num(S.score)}`, 78, 54);
-  g.textAlign = 'right'; g.fillStyle = '#dfe6ff'; g.fillText(`${S.combo >= 2 ? '🔥' + S.combo + '콤보  ' : ''}정답 ${S.right}/${S.right + S.wrong}${W > 700 ? '  처치 ' + S.kills : ''}${muted ? ' 🔇' : ''}`, W - 70, 54); // 오른쪽 끝은 일시정지 버튼 자리
+  g.textAlign = 'right'; g.fillStyle = '#dfe6ff'; g.fillText(`${S.combo >= 2 ? '🔥' + S.combo + '콤보  ' : ''}명중 ${S.right}/${S.right + S.wrong}${W > 700 ? '  처치 ' + S.kills : ''}${muted ? ' 🔇' : ''}`, W - 70, 54); // 오른쪽 끝은 일시정지 버튼 자리
   { // 경험치 바. 다 찼는데 레벨업이 잠깐 미뤄지는 동안은 금색으로 바뀌고 남은 초를 보여 준다
     const full = S.xp >= S.need, wait = full && S.lvCd > 0 && !S.boss && !S.warn;
     g.fillStyle = '#1c2748'; g.fillRect(0, 72, W, 8); g.fillStyle = full ? (!S.boss && Math.floor(now / 200) % 2 ? '#ffe9a6' : '#ffd75e') : '#5ee0ff'; g.fillRect(0, 72, W * Math.min(1, S.xp / S.need), 8);
     if (wait) { g.textAlign = 'center'; label('LEVEL UP ' + Math.ceil(S.lvCd), W / 2, 92, '#ffd75e', F(16)); }
-    else if (full && (S.boss || S.warn)) { g.textAlign = 'center'; label('LEVEL UP · 보스 잡고 나서', W / 2, S.boss ? 140 : 92, '#ffd75e', F(15)); }
+    else if (full && (S.boss || S.warn)) { g.textAlign = 'center'; label('LEVEL UP 대기 · 보스부터!', W / 2, S.boss ? 140 : 92, '#ffd75e', F(15)); }
   }
   g.textAlign = 'center';
   if (S.boss) { // 보스 체력
