@@ -37,3 +37,12 @@ bull·owl·imp·chest와 효과음의 정확한 프롬프트 문구는 기록해
 | sprites/dragon.png | generate_image 640² | ink dragon boss, coiled serpent dragon of magenta and violet ink, glowing yellow eyes, golden horns, dripping ink | 63 | pixelize 96, remove_bg |
 
 프롬프트 틀은 `docs/art-direction.md`의 스프라이트 프롬프트(`dpxl style, pixel art monster sprite of …, full body, front view, chunky readable silhouette, plain light background <lora:dpxl:1.0>`).
+
+## 드롭 아이템 (64×64)
+
+| 파일 | 도구 | 프롬프트 요지 | seed | 후처리 |
+|---|---|---|---|---|
+| sprites/it_bomb.png | generate_image 640² (dpxl 1.0) | round black bomb with a lit sparkling fuse, item icon | 71 | pixelize 64 + remove_bg |
+| sprites/it_magnet.png | 〃 | red and silver horseshoe magnet with blue sparks | 72 | 〃 |
+| sprites/it_heart.png | 〃 | red heart potion in a round glass bottle with a cork | 73 | 〃 |
+| sprites/it_clock.png | 〃 | golden hourglass with glowing cyan sand | 74 | 〃 |

@@ -88,7 +88,7 @@ function loadDays() {
   });
 }
 const loading = Promise.all([
-  ...['hero', 'slime', 'bat', 'imp', 'golem', 'bull', 'owl', 'boss', 'worm', 'knight', 'dragon', 'chest'].map(k => loadImg(k, `assets/sprites/${k}.png`)),
+  ...['hero', 'slime', 'bat', 'imp', 'golem', 'bull', 'owl', 'boss', 'worm', 'knight', 'dragon', 'chest', 'it_bomb', 'it_magnet', 'it_heart', 'it_clock'].map(k => loadImg(k, `assets/sprites/${k}.png`)),
   loadImg('ground', 'assets/backgrounds/ws_ground.webp'), loadImg('title', 'assets/backgrounds/ws_title.webp'),
   loadDays(),
 ]);
@@ -297,10 +297,10 @@ cv.addEventListener('pointerup', endTouch); cv.addEventListener('pointercancel',
 
 // ---------- 판 진행표 ----------
 const ENEMIES = {
-  slime: { k: 'slime', r: 15, hp: 2, speed: 72, dmg: 8, size: 50, c: '#ff3fd0' },
-  bat: { k: 'bat', r: 13, hp: 2, speed: 128, dmg: 9, size: 58, c: '#8a4fd8' },
+  slime: { k: 'slime', r: 15, hp: 2, speed: 80, dmg: 8, size: 50, c: '#ff3fd0' },
+  bat: { k: 'bat', r: 13, hp: 2, speed: 138, dmg: 9, size: 58, c: '#8a4fd8' },
   imp: { k: 'imp', r: 14, hp: 5, speed: 72, dmg: 5, size: 54, c: '#ff8a1e', ranged: true },   // 거리를 두고 잉크를 쏜다
-  golem: { k: 'golem', r: 24, hp: 20, speed: 46, dmg: 17, size: 84, c: '#b0603a' },
+  golem: { k: 'golem', r: 24, hp: 20, speed: 52, dmg: 17, size: 84, c: '#b0603a' },
 };
 // 스폰 줄: from~to 초 동안 분당 a마리에서 b마리로 늘어난다. n은 한 번에 나오는 무리 크기.
 const SPAWN = [
@@ -346,7 +346,7 @@ function newGame(ci, only, day) { // only: 이 단어들만 낸다(리벤지 매
     charge: 0, chargeNeed: 30, newMastered: 0, chestsOpened: 0, ups: {}, revLog: [], bossKills: 0, score: 0, bossLog: [], missedAll: [],
     spawnAcc: SPAWN.map(() => 0), rings: RINGS.slice(), bosses: day ? [] : pickBosses(), finalK: 'boss', warn: null, boss: null, arena: null,
     p: { x: 0, y: 0, r: 14, hp: 100 + meta.up.hp * 10, maxHp: 100 + meta.up.hp * 10, speed: 195, dmg: 2 * (1 + meta.up.atk * 0.1), rate: 0.42, shots: 1, pierce: 0, magnet: 125, inv: 0, orbit: 0, aoe: 0, face: 1, walk: 0 },
-    enemies: [], bullets: [], eb: [], zones: [], gems: [], chests: [], texts: [], fx: [],
+    enemies: [], bullets: [], eb: [], zones: [], gems: [], chests: [], items: [], itemT: 12, freeze: 0, texts: [], fx: [],
   };
   panel(''); onKey = null; touch.id = null; music('battle');
 }
@@ -539,6 +539,27 @@ function showUpgrades(bonus) {
   onKey = k => { if (k >= '1' && k <= '3') take(+k - 1); };
 }
 function resume() { clearInterval(quizTimer); panel(''); onKey = null; S.paused = false; touch.dx = touch.cx - touch.ox; touch.dy = touch.cy - touch.oy; S.p.inv = Math.max(S.p.inv, 1.5); }
+// 드롭 아이템: 적이 가끔 떨어뜨린다. 닿으면 바로 터진다.
+const ITEMS = {
+  bomb: { c: '#ff9a3c', s: '💣 대폭발!' }, magnet: { c: '#5ee0ff', s: '🧲 보석 싹쓸이!' }, heart: { c: '#ff7b8a', s: '+30 ♥' }, clock: { c: '#a8f0ff', s: '⏳ 시간 정지!' },
+};
+function dropItem(e) {
+  const p = S.p, pool = ['bomb', 'bomb', 'magnet', 'magnet', 'clock', 'heart', ...(p.hp < p.maxHp * 0.5 ? ['heart', 'heart', 'heart'] : [])]; // 체력이 낮으면 물약이 잘 나온다
+  S.items.push({ k: rnd(pool), x: e.x, y: e.y, t: 18 }); S.itemT = S.time + 9;
+}
+function useItem(it) {
+  const p = S.p, d = ITEMS[it.k];
+  S.texts.push({ hud: true, up: true, pop: true, y: H * 0.3, t: 1.4, t0: 1.4, s: d.s, c: d.c, big: true });
+  S.fx.push({ x: p.x, y: p.y, ring: 150, t: 0.4, c: d.c }); puff({ x: it.x, y: it.y, c: d.c }, 14);
+  if (it.k === 'bomb') { // 화면 안의 적을 전부 날린다. 보스는 크게 한 방.
+    const R = Math.hypot(W, H) * 0.6;
+    for (const e of S.enemies) if (Math.hypot(e.x - p.x, e.y - p.y) < R) { if (!e.boss) e.kb = 300; hit(e, e.boss ? p.dmg * 6 : p.dmg * 12 + 20); }
+    S.fx.push({ x: p.x, y: p.y, ring: R, t: 0.6, c: '#ffd75e' }, { x: p.x, y: p.y, ring: R * 0.6, t: 0.45, c: '#fff' }, { x: p.x, y: p.y, flash: R * 0.7, t: 0.14 });
+    S.shake = Math.max(S.shake, 0.45); S.stop = 0.12; S.eb.length = 0; sfx('nova');
+  } else if (it.k === 'magnet') { for (const m of S.gems) m.pull = true; sfx('chest'); }
+  else if (it.k === 'heart') { p.hp = Math.min(p.maxHp, p.hp + 30); sfx('chest'); }
+  else { S.freeze = 4; if (S.boss) S.boss.stun = Math.max(S.boss.stun || 0, 1.5); sfx('chest'); }
+}
 // 강화를 얻는 순간: 강화 색의 빛기둥·고리·파편, 이름이 튀어나오고, 그 강화가 뭔지 한 번 보여 준다. 진화는 화면이 멈칫하고 주변을 쓸어버린다.
 function powerUp(u) {
   const p = S.p, c = u.evo ? '#ffd75e' : u.c || '#ffd75e', T = u.evo ? 1.6 : 1;
@@ -774,13 +795,13 @@ function spawnAt(t, x, y, mul = 1, elite) {
   const hp = Math.ceil(t.hp * mul * (elite ? 5 : 1));
   const e = { ...t, x, y, hp, maxHp: hp, flash: 0, kb: 0, oc: 0, ph: Math.random() * 6, cd: 1 + Math.random() * 2, elite, t: 0, stun: 0 };
   if (elite) { e.size *= 1.35; e.r *= 1.3; e.dmg *= 1.3; }
-  if (!t.at) e.dmg *= 1 + S.time / 230; // 잡몹은 뒤로 갈수록 아프다(보스는 제외)
+  if (!t.at) e.dmg *= 1.2 + S.time / 190; // 잡몹은 뒤로 갈수록 아프다(보스는 제외)
   S.enemies.push(e); return e;
 }
 // 화면 테두리를 따라 한 바퀴: 어느 방향이든 화면 바로 바깥에서 나타난다
 function edgeDist(a, pad) { return Math.min((W / 2 + pad) / Math.abs(Math.cos(a) || 1e-6), (H / 2 + pad) / Math.abs(Math.sin(a) || 1e-6)); }
 function spawnRing(t, n, mul) { for (let i = 0; i < n; i++) { const a = i / n * 6.283, d = edgeDist(a, 40); spawnAt(t, S.p.x + Math.cos(a) * d, S.p.y + Math.sin(a) * d, mul); } }
-const hpMul = () => 1 + S.time / 60 * 0.45 + (S.time / 180) ** 2 * 0.7 + Math.max(0, S.time - 220) / 60 * 0.6; // 뒤로 갈수록 가파르게: 길어진 판에서 빌드가 적을 앞지르지 않게
+const hpMul = () => 1 + S.time / 60 * 0.55 + (S.time / 180) ** 2 * 0.9 + Math.max(0, S.time - 220) / 60 * 0.7; // 뒤로 갈수록 가파르게: 길어진 판에서 빌드가 적을 앞지르지 않게
 function director(dt) {
   const t = S.day ? Math.min(S.time, GOAL - 20) : S.time, p = S.p; // Day 판은 시간이 아니라 단어로 끝나므로, 오래 걸려도 적 구성이 끊기지 않게 한다
   // 긴장-이완 파도(50초 주기). 보스전 중에는 잡몹을 줄인다.
@@ -822,7 +843,7 @@ function director(dt) {
       S.enemies = [];
       const dps = p.dmg * p.shots / p.rate * (p.lance ? 1.5 : 1) + p.orbit * 3 * (p.storm ? 2.5 : 1) + (p.rain ? p.dmg * 2 : 0), tough = clamp(dps * (b.final ? 30 : 18) / b.hp, 1, b.final ? 3.6 : 2.6); // 센 빌드에는 더 단단하게: 몇 초 만에 녹지 않도록
       const a = Math.random() * 6.283, e = spawnAt(b, p.x + Math.cos(a) * 280, p.y + Math.sin(a) * 280, tough);
-      e.boss = true; e.cd = 2.5; e.cd2 = 5; e.state = 'chase';
+      e.boss = true; e.cd = 2.5; e.cd2 = 5; e.state = 'chase'; e.hp = e.maxHp = Math.round(e.hp * 1.25); e.dmg = Math.round(e.dmg * 1.15); // 보스 체력 +25%, 피해 +15%
       S.boss = e; S.arena = { x: p.x, y: p.y, r: H > W ? W / 2 - 8 : H / 2 - 46 }; S.bossT0 = S.time; S.shake = 0.3; sfx('boss');
     }
   }
@@ -836,6 +857,7 @@ function hit(e, dmg) {
   if (e.hp > 0) return;
   S.kills++; S.score += e.boss ? (e.final ? 3000 : 1500) : e.elite ? 10 : e.fodder ? 1 : 2; S.charge = Math.min(S.chargeNeed, S.charge + (e.elite ? 3 : e.fodder ? 0.3 : 1));
   sfx('kill', 70); puff(e, e.boss ? 46 : e.elite ? 14 : 6);
+  if (!e.boss && S.time >= S.itemT && S.items.length < 3 && Math.random() < (e.elite ? 0.35 : e.fodder ? 0.006 : 0.02)) dropItem(e);
   if (e.boss) {
     S.bossKills++; S.shake = 0.6; S.stop = 0.28; S.boss = null; S.bossFree = S.time + 30;
     sfx('boss'); S.novaT = 1; S.novaLv = 3; S.novaAt = { x: e.x, y: e.y };
@@ -946,6 +968,7 @@ function update(dt) {
   if (S.arena) { const a = S.arena, d = Math.hypot(p.x - a.x, p.y - a.y); if (d > a.r - p.r) { p.x = a.x + (p.x - a.x) / d * (a.r - p.r); p.y = a.y + (p.y - a.y) / d * (a.r - p.r); } }
   p.inv -= dt; if (S.fever > 0) S.fever -= dt;
   if (S.surge > 0) S.surge -= dt;
+  if (S.freeze > 0) S.freeze -= dt;
   if (S.spinT > 0) { S.spinT -= dt; S.spinA = (S.spinA || 0) + dt * 9; }
   if (S.trailT > 0) { S.trailT -= dt; if (dx || dy) S.fx.push({ x: p.x + (Math.random() - .5) * 14, y: p.y + 10 + (Math.random() - .5) * 20, vx: 0, vy: 0, t: 0.35, c: '#8ef0a0' }); }
 
@@ -960,7 +983,7 @@ function update(dt) {
       if (a && bd > a.r - e.r) { e.x = a.x + (e.x - a.x) / bd * (a.r - e.r); e.y = a.y + (e.y - a.y) / bd * (a.r - e.r); if (e.state === 'dash') e.st = 0; }
     } else {
       if (d > far) { const a = Math.random() * 6.283; e.x = p.x + Math.cos(a) * viewR(); e.y = p.y + Math.sin(a) * viewR(); d = viewR(); } // 멀어진 적은 화면 밖 근처로 다시 온다
-      let sp = e.speed - e.kb; e.kb = Math.max(0, e.kb - 700 * dt);
+      let sp = S.freeze > 0 ? Math.min(0, -e.kb) : e.speed - e.kb; e.kb = Math.max(0, e.kb - 700 * dt);
       if (e.ranged && sp > 0) { // 거리를 유지하며 쏜다
         if (d < 230) sp = -sp * 0.6; else if (d < 290) sp = 0;
         e.cd -= dt;
@@ -1043,6 +1066,8 @@ function update(dt) {
     else if (d > 1500) m.dead = true;
   }
   S.gems = S.gems.filter(m => !m.dead);
+  for (const it of S.items) { it.t -= dt; if (Math.hypot(p.x - it.x, p.y - it.y) < 38) { it.t = 0; useItem(it); } }
+  S.items = S.items.filter(it => it.t > 0);
   for (const c of S.chests) if (Math.hypot(p.x - c.x, p.y - c.y) < 40) { c.dead = true; if (S.autoQuiz) chestLoot(); else openChest(); }
   S.chests = S.chests.filter(c => !c.dead);
   stepFx(dt);
@@ -1137,6 +1162,7 @@ function draw(now) {
     g.fillStyle = c; g.beginPath(); g.moveTo(m.x, y - s); g.lineTo(m.x + s * 0.7, y); g.lineTo(m.x, y + s); g.lineTo(m.x - s * 0.7, y); g.fill();
     g.fillStyle = '#fff'; g.fillRect(m.x - 2, y - s * 0.5, 2, 2);
   }
+  for (const it of S.items) if (it.t > 4 || Math.floor(now / 120) % 2) { glow(it.x, it.y, 30 + Math.sin(now / 130) * 5, ITEMS[it.k].c, 0.35); sprite('it_' + it.k, it.x, it.y + Math.sin(now / 180 + it.x) * 4, 54); } // 사라지기 직전에는 깜빡인다
   for (const c of S.chests) { glow(c.x, c.y, 40 + Math.sin(now / 150) * 6, '#ffd75e', 0.25); sprite('chest', c.x, c.y + Math.sin(now / 200) * 3, 56); }
 
   const fev = S.fever > 0;
@@ -1254,6 +1280,7 @@ function draw(now) {
     label(b.name + ' 등장!', W / 2, H * 0.3 + 6, '#fff', F(24));
     label(b.tip, W / 2, H * 0.3 + 38, '#ffd75e', F(20));
   }
+  if (S.freeze > 0) { g.globalAlpha = 1; g.fillStyle = 'rgba(120,220,255,' + Math.min(0.14, S.freeze * 0.1) + ')'; g.fillRect(0, 0, W, H); } // 시간 정지 중에는 화면이 푸르스름하다
   for (const x of S.texts) if (x.hud) { g.globalAlpha = Math.min(1, x.t * 2); label(x.s, W / 2, x.y, x.c, F(Math.round((x.big ? 32 : 24) * (x.pop ? 1 + Math.max(0, 1 - (x.t0 - x.t) / 0.22) * 0.7 : 1)))); } // pop: 튀어나오며 커졌다 줄어든다
   g.globalAlpha = 1;
   if ((S.movedT || 0) < 0.8 && !S.paused) { // 아직 움직여 보지 않았다: 조작 안내
