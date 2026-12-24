@@ -320,9 +320,10 @@ cv.addEventListener('pointerdown', e => {
   if (!S || S.over) return;
   const [x, y] = toLocal(e), b = spellBtn();
   if (S.userPause && x > W - 76 && y < 76) return togglePause();
-  if (S.paused || touch.id !== null) return; // 이미 조종 중이면 둘째 손가락은 무시한다
-  if (Math.hypot(x - b.x, y - b.y) < b.r + 10 && S.charge >= S.chargeNeed) return castSpell(); // 덜 찼을 때는 그 자리에서도 이동
+  if (S.paused) return;
+  if (Math.hypot(x - b.x, y - b.y) < b.r + 10 && S.charge >= S.chargeNeed) return castSpell(); // 덜 찼을 때는 그 자리에서도 이동 · 조종 중인 다른 손가락으로도 눌린다
   if (x > W - 76 && y < 76) return togglePause();
+  // 새로 닿은 손가락이 언제나 조종을 넘겨받는다: 앞 손가락의 '뗌'을 놓쳤어도 한 방향으로 굳지 않는다
   touch.id = e.pointerId; touch.cx = x; touch.cy = y; reanchor();
   try { cv.setPointerCapture(e.pointerId); } catch (err) {}
 });
@@ -333,6 +334,12 @@ cv.addEventListener('pointermove', e => {
   if (l > 60) { touch.ox += touch.dx / l * (l - 60); touch.oy += touch.dy / l * (l - 60); touch.dx *= 60 / l; touch.dy *= 60 / l; } // 중심이 손가락을 따라온다
 });
 const endTouch = e => { if (e.pointerId === touch.id) touch.id = null; };
+const dropTouch = () => { touch.id = null; touch.dx = touch.dy = 0; };
+// 캔버스가 '뗌'을 못 받는 경우(시스템 제스처, 알림창, 패널이 덮임, 캡처 풀림)의 안전망
+addEventListener('pointerup', endTouch); addEventListener('pointercancel', endTouch); cv.addEventListener('lostpointercapture', endTouch);
+const noFingers = e => { if (!e.touches.length) dropTouch(); };
+addEventListener('touchend', noFingers, { passive: true }); addEventListener('touchcancel', noFingers, { passive: true });
+addEventListener('blur', dropTouch);
 document.addEventListener('visibilitychange', () => { setAway(); if (document.hidden && S && !S.over && !S.paused && !S.bot) togglePause(); }); // 다른 앱으로 넘어가면 멈춘다
 cv.addEventListener('pointerup', endTouch); cv.addEventListener('pointercancel', endTouch);
 
