@@ -779,12 +779,15 @@ function title() {
   const canBuy = canBuyAny(), got = ACH.filter(a => meta.ach[a.id]).length;
   const hook = !played ? `<p>${TOUCH ? '<b>화면을 끌어서</b> 이동' : '<b>드래그</b> 또는 WASD로 이동'} · 공격은 자동<br>게이지가 차면 <b>⚡필살 주문</b>으로 쓸어버려</p>`
     : `<p class="hook">${st ? `🔥 <b>${st}일 연속</b>${meta.day === dayStr(0) ? ' · 내일도 오면 보너스' : ' · 오늘 한 판이면 이어진다'}` : '오늘 첫 판에 연속 보너스'}${topAch() ? `<br>🏅 ${topAch()}` : ''}</p>`;
+  const pc = Math.max(0, [0, 1, 2].filter(i => meta.hi[i]).pop() ?? 0), ps = Math.min(STAGES.length - 1, meta.st[pc] || 0); // PLAY: 하던 코스의 다음 스테이지
   const best = i => { const h = meta.hi[i]; if (!h) return ''; const q = GRADES.find(x => x[1] === meta.hg[i]); return ` · 최고 ${q ? `<b style="color:${q[2]}">${q[1]}</b> ` : ''}${num(h)}`; };
   panel(`<div class="panel"><h1 class="logo">WORD SURVIVOR</h1><p>끝없는 도서관, 몰려오는 괴물. 보스 셋을 쓰러뜨려라.</p>${hook}
+    <button id="play" class="wide gold" style="font-size:1.5em;padding:16px 10px;margin-top:8px">▶ PLAY<small style="display:block;font-size:.5em;font-weight:500">${COURSES[pc].name} · STAGE ${ps + 1} ${STAGES[ps].name}</small></button>
     <div class="opts col" style="margin-top:10px">${COURSES.map((c, i) => `<button><b>${i + 1}</b>${c.name}<small>${COURSE_TAG[i]}${best(i)}</small></button>`).join('')}${DAYS ? '<button id="dayb"><b>D</b>DAY<small>하루치 단어만 골라서</small></button>' : ''}</div>
     <div class="row"><button id="tb1">📖 도감<small>${seen ? `${seen}/${all} 발견` : '단어 수집'}</small></button><button id="tb2">🔁 리벤지<small>${owe ? owe + '개 대기' : '되갚기'}</small></button><button id="tb3" class="gold">💰 상점${canBuy ? ' <i class="dot">!</i>' : ''}<small>${meta.gold ? num(meta.gold) + ' 골드' : '영구 강화'}</small></button></div>
     <div class="row"><button id="ach" class="mini">🏅 칭호 ${got}/${ACH.length}</button><button id="snd" class="mini">${muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'}</button><button id="lis" class="mini">🎧 듣기 ${listenOff ? '꺼짐' : '켜짐'}</button></div>
     <p class="copy">© 2026 Gamjas${m ? ` · 정복한 단어 ${m}개` : ''}</p></div>`);
+  document.getElementById('play').onclick = () => newGame(pc, null, null, ps);
   document.getElementById('snd').onclick = toggleMute;
   document.getElementById('ach').onclick = titles;
   if (DAYS) document.getElementById('dayb').onclick = dayPick;
@@ -794,7 +797,7 @@ function title() {
   document.getElementById('tb1').onclick = () => wordbook(0);
   document.getElementById('tb2').onclick = () => wordbook(NT);
   document.getElementById('tb3').onclick = () => shop();
-  onKey = k => { const l = k.toLowerCase(); if (k >= '1' && k <= String(COURSES.length)) newGame(+k - 1); else if (l === 'b') wordbook(0); else if (l === 'n') wordbook(NT); else if (l === 's') shop(); };
+  onKey = k => { const l = k.toLowerCase(); if (k === 'Enter' || k === ' ') newGame(pc, null, null, ps); else if (k >= '1' && k <= String(COURSES.length)) (meta.st[+k - 1] ? stagePick(+k - 1) : newGame(+k - 1)); else if (l === 'b') wordbook(0); else if (l === 'n') wordbook(NT); else if (l === 's') shop(); };
 }
 // Day 고르기: 그날 단어만 나오는 판을 시작한다. 숫자 밑은 그 Day에서 정복한 단어 수.
 function dayPick() {
@@ -961,6 +964,7 @@ function end(win, quit) {
   panel(`<div class="panel"><h1>${win ? '🎉 CLEAR!' : quit ? '🚪 여기까지!' : '💀 GAME OVER'}</h1>
     <div class="score"><span class="grade" style="color:${gr[2]};border-color:${gr[2]}">${gr[1]}</span><div><b>${num(score)}</b><small>${S.only ? S.course.name : (isNew ? '🏆 신기록!' : '최고 ' + num(meta.hi[S.ci] || score)) + ' · ' + S.course.name}</small></div></div>
     ${goal || canBuy ? `<p class="goal">${goal}${goal && canBuy ? ' · ' : ''}${canBuy ? '💰 상점에서 살 수 있는 게 있다' : ''}</p>` : ''}
+    ${!win && !quit ? `<p class="goal" style="color:#ff9aa5">${S.boss ? `${S.boss.name}에게 쓰러졌다 · 보스 체력 ${Math.max(1, Math.round(S.boss.hp / S.boss.maxHp * 100))}% 남음` : S.bosses.length ? `괴물 떼에 쓰러졌다 · 다음 보스까지 ${Math.max(1, Math.ceil(S.bosses[0].at - S.time))}초` : '괴물 떼에 쓰러졌다'}</p>` : ''}
     ${fresh.length ? `<p class="goal" style="color:#8ef0a0">🏅 새 칭호: ${fresh.join(', ')}</p>` : ''}
     <div class="cells"><div><b>${S.right}/${total}</b>명중 ${acc}%</div><div><b>${S.bestCombo}</b>최고 콤보</div><div><b>${num(S.kills)}</b>처치</div><div><b>${S.bossKills}/${S.day ? 1 : 3}</b>보스</div><div><b>${mm}:${ss}</b>${win ? '클리어' : '생존'}</div><div><b style="color:#ffd75e">+${gold + daily}</b>골드</div></div>
     ${daily ? `<p style="color:#ffd75e">🔥 ${meta.streak}일 연속! 보너스 +${daily} 골드 · 내일은 +${20 * Math.min(meta.streak + 1, 7)}</p>` : ''}
@@ -1565,6 +1569,7 @@ function draw(now) {
   if (fev) { g.strokeStyle = `rgba(255,215,94,${0.5 + Math.sin(now / 90) * 0.25})`; g.lineWidth = 10; g.strokeRect(0, 0, W, H); }
   if (S.boss && !inView(S.boss, -30)) arrow(S.boss.x, S.boss.y, '#ff5060', '👿');
   for (const c of S.chests) if (!inView(c, -30)) arrow(c.x, c.y, '#ffd75e', '🎁');
+  if (S.over) return; // 결과 화면 뒤로 HUD가 비치지 않게
 
   // 상단: 체력, 시간, 일시정지 / 레벨, 단어, 콤보 / 경험치
   g.fillStyle = 'rgba(5,8,20,.8)'; g.fillRect(0, 0, W, 72);
