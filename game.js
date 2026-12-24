@@ -580,17 +580,16 @@ function title() {
     : `<p class="hook">${st ? `🔥 <b>${st}일 연속</b>${meta.day === dayStr(0) ? ' · 내일도 오면 보너스' : ' · 오늘 한 판이면 이어진다'}` : '오늘 첫 판에 연속 보너스'}${topAch() ? `<br>🏅 ${topAch()}` : ''}</p>`;
   const best = i => { const h = meta.hi[i]; if (!h) return ''; const q = GRADES.find(x => x[1] === meta.hg[i]); return ` · 최고 ${q ? `<b style="color:${q[2]}">${q[1]}</b> ` : ''}${num(h)}`; };
   panel(`<div class="panel"><h1 class="logo">WORD SURVIVOR</h1><p>끝없는 도서관, 몰려오는 괴물. 보스 셋을 쓰러뜨려라.</p>${hook}
-    <div class="opts col" style="margin-top:10px">${COURSES.map((c, i) => `<button><b>${i + 1}</b>${c.name}<small>${COURSE_TAG[i]}${best(i)}</small></button>`).join('')}</div>
+    <div class="opts col" style="margin-top:10px">${COURSES.map((c, i) => `<button><b>${i + 1}</b>${c.name}<small>${COURSE_TAG[i]}${best(i)}</small></button>`).join('')}${DAYS ? '<button id="dayb"><b>D</b>DAY<small>하루치 단어만 골라서</small></button>' : ''}</div>
     <div class="row"><button id="tb1">📖 도감<small>${seen ? `${seen}/${all} 발견` : '단어 수집'}</small></button><button id="tb2">🔁 리벤지<small>${owe ? owe + '개 대기' : '되갚기'}</small></button><button id="tb3" class="gold">💰 상점${canBuy ? ' <i class="dot">!</i>' : ''}<small>${meta.gold ? num(meta.gold) + ' 골드' : '영구 강화'}</small></button></div>
     <div class="row"><button id="ach" class="mini">🏅 칭호 ${got}/${ACH.length}</button><button id="snd" class="mini">${muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'}</button><button id="lis" class="mini">🎧 듣기 ${listenOff ? '꺼짐' : '켜짐'}</button></div>
-    ${DAYS ? '<button id="dayb" class="wide gold">📅 DAY 골라서 하기</button>' : ''}
     <p class="copy">© 2026 Gamjas${m ? ` · 정복한 단어 ${m}개` : ''}</p></div>`);
   document.getElementById('snd').onclick = toggleMute;
   document.getElementById('ach').onclick = titles;
   if (DAYS) document.getElementById('dayb').onclick = dayPick;
   document.getElementById('lis').onclick = e => { setListenOff(!listenOff); e.currentTarget.textContent = '🎧 듣기 ' + (listenOff ? '꺼짐' : '켜짐'); };
   const NT = TIERS.length;
-  [...ui.querySelectorAll('.opts button')].forEach((b, i) => b.onclick = () => newGame(i));
+  [...ui.querySelectorAll('.opts button')].slice(0, COURSES.length).forEach((b, i) => b.onclick = () => newGame(i));
   document.getElementById('tb1').onclick = () => wordbook(0);
   document.getElementById('tb2').onclick = () => wordbook(NT);
   document.getElementById('tb3').onclick = shop;
