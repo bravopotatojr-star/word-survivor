@@ -94,6 +94,9 @@
   .achs div { padding: 8px 10px; border-radius: 8px; background: rgba(40, 50, 100, .5); opacity: .5; }
   .achs div.on { opacity: 1; box-shadow: inset 0 0 0 2px #ffd75e; }
   .achs b { display: block; color: #ffd75e; } .achs small { color: #b9c3e6; font-size: 13px; }
+  .days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0; max-height: 300px; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
+  .days button { padding: 8px 0; font-family: var(--disp); font-size: 22px; animation: none; } .days button.on { border-color: #7f9bff; } .days button small { font-family: var(--body); }
+  .pt .days { max-height: 600px; } .pt .days button { padding: 12px 0; font-size: 26px; }
   .pt button.big { font-size: 30px; padding: 20px; } .pt .achs b { font-size: 20px; } .pt .achs small { font-size: 16px; }
   /* 세로 화면(휴대폰) */
   .pt .panel { min-width: 0; width: 500px; padding: 18px 18px; }

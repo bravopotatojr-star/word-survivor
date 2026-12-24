@@ -70,9 +70,27 @@ function outlined(k, color) {
   }
   return tintCache[id];
 }
+// Day별 단어 묶음: 이 PC(또는 집 안 네트워크)에서 열었을 때만 local/days.js를 읽는다. 공개 주소에는 그 파일이 없고 요청도 하지 않는다.
+let DAYS = null;
+function loadDays() {
+  if (!(location.protocol === 'file:' || /^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname))) return Promise.resolve();
+  return new Promise(res => {
+    const sc = document.createElement('script'); sc.src = 'local/days.js'; sc.onerror = res;
+    sc.onload = () => {
+      try {
+        const own = {}; TIERS.forEach(t => t.words.forEach(w => { own[w.en.toLowerCase()] = w; }));
+        const v = window.VOCA_DAYS; // 게임에 있는 단어는 게임의 단어(뜻·등급·기록)를 그대로 쓴다
+        DAYS = { name: v.name, days: v.days.map(d => d.map(x => { const k = x.indexOf(':'), en = x.slice(0, k); return own[en.toLowerCase()] || { en, ko: x.slice(k + 1), tier: 0 }; })) };
+      } catch (e) { DAYS = null; }
+      res();
+    };
+    document.head.appendChild(sc);
+  });
+}
 const loading = Promise.all([
   ...['hero', 'slime', 'bat', 'imp', 'golem', 'bull', 'owl', 'boss', 'worm', 'knight', 'dragon', 'chest'].map(k => loadImg(k, `assets/sprites/${k}.png`)),
   loadImg('ground', 'assets/backgrounds/ws_ground.webp'), loadImg('title', 'assets/backgrounds/ws_title.webp'),
+  loadDays(),
 ]);
 
 // ---------- 소리: 파일이 있으면 파일, 없으면 합성음 ----------
@@ -218,7 +236,7 @@ const ACH = [
   { id: 'combo', n: '콤보 장인', d: '15콤보 달성', ok: S => S.bestCombo >= 15 },
   { id: 'meteor', n: '메테오 술사', d: '한 판에 메테오 3번', ok: S => (S.meteors || 0) >= 3 },
   { id: 'evo', n: '진화의 목격자', d: '진화 강화 얻기', ok: S => S.p.storm || S.p.rain || S.p.lance },
-  { id: 'revenge', n: '리벤지의 화신', d: '리벤지 매치 클리어', ok: (S, win) => win && S.only },
+  { id: 'revenge', n: '리벤지의 화신', d: '리벤지 매치 클리어', ok: (S, win) => win && S.only && !S.day },
   { id: 'easy', n: 'EASY 생존자', d: 'EASY 클리어', ok: (S, win) => win && !S.only && S.ci === 0 },
   { id: 'streak', n: '단골 마법사', d: '7일 연속 접속', ok: () => meta.streak >= 7 },
   { id: 'normal', n: 'NORMAL 정복자', d: 'NORMAL 클리어', ok: (S, win) => win && !S.only && S.ci === 1 },
@@ -320,9 +338,9 @@ const UPGRADES = [
   { n: '⚡ 진화: 번개 창', d: '마법탄이 커지고 1.5배로 아프며 모든 적을 꿰뚫는다', evo: true, f: p => { p.lance = 1; p.pierce = 99; }, ok: p => p.pierce >= 2 && p.rate < 0.3 && !p.lance },
 ];
 
-function newGame(ci, only) {
+function newGame(ci, only, day) { // only: 이 단어들만 낸다(리벤지 매치). day: 그 단어들이 Day 묶음이면 그 번호(1부터)
   S = {
-    course: only ? { name: '리벤지 매치' } : COURSES[ci], ci, only, paused: false, over: false, time: 0, kills: 0,
+    course: only ? { name: day ? `DAY ${day}` : '리벤지 매치' } : COURSES[ci], ci, only, day, paused: false, over: false, time: 0, kills: 0,
     level: 1, xp: 0, need: 6, lvCd: 0, fireT: 0, combo: 0, bestCombo: 0, shake: 0, stop: 0, fever: 0, novaT: 0,
     right: 0, wrong: 0, tierStat: TIERS.map(() => ({ r: 0, w: 0 })), missed: [], review: [], asked: new Set(), qn: 0, recent: [],
     charge: 0, chargeNeed: 30, newMastered: 0, chestsOpened: 0, ups: {}, revLog: [], bossKills: 0, score: 0, bossLog: [], missedAll: [],
@@ -565,9 +583,11 @@ function title() {
     <div class="opts col" style="margin-top:10px">${COURSES.map((c, i) => `<button><b>${i + 1}</b>${c.name}<small>${COURSE_TAG[i]}${best(i)}</small></button>`).join('')}</div>
     <div class="row"><button id="tb1">📖 도감<small>${seen ? `${seen}/${all} 발견` : '단어 수집'}</small></button><button id="tb2">🔁 리벤지<small>${owe ? owe + '개 대기' : '되갚기'}</small></button><button id="tb3" class="gold">💰 상점${canBuy ? ' <i class="dot">!</i>' : ''}<small>${meta.gold ? num(meta.gold) + ' 골드' : '영구 강화'}</small></button></div>
     <div class="row"><button id="ach" class="mini">🏅 칭호 ${got}/${ACH.length}</button><button id="snd" class="mini">${muted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'}</button><button id="lis" class="mini">🎧 듣기 ${listenOff ? '꺼짐' : '켜짐'}</button></div>
+    ${DAYS ? '<button id="dayb" class="wide gold">📅 DAY 골라서 하기</button>' : ''}
     <p class="copy">© 2026 Gamjas${m ? ` · 정복한 단어 ${m}개` : ''}</p></div>`);
   document.getElementById('snd').onclick = toggleMute;
   document.getElementById('ach').onclick = titles;
+  if (DAYS) document.getElementById('dayb').onclick = dayPick;
   document.getElementById('lis').onclick = e => { setListenOff(!listenOff); e.currentTarget.textContent = '🎧 듣기 ' + (listenOff ? '꺼짐' : '켜짐'); };
   const NT = TIERS.length;
   [...ui.querySelectorAll('.opts button')].forEach((b, i) => b.onclick = () => newGame(i));
@@ -575,6 +595,15 @@ function title() {
   document.getElementById('tb2').onclick = () => wordbook(NT);
   document.getElementById('tb3').onclick = shop;
   onKey = k => { const l = k.toLowerCase(); if (k >= '1' && k <= String(COURSES.length)) newGame(+k - 1); else if (l === 'b') wordbook(0); else if (l === 'n') wordbook(NT); else if (l === 's') shop(); };
+}
+// Day 고르기: 그날 단어만 나오는 판을 시작한다. 숫자 밑은 그 Day에서 정복한 단어 수.
+function dayPick() {
+  panel(`<div class="panel"><h1>📅 DAY</h1><p>${DAYS.name} · 고른 Day의 단어만 나온다</p>
+    <div class="days">${DAYS.days.map((d, i) => { const m = d.filter(isMastered).length, seen = d.filter(w => stats[w.en]).length; return `<button class="${m === d.length ? 'ok' : seen ? 'on' : ''}">${i + 1}<small>${m}/${d.length}</small></button>`; }).join('')}</div>
+    <button id="bk" class="wide">닫기</button></div>`);
+  [...ui.querySelectorAll('.days button')].forEach((b, i) => b.onclick = () => newGame(0, DAYS.days[i], i + 1));
+  document.getElementById('bk').onclick = title;
+  onKey = k => { if (k === 'Escape') title(); };
 }
 // 칭호 목록
 function titles() {
@@ -684,7 +713,7 @@ function end(win, quit) {
   const goal = S.only ? '' : nextG && gap > 0 ? `${nextG[1]}등급까지 <b>${num(gap)}점</b>${!win && nextG[1] === 'S' ? ' · 최종 보스를 잡아야 S' : ''}` : nextG ? `점수는 충분하다 · <b>최종 보스를 잡으면 S</b>` : S.ci < 2 && !meta.hi[S.ci + 1] ? `다음은 <b>${COURSES[S.ci + 1].name}</b> · 단어 점수 ×${COURSE_MULT[S.ci + 1]}` : !win ? '' : '최고 기록을 갈아 치워 봐';
   const tiers = TIERS.map((t, i) => { const s = S.tierStat[i]; return s.r + s.w ? `<span style="color:${t.color};white-space:nowrap">${t.name} ${s.r}/${s.r + s.w}</span>` : ''; }).filter(Boolean).join(' · ');
   panel(`<div class="panel"><h1>${win ? '🎉 CLEAR!' : quit ? '🚪 여기까지!' : '💀 GAME OVER'}</h1>
-    <div class="score"><span class="grade" style="color:${gr[2]};border-color:${gr[2]}">${gr[1]}</span><div><b>${num(score)}</b><small>${S.only ? '리벤지 매치' : (isNew ? '🏆 신기록!' : '최고 ' + num(meta.hi[S.ci] || score)) + ' · ' + S.course.name}</small></div></div>
+    <div class="score"><span class="grade" style="color:${gr[2]};border-color:${gr[2]}">${gr[1]}</span><div><b>${num(score)}</b><small>${S.only ? S.course.name : (isNew ? '🏆 신기록!' : '최고 ' + num(meta.hi[S.ci] || score)) + ' · ' + S.course.name}</small></div></div>
     ${goal || canBuy ? `<p class="goal">${goal}${goal && canBuy ? ' · ' : ''}${canBuy ? '💰 상점에서 강화를 살 수 있다' : ''}</p>` : ''}
     ${fresh.length ? `<p class="goal" style="color:#8ef0a0">🏅 새 칭호: ${fresh.join(', ')}</p>` : ''}
     <div class="cells"><div><b>${S.right}/${total}</b>명중 ${acc}%</div><div><b>${S.bestCombo}</b>최고 콤보</div><div><b>${num(S.kills)}</b>처치</div><div><b>${S.bossKills}/3</b>보스</div><div><b>${mm}:${ss}</b>${win ? '클리어' : '생존'}</div><div><b style="color:#ffd75e">+${gold + daily}</b>골드</div></div>
@@ -696,7 +725,7 @@ function end(win, quit) {
   const card = { win, score, gr, isNew, course: S.course.name, acc, combo: S.bestCombo, kills: S.kills, boss: S.bossKills, time: mm + ':' + ss, level: S.level, ach: topAch(), bossK: S.finalK };
   document.getElementById('share').onclick = e => { const b = e.currentTarget; if (b.disabled) return; b.disabled = true; b.textContent = '만드는 중…'; setTimeout(() => { shareCard(card); setTimeout(() => { b.disabled = false; b.textContent = '📸 자랑하기'; }, 1500); }, 30); };
   ui.querySelectorAll('.wrong-list div').forEach(d => d.onclick = () => speak(d.dataset.en));
-  const ci = S.ci, only = S.only, again = () => { const n = only && wrongNote(); only ? (n.length >= 4 ? newGame(0, n) : title()) : newGame(ci); };
+  const ci = S.ci, only = S.only, day = S.day, again = () => { if (day) return newGame(0, only, day); const n = only && wrongNote(); only ? (n.length >= 4 ? newGame(0, n) : title()) : newGame(ci); };
   document.getElementById('again').onclick = again; document.getElementById('home').onclick = title;
   onKey = null;
   const me = S;
