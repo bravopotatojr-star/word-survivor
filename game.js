@@ -425,6 +425,8 @@ function newGame(ci, only, day, stage = 0) { // only: 이 단어들만 낸다(�
   { const w = meta.eq && meta.up['w_' + meta.eq] ? UPGRADES.find(u => u.k === meta.eq) : null; if (w) applyUp(w); if (meta.up.head) applyUp(rnd(upgradeChoices(9).filter(u => !u.evo && !u.spare && u !== w))); }
   if (!only) S.texts.push({ hud: true, pop: true, y: H * 0.3 - 40, t: 2.6, t0: 2.6, s: 'STAGE ' + (stage + 1), c: '#ffd75e', big: true }, ...[STAGES[stage].name, ...STAGES[stage].tag.split(' · ')].map((x, i) => ({ hud: true, still: true, y: H * 0.3 + i * 30, t: 3.2, s: x, c: i ? '#cfd8ff' : '#fff' })));
   panel(''); onKey = null; touch.id = null; music('battle');
+  // 이 스테이지에서 쓸 외곽선·번쩍임 그림을 미리 만들어 둔다(전투 중 처음 등장할 때 끊기지 않게)
+  for (const k of ['slime', 'bat', 'imp', 'golem', 'bull', 'owl', 'worm', 'knight']) { const sk = IMG[(S.st.skin || '') + k] ? (S.st.skin || '') + k : k; if (!IMG[sk]) continue; for (const c of [S.st.oc || '#cfe0ff', '#ffd75e', '#ff9a3c']) outlined(sk, c); tinted(sk, '#ffffff'); }
 }
 
 // ---------- 출제 ----------
@@ -1291,8 +1293,8 @@ function update(dt) {
       e.x += (p.x - e.x) / d * sp * dt; e.y += (p.y - e.y) / d * sp * dt;
     }
     for (let j = i + 1; j < es.length; j++) { // 서로 겹치지 않게 밀어낸다
-      const o = es[j], ox = o.x - e.x, oy = o.y - e.y, od = Math.hypot(ox, oy) || 1, min = (e.r + o.r) * 0.8;
-      if (od < min) { const push = (min - od) / 2, a = e.boss ? 0 : 1, b = o.boss ? 0 : 1; e.x -= ox / od * push * a; e.y -= oy / od * push * a; o.x += ox / od * push * b; o.y += oy / od * push * b; }
+      const o = es[j], ox = o.x - e.x, oy = o.y - e.y, min = (e.r + o.r) * 0.8, q = ox * ox + oy * oy;
+      if (q < min * min) { const od = Math.sqrt(q) || 1, push = (min - od) / 2, a = e.boss ? 0 : 1, b = o.boss ? 0 : 1; e.x -= ox / od * push * a; e.y -= oy / od * push * a; o.x += ox / od * push * b; o.y += oy / od * push * b; }
     }
     e.flash -= dt; e.oc -= dt;
     d = Math.hypot(p.x - e.x, p.y - e.y);
@@ -1331,8 +1333,9 @@ function update(dt) {
     b.x += b.vx * dt; b.y += b.vy * dt; b.t -= dt;
     if (b.t <= 0) b.dead = true;
     for (const e of es) {
-      if (b.dead || e.hp <= 0 || b.hit.has(e)) continue;
-      if (Math.hypot(b.x - e.x, b.y - e.y) < e.r + (p.lance ? 13 : 7)) {
+      if (b.dead) break;
+      const bx = b.x - e.x, by = b.y - e.y, br = e.r + (p.lance ? 13 : 7);
+      if (bx * bx + by * by < br * br && e.hp > 0 && !b.hit.has(e)) {
         hit(e, p.lance ? p.dmg * 1.5 : p.dmg); b.hit.add(e); if (!e.boss) e.kb = 90;
         if (p.aoe) { // 폭발탄
           crack(e); const R = 34 + p.aoe * 16; S.fx.push({ x: b.x, y: b.y, ring: R, t: 0.22, c: '#ffe27a' });
@@ -1467,14 +1470,19 @@ function shadow(x, y, w) {
 }
 function cover(im, a) { const s = Math.max(W / im.width, H / im.height), w = im.width * s, h = im.height * s; g.globalAlpha = a; g.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); g.globalAlpha = 1; }
 function ground(cx, cy) { // 좌우·상하로 뒤집어 가며 이어 붙여 끝없는 바닥을 만든다
-  const im = IMG[S.st.bg] || IMG.ground;
-  if (!im) { g.fillStyle = '#16213a'; g.fillRect(0, 0, W, H); return; }
-  const tw = im.width, th = im.height;
+  const raw = IMG[S.st.bg] || IMG.ground;
+  if (!raw) { g.fillStyle = '#16213a'; g.fillRect(0, 0, W, H); return; }
+  const key = (S.st.bg || 'ground') + (S.st.dim || 0);
+  if (ground.key !== key) { // 화려한 바닥은 눌러서 적이 묻히지 않게, 그리고 전체를 살짝 밝게
+    const c = document.createElement('canvas'); c.width = raw.width; c.height = raw.height; const x = c.getContext('2d'); x.drawImage(raw, 0, 0);
+    if (S.st.dim) { x.fillStyle = 'rgba(6,8,20,' + S.st.dim + ')'; x.fillRect(0, 0, c.width, c.height); }
+    x.globalCompositeOperation = 'lighter'; x.fillStyle = 'rgb(22,26,40)'; x.fillRect(0, 0, c.width, c.height);
+    ground.im = c; ground.key = key;
+  }
+  const im = ground.im, tw = im.width, th = im.height;
   for (let i = Math.floor(cx / tw); i * tw < cx + W; i++) for (let j = Math.floor(cy / th); j * th < cy + H; j++) {
     g.save(); g.translate(Math.round(i * tw - cx) + (i & 1 ? tw : 0), Math.round(j * th - cy) + (j & 1 ? th : 0)); g.scale(i & 1 ? -1 : 1, j & 1 ? -1 : 1); g.drawImage(im, 0, 0, tw + 1, th + 1); g.restore();
   }
-  if (S.st.dim) { g.fillStyle = 'rgba(6,8,20,' + S.st.dim + ')'; g.fillRect(0, 0, W, H); } // 화려한 바닥은 눌러서 적이 묻히지 않게
-  g.globalCompositeOperation = 'lighter'; g.fillStyle = 'rgb(22,26,40)'; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over'; // 바닥 전체를 살짝 밝게
 }
 function glow(x, y, r, color, a) { if (LOW) return; g.globalAlpha = a; g.fillStyle = color; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.globalAlpha = 1; }
 const BODY_FONT = '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif', DISP_FONT = '"Black Han Sans", ' + BODY_FONT;
@@ -1572,6 +1580,7 @@ function draw(now) {
     glow(b.x, b.y, br * 2, lance ? '#5ec8ff' : '#ffb300', lance ? 0.15 : 0.3); g.fillStyle = bc; g.beginPath(); g.arc(b.x, b.y, br, 0, 7); g.fill();
   }
   const list = draw.list || (draw.list = []); list.length = 0; for (const e of S.enemies) if (inView(e, 120)) list.push(e); list.push(p); list.sort(byY); // 아래쪽이 앞에 오도록
+  for (const e of list) if (e !== p) shadow(e.x, e.y + e.size * 0.36, e.r * 0.95);
   for (const e of list) {
     if (e === p) {
       shadow(p.x, p.y + 28, 16);
@@ -1584,7 +1593,6 @@ function draw(now) {
       continue;
     }
     const [bob, pose] = mobPose(e, t);
-    shadow(e.x, e.y + e.size * 0.36, e.r * 0.95);
     if (e.state === 'cast') { // 탄막 예고: 붉은 고리가 조여 든다
       const k = e.st / 0.8; glow(e.x, e.y, e.r + 40, '#ff4040', 0.25 + (1 - k) * 0.25);
       g.strokeStyle = '#ff5c6f'; g.lineWidth = 5; g.beginPath(); g.arc(e.x, e.y, e.r + 20 + k * 90, 0, 7); g.stroke();
