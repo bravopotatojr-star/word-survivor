@@ -97,3 +97,30 @@ generate_image 640² (dpxl 1.0, "pixel art game character portrait sprite of …
 | npc_goblin.png | 상점의 비열한 고블린 상인 (큰 배낭, 돈주머니) | 301 |
 | npc_lib.png | 도감의 유령 사서 (둥근 안경, 빛나는 책) | 302 |
 | npc_rev.png | 리벤지의 외눈 검객 (안대, 붉은 목도리) | 303 |
+
+## 주인공·일반 적 새 그림과 두 번째 동작 (2026-12-25)
+
+어두워서 바닥에 묻히던 그림을 밝은 색으로 다시 만들고, 모든 일반 적과 주인공에 걷기·날갯짓용 두 번째 그림(`*_w.png`, 주인공은 `hero_w1`·`hero_w2`)을 붙였다.
+
+- 기본 그림: generate_image 640² (dpxl 1.0, "pixel art game monster sprite of …, full body, front view, thick dark outline, bright saturated colors, chunky readable silhouette, plain light background") → pixelize 64 + remove_bg
+- 두 번째 동작: 기본 그림의 640² 원본을 `ref_images`로 넣고 "exactly the same creature, same colors, same size and position … now walking mid-stride / wings folded down low" → pixelize 64 + remove_bg, `palette_from`은 기본 그림 원본
+- 잘 안 바뀌는 날짐승·덩치는 "same position"을 빼고 "wing tips pointing down to the ground", "left knee raised high"처럼 자세를 구체적으로 적어야 바뀐다
+
+| 파일 | 대상 | 기본 seed | 동작 seed |
+|---|---|---|---|
+| hero, hero_w1, hero_w2 | 밝은 파란 로브의 견습 마법사, 금빛 주문서 | 11 | 11, 12 |
+| slime(_w) | 마젠타 잉크 슬라임(눌린 모습) | 35 | 35 |
+| bat(_w) | 보라 종이 박쥐(날개 접음) | 32 | 132 |
+| imp(_w) | 깃펜 든 주황 임프 | 53 | 53 |
+| golem(_w) | 책 골렘 | 33 | 133 |
+| s2_slime(_w) | 청록 잉크 단지 | 201 | 201 |
+| s2_bat_w, s2_imp_w | 종이새, 해골 궁수(기본 그림은 그대로) | — | 302, 203 |
+| s3_slime_w, s3_bat_w, s3_imp_w | 독두꺼비(도약), 늪 모기, 독버섯(기본 그림은 그대로) | — | 304, 205, 206 |
+| s4_slime(_w) | 은빛 갑옷에 붉은 깃 병사 | 407 | 407 |
+| s4_bat(_w) | 회색 석상 가고일, 붉은 날개 | 408 | 508 |
+| s4_imp(_w) | 붉은 로브 전투 마법사 | 409 | 409 |
+| s5_slime_w | 별 도깨비(기본 그림은 그대로) | — | 210 |
+| s5_bat(_w) | 별무늬 날개의 우주 나방 | 211 | 211 |
+| s5_imp(_w) | 하늘색 별 로브 점성술사 | 212 | 212 |
+
+남은 것: 4스테이지 보스 셋(s4_b1~b3)은 아직 어두운 그림이라 코드에서 밝혀 쓴다. 보스들은 두 번째 동작이 없다.

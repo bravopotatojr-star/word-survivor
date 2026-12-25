@@ -71,7 +71,7 @@ function outlined(k, color) {
     const x = c.getContext('2d');
     for (const [dx, dy] of [[0, 2], [4, 2], [2, 0], [2, 4], [1, 1], [3, 1], [1, 3], [3, 3]]) x.drawImage(t, dx, dy); // 2픽셀 외곽선
     x.drawImage(i, 2, 2);
-    if (/^s4_|^s5_imp/.test(k)) { x.globalCompositeOperation = 'source-atop'; x.globalAlpha = 0.34; x.drawImage(tinted(k, '#aab4ff'), 2, 2); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; } // 검은 실루엣뿐인 정예들은 살짝 밝혀 형태가 보이게
+    if (/^s4_b/.test(k)) { x.globalCompositeOperation = 'source-atop'; x.globalAlpha = 0.34; x.drawImage(tinted(k, '#aab4ff'), 2, 2); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; } // 4스테이지 보스 셋은 아직 어두운 그림이라 살짝 밝힌다
     tintCache[id] = c;
   }
   return tintCache[id];
@@ -94,7 +94,7 @@ function loadDays() {
   });
 }
 const loading = Promise.all([
-  ...['hero', 'slime', 'bat', 'imp', 'golem', 'bull', 'owl', 'boss', 'worm', 'knight', 'dragon', 'chest', 'it_bomb', 'it_magnet', 'it_heart', 'it_clock', 'w_drone', 'w_rocket', 'w_boom', 'sifu', ...[2, 3, 4, 5].flatMap(n => ['slime', 'bat', 'imp', 'b1', 'b2', 'b3'].map(k => `s${n}_${k}`))].map(k => loadImg(k, `assets/sprites/${k}.png`)),
+  ...['hero', 'slime', 'bat', 'imp', 'golem', 'bull', 'owl', 'boss', 'worm', 'knight', 'dragon', 'chest', 'it_bomb', 'it_magnet', 'it_heart', 'it_clock', 'w_drone', 'w_rocket', 'w_boom', 'sifu', ...[2, 3, 4, 5].flatMap(n => ['slime', 'bat', 'imp', 'b1', 'b2', 'b3'].map(k => `s${n}_${k}`)), 'hero_w1', 'hero_w2', ...['', 's2_', 's3_', 's4_', 's5_'].flatMap(p => ['slime', 'bat', 'imp'].map(k => p + k + '_w')), 'golem_w'].map(k => loadImg(k, `assets/sprites/${k}.png`)), /* _w = 걷기·날갯짓의 두 번째 동작 */
   loadImg('ground', 'assets/backgrounds/ws_ground.webp'), ...[2, 3, 4, 5].map(n => loadImg('ground' + n, `assets/backgrounds/ws_ground${n}.webp`)), loadImg('title', 'assets/backgrounds/ws_title.webp'),
   loadDays(),
 ]);
@@ -426,7 +426,7 @@ function newGame(ci, only, day, stage = 0) { // only: 이 단어들만 낸다(�
   if (!only) S.texts.push({ hud: true, pop: true, y: H * 0.3 - 40, t: 2.6, t0: 2.6, s: 'STAGE ' + (stage + 1), c: '#ffd75e', big: true }, ...[STAGES[stage].name, ...STAGES[stage].tag.split(' · ')].map((x, i) => ({ hud: true, still: true, y: H * 0.3 + i * 30, t: 3.2, s: x, c: i ? '#cfd8ff' : '#fff' })));
   panel(''); onKey = null; touch.id = null; music('battle');
   // 이 스테이지에서 쓸 외곽선·번쩍임 그림을 미리 만들어 둔다(전투 중 처음 등장할 때 끊기지 않게)
-  for (const k of ['slime', 'bat', 'imp', 'golem', 'bull', 'owl', 'worm', 'knight']) { const sk = IMG[(S.st.skin || '') + k] ? (S.st.skin || '') + k : k; if (!IMG[sk]) continue; for (const c of [S.st.oc || '#cfe0ff', '#ffd75e', '#ff9a3c']) flipped(outlined(sk, c)); flipped(tinted(sk, '#ffffff')); }
+  for (const k of ['slime', 'bat', 'imp', 'golem', 'bull', 'owl', 'worm', 'knight']) { const sk = IMG[(S.st.skin || '') + k] ? (S.st.skin || '') + k : k; for (const f of [sk, sk + '_w']) { if (!IMG[f]) continue; for (const c of [S.st.oc || '#cfe0ff', '#ffd75e', '#ff9a3c']) flipped(outlined(f, c)); flipped(tinted(f, '#ffffff')); } }
 }
 
 // ---------- 출제 ----------
@@ -1443,19 +1443,19 @@ function sprite(k, x, y, size, flip, flash, outline, pose) { // pose: [가로 �
 }
 const DPR_T = [1, 0, 0, 1, 0, 0]; // 그리기 시작할 때의 변환(화면 배율과 카메라)을 적어 둔다
 function keepT() { const m = g.getTransform(); DPR_T[0] = m.a; DPR_T[3] = m.d; DPR_T[4] = m.e; DPR_T[5] = m.f; }
-// 걷는 움직임: 그림 한 장을 통통 튀기고, 눌렀다 늘이고, 좌우로 기울인다
+// 걷는 움직임: 발을 번갈아 내딛는 그림을 바꿔 끼우고, 살짝 튀기고 기울인다
 function heroDraw(now) {
   const p = S.p, a = p.walk, mv = p.moving && !S.paused;
-  const pose = mv ? [1 - Math.sin(a * 2) * 0.06, 1 + Math.sin(a * 2) * 0.08, p.face * 0.07 + Math.sin(a) * 0.05] : [1 + Math.sin(now / 320) * 0.02, 1 - Math.sin(now / 320) * 0.03, 0];
-  sprite('hero', p.x, p.y - 4 - (mv ? Math.abs(Math.sin(a)) * 7 : 0), 80, p.face < 0, false, '#5ee0ff', pose);
+  const pose = mv ? [1, 1, p.face * 0.05] : [1 + Math.sin(now / 320) * 0.02, 1 - Math.sin(now / 320) * 0.03, 0], st = Math.sin(a * 0.5);
+  sprite(mv && st > 0.3 && IMG.hero_w1 ? 'hero_w1' : mv && st < -0.3 && IMG.hero_w2 ? 'hero_w2' : 'hero', p.x, p.y - 4 - (mv ? Math.abs(st) * 5 : 0), 80, p.face < 0, false, '#5ee0ff', pose);
 }
 const FLYER = { bat: 1, owl: 1, boss: 1, dragon: 1 };
-const POSE = [1, 1, 0], POSE_R = [0, POSE], STILL = [0, null]; // 매 프레임 새 배열을 만들지 않는다(받는 쪽은 곧바로 꺼내 쓴다)
+const POSE = [1, 1, 0], POSE_R = [0, POSE, false], STILL = [0, null, false]; // 매 프레임 새 배열을 만들지 않는다(받는 쪽은 곧바로 꺼내 쓴다)
 function mobPose(e, t) {
   if (e.stun > 0 || S.freeze > 0) return STILL; // 얼거나 기절하면 굳는다
   const lean = LOW || S.enemies.length > 110 ? 0 : 1; // 화면이 꽉 차면 기울임은 뺀다
-  if (FLYER[e.k]) { const a = t * 6 + e.ph, f = Math.sin(a * 2.4); POSE[0] = 1 + f * (e.boss ? 0.03 : 0.09); POSE[1] = 1 - f * (e.boss ? 0.02 : 0.05); POSE[2] = Math.sin(a * 0.5) * 0.06 * lean; POSE_R[0] = Math.sin(a) * 5 - 8; return POSE_R; }
-  const a = t * (e.k === 'slime' ? 6 : 8) + e.ph, q = Math.sin(a * 2), k = e.boss ? 0.5 : 1; POSE_R[0] = -Math.abs(Math.sin(a)) * 5 * k;
+  if (FLYER[e.k]) { const a = t * 6 + e.ph, f = Math.sin(a * 2.4); POSE[0] = 1 + f * (e.boss ? 0.03 : 0.09); POSE[1] = 1 - f * (e.boss ? 0.02 : 0.05); POSE[2] = Math.sin(a * 0.5) * 0.06 * lean; POSE_R[0] = Math.sin(a) * 5 - 8; POSE_R[2] = f < 0; return POSE_R; }
+  const a = t * (e.k === 'slime' ? 6 : 8) + e.ph, q = Math.sin(a * 2), k = e.boss ? 0.5 : 1; POSE_R[0] = -Math.abs(Math.sin(a)) * 5 * k; POSE_R[2] = e.k === 'slime' ? q < 0 : Math.sin(a) > 0;
   if (e.k === 'slime' || e.k === 'worm') { POSE[0] = 1 - q * 0.13 * k; POSE[1] = 1 + q * 0.16 * k; POSE[2] = 0; } // 말랑하게 눌렸다 늘어난다
   else { POSE[0] = 1 - q * 0.05 * k; POSE[1] = 1 + q * 0.07 * k; POSE[2] = Math.sin(a) * 0.09 * k * lean; } // 뒤뚱뒤뚱
   return POSE_R;
@@ -1597,13 +1597,13 @@ function draw(now) {
       g.globalAlpha = 1;
       continue;
     }
-    const [bob, pose] = mobPose(e, t);
+    const [bob, pose, alt] = mobPose(e, t), sk0 = e.skin || e.k, sk = alt && IMG[sk0 + '_w'] ? sk0 + '_w' : sk0;
     if (e.state === 'cast') { // 탄막 예고: 붉은 고리가 조여 든다
       const k = e.st / 0.8; glow(e.x, e.y, e.r + 40, '#ff4040', 0.25 + (1 - k) * 0.25);
       g.strokeStyle = '#ff5c6f'; g.lineWidth = 5; g.beginPath(); g.arc(e.x, e.y, e.r + 20 + k * 90, 0, 7); g.stroke();
       label('!', e.x, e.y - e.size / 2 - 14, '#ff5c6f', F(34));
     }
-    sprite(e.skin || e.k, e.x, e.y + bob, e.size, e.x > p.x, e.flash > 0, e.boss ? '#ff5060' : e.broken ? '#ff9a3c' : e.elite ? '#ffd75e' : S.st.oc || '#cfe0ff', pose);
+    sprite(sk, e.x, e.y + bob, e.size, e.x > p.x, e.flash > 0, e.boss ? '#ff5060' : e.broken ? '#ff9a3c' : e.elite ? '#ffd75e' : S.st.oc || '#cfe0ff', pose);
     if (e.stun > 0) label('💫', e.x, e.y - e.size / 2 - 10, '#fff', F(22));
     if (!e.boss && e.hp < e.maxHp) { const w = e.r * 2, y = e.y + bob - e.size / 2 - 6; g.fillStyle = '#000'; g.fillRect(e.x - w / 2 - 1, y - 1, w + 2, 6); g.fillStyle = e.elite ? '#ffd75e' : '#ff5c6f'; g.fillRect(e.x - w / 2, y, w * Math.max(0, e.hp) / e.maxHp, 4); }
   }
@@ -1752,7 +1752,7 @@ layout();
 loading.then(() => {
   for (const k of Object.keys(ENEMIES)) if (IMG[k]) for (const c of ['#cfe0ff', '#ffd75e', '#c77bff']) flipped(outlined(k, c)), flipped(tinted(k, '#ffffff'));
   for (const k of ['bull', 'owl', 'boss', 'worm', 'knight', 'dragon', 'sifu']) if (IMG[k]) flipped(outlined(k, '#ff5060')), flipped(tinted(k, '#ffffff'));
-  if (IMG.hero) flipped(outlined('hero', '#e8f0ff'));
+  for (const k of ['hero', 'hero_w1', 'hero_w2']) if (IMG[k]) flipped(outlined(k, '#5ee0ff'));
   title(); rotateGuard(); requestAnimationFrame(loop); });
 
 // ---------- 자동 플레이 테스트 (콘솔에서 __sim(정답률, 코스) 호출) ----------
