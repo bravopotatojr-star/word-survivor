@@ -293,14 +293,20 @@ const ACH = [
   { id: 'meteor', n: '메테오 술사', d: '한 판에 메테오 3번', ok: S => (S.meteors || 0) >= 3 },
   { id: 'evo', n: '진화의 목격자', d: '진화 강화 얻기', ok: S => S.p.storm || S.p.rain || S.p.lance },
   { id: 'revenge', n: '리벤지의 화신', d: '리벤지 매치 클리어', ok: (S, win) => win && S.only && !S.day },
+  { id: 'w50', n: '책벌레', d: '단어 50개 정복', ok: () => masteredN() >= 50 },
   { id: 'easy', n: 'EASY 생존자', d: 'EASY 클리어', ok: (S, win) => win && !S.only && S.ci === 0 },
   { id: 'streak', n: '단골 마법사', d: '7일 연속 접속', ok: () => meta.streak >= 7 },
   { id: 'normal', n: 'NORMAL 정복자', d: 'NORMAL 클리어', ok: (S, win) => win && !S.only && S.ci === 1 },
+  { id: 'w150', n: '서고지기', d: '단어 150개 정복', ok: () => masteredN() >= 150 },
   { id: 'evo3', n: '완전체', d: '한 판에 진화 3종', ok: S => S.p.storm && S.p.rain && S.p.lance },
   { id: 'perfect', n: '퍼펙트 클리어', d: '명중 90% 이상으로 클리어', ok: (S, win) => win && !S.only && S.right / Math.max(1, S.right + S.wrong) >= 0.9 },
   { id: 'sifu', n: '청출어람', d: '사부님을 쓰러뜨리다', ok: S => S.sifuWin },
+  { id: 'w400', n: '대사서', d: '단어 400개 정복', ok: () => masteredN() >= 400 },
   { id: 'hard', n: 'HARD 지배자', d: 'HARD 클리어', ok: (S, win) => win && !S.only && S.ci === 2 },
+  { id: 'w1000', n: '천 단어의 현자', d: '단어 1,000개 정복', ok: () => masteredN() >= 1000 },
+  { id: 'wall', n: '도서관의 주인', d: '모든 단어 정복', ok: () => masteredN() >= TIERS.reduce((a, t) => a + t.words.length, 0) },
 ];
+const masteredN = () => TIERS.reduce((a, t) => a + t.words.filter(isMastered).length, 0);
 const topAch = () => { const a = ACH.filter(x => meta.ach[x.id]); return a.length ? a[a.length - 1].n : ''; };
 const RANKS = [[7000, 'VIP', 0.15], [3000, 'GOLD', 0.10], [1000, 'SILVER', 0.05], [0, 'BRONZE', 0]];
 const shopRank = () => RANKS.find(r => (meta.spent || 0) >= r[0]);
@@ -484,7 +490,7 @@ function newGame(ci, only, day, stage = 0) { // only: 이 단어들만 낸다(�
   S = {
     course: only ? { name: day ? `DAY ${day}` : '리벤지 매치' } : COURSES[ci], ci, only, day, stage, st: STAGES[stage], pools: [], sifuAt: only ? 0 : /[?&]sifu\b/.test(location.search) ? 20 : Math.random() < 0.15 ? 140 : 0, paused: false, over: false, time: 0, kills: 0,
     level: 1, xp: 0, need: 6, lvCd: 0, fireT: 0, combo: 0, bestCombo: 0, shake: 0, stop: 0, fever: 0, novaT: 0,
-    right: 0, wrong: 0, tierStat: TIERS.map(() => ({ r: 0, w: 0 })), missed: [], review: [], asked: new Set(), qn: 0, recent: [],
+    right: 0, wrong: 0, tierStat: TIERS.map(() => ({ r: 0, w: 0 })), missed: [], review: [], recall: [], found: [], asked: new Set(), qn: 0, recent: [],
     charge: 0, chargeNeed: 30 * (1 - meta.up.charge * 0.08), rerolls: meta.up.reroll, revive: meta.up.revive, newMastered: 0, chestsOpened: 0, ups: {}, revLog: [], bossKills: 0, score: 0, bossLog: [], missedAll: [],
     spawnAcc: SPAWN.map(() => 0), rings: RINGS.slice(), bosses: day ? [] : pickBosses().map((b, i) => STAGES[stage].skin ? { ...b, skin: STAGES[stage].skin + 'b' + (i + 1), name: STAGES[stage].bossNames[i] } : b), finalK: 'boss', warn: null, boss: null, arena: null,
     p: { x: 0, y: 0, r: 14, hp: 100 + meta.up.hp * 10, maxHp: 100 + meta.up.hp * 10, speed: 195 * (1 + meta.up.spd * 0.03), dmg: 2 * (1 + meta.up.atk * 0.1), rate: 0.42, shots: 1, pierce: 0, magnet: 125 * (1 + meta.up.mag * 0.1), inv: 0, orbit: 0, aoe: 0, frost: 0, drone: 0, boom: 0, nun: 0, face: 1, walk: 0 },
@@ -500,11 +506,15 @@ function newGame(ci, only, day, stage = 0) { // only: 이 단어들만 낸다(�
 
 // ---------- 출제 ----------
 function pickWord(noRev) {
-  S.qn++; S.noEcho = !!noRev;
-  // 틀린 단어는 두세 문제 뒤에 다시 나온다. 단, 최근 네 문제 중 둘이 리벤지였으면 한 번 쉰다(복습만 하다 판이 끝나지 않게).
-  const again = noRev ? S.review.find(r => r.due <= S.qn && !r.echo) : S.revLog.slice(-4).filter(Boolean).length >= 2 ? null : S.review.find(r => r.due <= S.qn);
-  S.revenge = !!again && !again.echo && !noRev; if (!noRev) S.revLog.push(S.revenge); S.echo = again && again.echo ? again.mode || 'toKo' : null; S.soft = !!S.echo;
+  S.qn++;
+  // 틀린 단어는 네 문제 뒤에 다시 나온다. 단, 최근 네 문제 중 둘이 리벤지였으면 한 번 쉰다(복습만 하다 판이 끝나지 않게).
+  const again = noRev ? S.review.find(r => r.due <= S.qn) : S.revLog.slice(-4).filter(Boolean).length >= 2 ? null : S.review.find(r => r.due <= S.qn);
+  S.revenge = !!again && !noRev; if (!noRev) S.revLog.push(S.revenge); S.flip = null; S.soft = false;
   if (again) { S.review.splice(S.review.indexOf(again), 1); return again.w; }
+  if (noRev) { // 연타는 이번 판에 갓 맞힌 단어를 반대 방향으로 한 번 더 떠올리게 한다(승급은 없다). 처음 보는 단어를 찍는 일도 그만큼 줄어든다.
+    const r = S.recall.find(r => r.qn <= S.qn - 4 && r.w !== S.lastW);
+    if (r && Math.random() < 0.7) { S.recall.splice(S.recall.indexOf(r), 1); S.flip = r.mode === 'toEn' ? 'toKo' : 'toEn'; S.soft = true; return r.w; }
+  }
   if (S.day) { // Day 판: 아직 안 나온 단어부터 낸다. 다 나온 뒤에는 아래 규칙(약한 단어부터)으로 돈다.
     const fresh = S.only.filter(w => !S.asked.has(w.en) && w !== S.lastW);
     if (fresh.length) return fresh[Math.floor(Math.random() * fresh.length)];
@@ -558,8 +568,10 @@ function distractors(w) {
 }
 // 정답/오답의 규칙 처리(화면과 분리해 자동 테스트에서도 같은 경로를 쓴다)
 function applyAnswer(w, ok, fast) {
-  const was = isMastered(w), firstTime = !S.asked.has(w.en);
+  const was = isMastered(w), firstTime = !S.asked.has(w.en), brandNew = !stats[w.en], soft = S.soft;
   record(w.en, ok, S.soft, S.strong); S.soft = false; S.strong = false;
+  if (ok && !soft && box(w.en) <= 2) S.recall.push({ w, mode: S.qMode, qn: S.qn }); // 아직 덜 익은 단어는 연타에서 한 번 더 만난다
+  if (ok && brandNew) S.found.push(w); // 이번 판에 처음 손에 넣은 단어
   // 맞힌 단어는 그 판에 다시 묻지 않는다(다음 복습은 다른 날의 몫)
   S.asked.add(w.en); S.lastW = w; S.recent.push(ok); if (S.recent.length > 10) S.recent.shift();
   const ts = S.tierStat[w.tier];
@@ -593,7 +605,8 @@ const optButtons = (opts, toEn) => `<div class="opts">${opts.map((o, i) => `<but
 function quiz() {
   S.paused = true;
   const w = pickWord(), revenge = S.revenge; let limit = ((S.lvQ = (S.lvQ || 0) + 1) <= 1 ? 18 : 12) + meta.up.think; // 첫 문제는 여유 있게
-  const r = Math.random(), mode = S.echo === 'toEn' ? 'toKo' : S.echo ? 'toEn' : canListen() && r < 0.12 && !NO_LISTEN.has(w.en) ? 'listen' : r < 0.6 ? 'toKo' : 'toEn';
+  const r = Math.random(), b = box(w.en), lis = !stats[w.en] ? 0.08 : b >= 2 ? 0.18 : 0.12, ko = !stats[w.en] ? 0.75 : b >= 2 ? 0.35 : 0.5; // 처음 보는 단어는 읽고 고르기부터, 익을수록 떠올리기와 듣기로
+  const mode = canListen() && r < lis && !NO_LISTEN.has(w.en) ? 'listen' : Math.random() < ko ? 'toKo' : 'toEn';
   S.qMode = mode;
   const opts = shuffle([w, ...distractors(w)]), tier = TIERS[w.tier];
   const qText = mode === 'listen' ? '<span id="rp" style="cursor:pointer">🔊<span style="display:block;font-size:.42em;line-height:1.3;font-weight:500">두 번 들려준다 · 누르면 다시</span></span><button id="nh" class="mini" style="display:block;margin:8px auto 0">🔇 안 들려 · 글자로 보기</button>' : mode === 'toKo' ? qEn(w) : qKo(w);
@@ -664,7 +677,7 @@ function spellRush() {
     }
   };
   const next = () => {
-    const w = pickWord(true), toEn = Math.random() < 0.4; S.qMode = toEn ? 'toEn' : 'toKo'; const opts = shuffle([w, ...distractors(w)]), tq = qnow();
+    const w = pickWord(true), toEn = S.flip ? S.flip === 'toEn' : Math.random() < 0.4; S.qMode = toEn ? 'toEn' : 'toKo'; const opts = shuffle([w, ...distractors(w)]), tq = qnow();
     panel(`<div class="panel rushp"><div class="tag">⚡ 필살 주문 ${hits + 1}/${RUSH_N} · 틀리면 거기서 발사</div>
       <div class="rush">${SPELLS.slice(1).map((sp, i) => `<i class="${i < hits ? 'on' : ''}" style="--c:${sp.c}">${sp.name}</i>`).join('')}</div>
       <div class="q">${toEn ? qKo(w) : qEn(w)}</div>${optButtons(opts, toEn)}
@@ -1106,6 +1119,7 @@ function end(win, quit) {
     <div class="cells"><div><b>${S.right}/${total}</b>명중 ${acc}%</div><div><b>${S.bestCombo}</b>최고 콤보</div><div><b>${num(S.kills)}</b>처치</div><div><b>${S.bossKills}/${S.day ? 1 : 3}</b>보스</div><div><b>${mm}:${ss}</b>${win ? '클리어' : '생존'}</div><div><b style="color:#ffd75e">+${gold + daily}</b>골드</div></div>
     ${daily ? `<p style="color:#ffd75e">🔥 ${meta.streak}일 연속! 보너스 +${daily} 골드 · 내일은 +${20 * Math.min(meta.streak + 1, 7)}</p>` : ''}
     <p>${tiers}${S.newMastered ? ` · <span style="color:#8ef0a0">새로 정복 +${S.newMastered}</span>` : ''}</p>
+    ${S.found.length ? `<p>🃏 새 단어 ${S.found.length}장 획득</p><div class="wrong-list found">${S.found.map(w => `<div data-en="${w.en}"><b>${w.en}</b> ${koFull(w)}</div>`).join('')}</div>` : ''}
     ${S.missedAll.length ? `<p>🎯 놓친 놈 ${S.missedAll.length} · 리벤지 명단 등록</p><div class="wrong-list">${S.missedAll.map(w => `<div data-en="${w.en}"><b>${w.en}</b> ${koFull(w)}</div>`).join('')}</div>` : total ? '<p>퍼펙트! 하나도 안 놓쳤다</p>' : ''}
     <button id="again" class="wide gold big">${S.day && win ? '👑 다른 DAY 고르기' : nextSt ? `▶ STAGE ${stage + 2} · ${STAGES[stage + 1].name}` : '한 판 더!'}</button>
     <div class="row"><button id="share">📸 자랑하기</button><button id="home">처음으로</button></div></div>`);
