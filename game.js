@@ -603,9 +603,9 @@ function quiz() {
     S.strong = ok && mode === 'toEn' && qnow() - t0 < 4000;
     applyAnswer(w, ok, fast);
     if (btns.length) btns[opts.indexOf(w)].classList.add('ok');
-    if (mode === 'toEn') speak(w.en);
+    if (mode === 'toEn' || (ok && mode === 'toKo')) speak(w.en); /* 맞힌 단어는 소리로 한 번 더 */
     if (ok) {
-      sfx('correct');
+      S.got = w; sfx('correct');
       fb.style.color = '#58e08f';
       fb.innerHTML = `명중! <b>${w.en}</b> ${koFull(w)} <b style="color:#ffd75e">+${num(S.lastPts)}</b>${fast ? ' · ⚡스피드 보너스' : ''}${S.combo % 5 === 0 ? `<br>🔥 ${S.combo}콤보! 피버 발동` : S.combo % 3 === 0 ? `<br>${S.combo}콤보! 체력 +10` : ''}`;
       setTimeout(() => { if (S && !S.over) showUpgrades(revenge); }, 550);
@@ -689,10 +689,10 @@ const EVO_MAT = { orbit: 'storm', dmg: 'storm', aoe: 'rain', shots: 'rain', pier
 const EVO_NAME = { storm: '책 폭풍', rain: '유성우', lance: '번개 창' };
 function showUpgrades(bonus, avoid) {
   const n = 3 + meta.up.pick4, all = upgradeChoices(14), fresh = all.filter(u => u.evo || !avoid || !avoid.includes(u.n)), picks = (fresh.length >= n ? fresh : all).slice(0, n); // 다시 뽑으면 방금 본 것은 빼고 준다
-  panel(`<div class="panel"><div class="tag">${bonus === 'lock' ? '🔓 한 번에 열었다! 하나 고르면 하나 더' : '강화를 골라라'}</div>
+  panel(`<div class="panel">${S.got ? `<div class="got"><b>${S.got.en}</b><span>${koFull(S.got)}</span></div>` : ''}<div class="tag">${bonus === 'lock' ? '🔓 한 번에 열었다! 하나 고르면 하나 더' : '강화를 골라라'}</div>
     <div class="opts col" style="margin-top:12px">${picks.map((u, i) => `<button class="${u.evo || isFinal(u) ? 'gold evo' : ''}"><b>${i + 1}</b>${isFinal(u) && u.fn ? u.fn : u.n}${u.evo || u.spare ? '' : ` <i class="ulv">${isFinal(u) ? '최종 진화' : 'Lv.' + ((S.ups[u.n] || 0) + 1)}</i>`} <small>${isFinal(u) ? u.fd : u.d}${EVO_MAT[u.k] && !S.p[EVO_MAT[u.k]] ? ' · 🔗 ' + EVO_NAME[EVO_MAT[u.k]] + ' 재료' : ''}</small></button>`).join('')}</div>${S.rerolls > 0 && picks.some(u => !u.spare) ? `<button id="rr" class="wide" style="margin-top:10px">🎲 다시 뽑기 (${S.rerolls})</button>` : ''}</div>`, true);
   const t0 = performance.now();
-  const take = i => { if (!picks[i] || performance.now() - t0 < 400) return; const got = applyUp(picks[i]); if (bonus) { const u = applyUp(rnd(upgradeChoices())); S.texts.push({ hud: true, still: true, y: H * 0.36, t: 2.2, s: bonus === 'lock' ? '🔓 한 번에 열었다 · 보너스' : '🔁 리벤지 보너스', c: '#ffd75e', big: true }, { hud: true, still: true, y: H * 0.36 + 30, t: 2.2, s: u.n + (u.final ? ' · 최종 진화' : ''), c: '#ffd75e', big: true }); } resume(); burst(); powerUp(got); };
+  const take = i => { if (!picks[i] || performance.now() - t0 < 400) return; const got = applyUp(picks[i]); if (bonus) { const u = applyUp(rnd(upgradeChoices())); S.texts.push({ hud: true, still: true, y: H * 0.36, t: 2.2, s: bonus === 'lock' ? '🔓 한 번에 열었다 · 보너스' : '🔁 리벤지 보너스', c: '#ffd75e', big: true }, { hud: true, still: true, y: H * 0.36 + 30, t: 2.2, s: u.n + (u.final ? ' · 최종 진화' : ''), c: '#ffd75e', big: true }); } if (S.got) { S.gotShow = { w: S.got, until: S.time + 3.2 }; S.got = null; } /* 방금 맞힌 단어가 발밑에 잠깐 남는다 */ resume(); burst(); powerUp(got); };
   [...ui.querySelectorAll('.opts button')].forEach((b, i) => b.onclick = () => take(i));
   const rr = document.getElementById('rr'); if (rr) rr.onclick = () => { if (performance.now() - t0 < 400) return; S.rerolls--; sfx('gem'); showUpgrades(bonus, picks.map(u => u.n)); };
   onKey = k => { if (k >= '1' && k <= '4') take(+k - 1); else if (k === 'r' && rr) rr.onclick(); };
@@ -993,7 +993,7 @@ function openLock(w) {
     slots.forEach((el, k) => { el.textContent = w.en[k]; el.className = ok || k < got ? 'on' : 'miss'; }); btns.forEach(b => b.disabled = true);
     if (ok) {
       S.asked.add(w.en); S.right++; S.tierStat[w.tier].r++; S.p.hp = Math.min(S.p.maxHp, S.p.hp + (slips ? 15 : 25)); sfx('correct'); fb.style.color = '#58e08f';
-      fb.innerHTML = `철컥! <b>${w.en}</b> ${koFull(w)}`;
+      S.got = w; fb.innerHTML = `철컥! <b>${w.en}</b> ${koFull(w)}`;
       setTimeout(() => { if (S && !S.over) { sfx('chest'); showUpgrades(slips ? false : 'lock'); } }, 650); // 한 번도 안 틀리면 보상 2배
     } else {
       S.wrong++; S.tierStat[w.tier].w++; if (!S.missedAll.includes(w)) S.missedAll.push(w);
@@ -1689,6 +1689,10 @@ function draw(now) {
   g.globalAlpha = 1;
   // 효과에 묻히면 안 되는 것들을 맨 위에 다시: 주인공, 보스의 시전 표시, 경고 원 테두리, 적 탄
   g.globalAlpha = S.dying ? Math.max(0, S.dying) : p.inv > 0 && Math.floor(p.inv * 14) % 2 ? 0.4 : 1; heroDraw(now); g.globalAlpha = 1;
+  if (S.gotShow && S.gotShow.until > S.time && !S.dying) { // 방금 맞힌 단어와 뜻
+    const left = S.gotShow.until - S.time, up = Math.min(1, (3.2 - left) / 0.25); g.globalAlpha = Math.min(1, left / 0.6); g.textAlign = 'center';
+    label(S.gotShow.w.en, p.x, p.y + 92 - up * 14, '#ffd75e', F(28)); label(S.gotShow.w.ko, p.x, p.y + 118 - up * 14, '#fff', F(18)); /* 강화 이름이 머리 위에 뜨므로 발밑에 */ g.globalAlpha = 1;
+  }
   for (const z of S.zones) { g.strokeStyle = '#ff5c6f'; g.lineWidth = 4; g.beginPath(); g.arc(z.x, z.y, z.r, 0, 7); g.stroke(); }
   for (const b of S.eb) { glow(b.x, b.y, b.r + 7, '#ff3030', 0.4); g.fillStyle = '#ff4040'; g.beginPath(); g.arc(b.x, b.y, b.r + 1, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(b.x, b.y, b.r - 4, 0, 7); g.fill(); }
   if (S.upFx) { // 강화 획득: 빛기둥과 번갈아 퍼지는 고리
