@@ -463,8 +463,8 @@ const STAGES = [
   { name: '잊힌 도서관', tag: '몸풀기 · 잡몹 러시', bg: 'ground', rate: {}, floor: 1, hp: 1, dmg: 1, size: 1, elite: 0.07, poison: 0, gem: 1, spd: 1, boss: 1 },
   { name: '잉크 궁수의 탑', tag: '멀리서 쏘는 적 · 책과 부메랑이 탄을 막는다', bg: 'ground2', rate: { slime: 0.4, bat: 0.4, imp: 4.5 }, impFrom: 25, floor: 0.4, hp: 1, dmg: 0.7, size: 1, elite: 0.07, poison: 0, gem: 1.3, spd: 1.03, boss: 1.1, dim: 0.22, oc: '#2a1600', skin: 's2_', mc: '#ffb84a', bossNames: ['궁수 대장', '쇠뇌 골렘', '잉크 궁수왕'] },
   { name: '독 늪 서고', tag: '죽으면 독을 남기는 적 · 서리가 독을 얼린다', bg: 'ground3', rate: {}, floor: 1, hp: 1.05, dmg: 1, size: 1, elite: 0.07, poison: 0.3, gem: 1.15, spd: 1.05, boss: 1.15, dim: 0.1, oc: '#e9b8ff', skin: 's3_', mc: '#7bd84a', bossNames: ['늪 두꺼비 대왕', '독버섯 마녀', '늪의 괴수'] },
-  { name: '정예의 전당', tag: '적은 수, 강한 적 · 폭발이 갑옷을 깬다', bg: 'ground4', rate: { slime: 0.3, bat: 0.3, imp: 0.5, golem: 0.6 }, floor: 0.35, hp: 2.76, dmg: 1.27, size: 1.25, elite: 0.16, poison: 0, gem: 3, spd: 1.23, boss: 1.3, armor: true, dim: 0.08, oc: '#ffffff', skin: 's4_', mc: '#ff4a5c', bossNames: ['흑철 대장군', '쌍검 처형자', '핏빛 왕'] },
-  { name: '별의 서고', tag: '전부 다 나온다 · 보석을 모으면 별똥별', bg: 'ground5', rate: { imp: 2, golem: 1 }, impFrom: 75, floor: 1, hp: 1.27, dmg: 1.1, size: 1, elite: 0.12, poison: 0.12, gem: 1.1, spd: 1.21, boss: 1.25, star: true, dim: 0.15, oc: '#8ff4ff', skin: 's5_', mc: '#b98aff', bossNames: ['별자리 거인', '혜성 마법사', '천구의 용'] },
+  { name: '정예의 전당', tag: '적은 수, 강한 적 · 폭발이 갑옷을 깬다', bg: 'ground4', rate: { slime: 0.3, bat: 0.3, imp: 0.5, golem: 0.6 }, floor: 0.35, hp: 2.76, dmg: 1.27, size: 1.25, elite: 0.16, poison: 0, gem: 3, spd: 1.23, boss: 1.3, bossUp: [1.1, 1.15, 1.1], armor: true, dim: 0.08, oc: '#ffffff', skin: 's4_', mc: '#ff4a5c', bossNames: ['흑철 대장군', '쌍검 처형자', '핏빛 왕'] },
+  { name: '별의 서고', tag: '전부 다 나온다 · 보석을 모으면 별똥별', bg: 'ground5', rate: { imp: 2, golem: 1 }, impFrom: 75, floor: 1, hp: 1.27, dmg: 1.1, size: 1, elite: 0.12, poison: 0.12, gem: 1.1, spd: 1.21, boss: 1.25, bossUp: [1.1, 1.15, 1.1], star: true, dim: 0.15, oc: '#8ff4ff', skin: 's5_', mc: '#b98aff', bossNames: ['별자리 거인', '혜성 마법사', '천구의 용'] },
 ];
 function newGame(ci, only, day, stage = 0) { // only: 이 단어들만 낸다(리벤지 매치). day: 그 단어들이 Day 묶음이면 그 번호(1부터)
   S = {
@@ -1164,6 +1164,7 @@ function director(dt) {
       const dps = p.dmg * p.shots / p.rate * (p.lance ? 1.5 : 1) + p.orbit * 3 * (p.storm ? 2.5 : 1) + (p.rain ? p.dmg * 2 : 0) + p.frost * 2 + p.drone * (p.dmg * 0.8 + 2) + p.boom * (p.dmg * 0.5 + 1), tough = clamp(dps * (b.final ? 30 : 18) / b.hp, 0.7, b.final ? 1.35 : 1.2); // 센 빌드에는 더 단단하게: 몇 초 만에 녹지 않도록
       const a = Math.random() * 6.283, e = spawnAt(b, p.x + Math.cos(a) * 280, p.y + Math.sin(a) * 280, tough);
       e.boss = true; e.cd = 2.5; e.cd2 = 5; e.state = 'chase'; e.hp = e.maxHp = Math.round(e.hp * 1.25 * (1 + S.stage * 0.2) * newbie()); if (b.guest) { e.cd = 1.2; e.hp = e.maxHp = Math.round((220 + S.level * 45) * (1 + S.stage * 0.2) * Math.min(2, tough)); } e.dmg = Math.round(e.dmg * 1.15 * newbie() * (!S.stage && S.bossKills === 0 && !b.guest ? 0.9 : 1)); // 보스 체력 +25%, 피해 +15%
+      if (S.st.bossUp) { const [bs, bh, bd] = S.st.bossUp; e.speed *= bs; e.hp = e.maxHp = Math.round(e.hp * bh); e.dmg = Math.round(e.dmg * bd); } // 뒤 스테이지 보스: 속도·체력·피해 배율
       S.ward = !!meta.up.shield; S.boss = e; S.arena = { x: p.x, y: p.y, r: H > W ? W / 2 - 8 : H / 2 - 46 }; S.bossT0 = S.time; S.shake = 0.3; sfx('boss');
     }
   }
