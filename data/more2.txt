@@ -12,17 +12,17 @@ anticipate:동:기대하다;내다보다
 apparent:형:명백한;외견상의
 assess:동:판단하다;산정하다
 assume:동:추정하다;떠맡다
-attribute:명/동:특성;~의 탓으로 돌리다
+attribute:동/명:속성;특성
 biased:형:치우친;선입견이 있는
 capacity:명:능력;수용력
-circumstance:명:상황;환경
+circumstance:명:환경;사정
 cognitive:형:인식의;인지적인
 coincide:동:일치하다;부합하다
 collapse:동/명:무너지다;쓰러짐
 commit:동:전념하다;약속하다
 compensate:동:보충하다;메우다
 component:명:부품;성분
-comprehend:동:이해하다;알아듣다
+comprehend:동:파악하다;포함하다
 conceal:동:감추다;비밀로 하다
 conclude:동:끝내다;체결하다
 confirm:동:확정하다;굳히다
@@ -46,8 +46,8 @@ deserve:동:누릴 자격이 있다;마땅하다
 devote:동:헌신하다;쏟다
 dimension:명:크기;측면
 diminish:동:감소시키다;약화시키다
-discipline:명/동:훈련;징계하다
-distinct:형:별개의;구별되는
+discipline:명/동:학문 분야;징계하다
+distinct:형:뚜렷한;구별되는
 distort:동:비틀다;일그러뜨리다
 diverse:형:여러 가지의;서로 다른
 dominate:동:우세하다;장악하다
@@ -55,13 +55,13 @@ eliminate:동:없애다;탈락시키다
 emerge:동:나타나다;드러나다
 enhance:동:높이다;강화하다
 enormous:형:막대한;엄청난
-ensure:동:확실하게 하다;반드시 ~하게 하다
+ensure:동:반드시 ~하게 하다;보장하다
 estimate:동/명:어림잡다;견적
 evolve:동:발달하다;진전시키다
 exaggerate:동:부풀리다;과대평가하다
 exclude:동:배제하다;차단하다
 exploit:동/명:이용하다;업적
-expose:동:드러내다;폭로하다
+expose:동:폭로하다;위험에 처하게 하다
 extend:동:넓히다;뻗다
 external:형:외적인;대외적인
 facilitate:동:촉진하다;돕다
@@ -69,14 +69,14 @@ fundamental:형/명:기본적인;기본 원칙
 generate:동:만들어 내다;낳다
 guarantee:동/명:보장하다;보증서
 hypothesis:명:가정;추측
-illustrate:동:삽화를 넣다;예를 들어 설명하다
+illustrate:동:삽화를 넣다;예시하다
 implement:동/명:시행하다;도구
 imply:동:함축하다;내포하다
 impose:동:강요하다;지우다
 incentive:명:동기;보상금
 inevitable:형:피할 수 없는;필연적인
 inherent:형:고유의;타고난
-inhibit:동:방해하다;금하다
+inhibit:동:억제하다;막다
 initial:형/명:처음의;머리글자
 insight:명:통찰;이해
 integrate:동:합치다;융합하다
@@ -85,7 +85,7 @@ isolate:동:분리하다;격리하다
 justify:동:옳음을 보여주다;해명하다
 legitimate:형:정당한;적법한
 modify:동:변경하다;수식하다
-neglect:동/명:소홀히 하다;태만
+neglect:동/명:방치하다;태만
 obstacle:명:방해물;장애
 perceive:동:지각하다;여기다
 perspective:명:시각;원근법
@@ -114,20 +114,15 @@ undergo:동:경험하다;받다
 vulnerable:형:상처 입기 쉬운;연약한
 withdraw:동:물러나다;인출하다
 administration:명:관리;정부
-anxiety:명:걱정;염려
 appetite:명:욕구;입맛
-architecture:명:건축 양식;구조
-assignment:명:임무;배정
-civilization:명:문명 사회;문명 세계
-conference:명:학회;협의
+civilization:명:문명화;문명 세계
 density:명:농도;밀집도
 depression:명:불경기;낙담
 destiny:명:숙명;운
 disability:명:신체적 제약;불리한 조건
 discrimination:명:구별;식별력
-drought:명:물 부족;결핍
+drought:명:물 부족;부족 사태
 emission:명:방출;배기가스
-emperor:명:제왕;군주
 era:명:연대;시기
 expedition:명:탐험;탐험대
 extinction:명:소멸;절멸
@@ -140,9 +135,8 @@ glacier:명:얼음 강;빙하 지대
 habitat:명:거주지;자생지
 heritage:명:전통;물려받은 것
 inhabitant:명:거주자;서식 동물
-intelligence:명:정보;지성
 majority:명:과반수;대부분
-minority:명:소수 집단;소수파
+minority:명:소수 집단;미성년
 mammal:명:젖먹이 동물;포유동물
 mechanism:명:기계 장치;구조
 mineral:명/형:무기물;광물의
@@ -154,16 +148,14 @@ obligation:명:책임;의무감
 organism:명:생물;유기적 조직
 particle:명:미립자;극소량
 peasant:명:농부;시골 사람
-philosophy:명:인생관;철학적 사고
 physician:명:의사;의학 전문가
 predator:명:약탈자;육식 동물
 priority:명:우선권;최우선 과제
 profession:명:직업;전문 직종
-punishment:명:벌;형벌
 radiation:명:복사;방사능
 recession:명:경기 후퇴;물러남
 refugee:명:피난민;망명자
-revenue:명:세입;수입
+revenue:명:수입;세입
 ritual:명/형:의식;의례적인
 scarcity:명:부족;결핍
 sculpture:명:조각;조소
@@ -187,15 +179,13 @@ colony:명:군집;집단
 combat:명/동:싸움;싸우다
 commerce:명:무역;거래
 compassion:명:동정심;측은함
-compound:명/형:혼합물;합성의
+compound:명/동:합성의;악화시키다
 corporation:명:법인;회사
 courtesy:명:공손함;호의
-criminal:명/형:범인;범죄의
 cuisine:명:요리법;음식
 curriculum:명:교과 과정;이수 과목
 defect:명/동:결점;망명하다
-departure:명:떠남;벗어남
-deposit:명/동:보증금;맡기다
+deposit:명/동:매장층;보증금
 descendant:명:자손;후예
 diagnosis:명:진찰;분석
 dialect:명:사투리;지방어
@@ -208,7 +198,7 @@ faculty:명:능력;학부
 fertilizer:명:거름;퇴비
 flaw:명:흠;결함
 formula:명:방식;분유
-fraction:명:일부;조각
+fraction:명:분수;조각
 friction:명:불화;갈등
 geometry:명:기하;도형
 hardship:명:어려움;곤궁
@@ -216,12 +206,12 @@ hemisphere:명:반구체;뇌의 반구
 hostage:명:볼모;잡힌 사람
 hygiene:명:청결;보건
 infrastructure:명:사회 기반 시설;하부 구조
-inquiry:명:조사;질문
+inquiry:명:문의;조사
 interval:명:틈;쉬는 시간
 jury:명:심사위원단;배심
 lawsuit:명:고소;재판
 legislation:명:법률;법령
-lifespan:명:일생;살아 있는 기간
+lifespan:명:일생;사용 기간
 livestock:명:가축류;기르는 짐승
 magnitude:명:크기;중요성
 margin:명:가장자리;차이
@@ -232,20 +222,20 @@ monopoly:명:독차지;전매
 norm:명:표준;일반적인 것
 outbreak:명:발생;창궐
 output:명:생산량;출력
-parliament:명:의회;입법부
+parliament:명:국회;입법부
 patent:명/형:특허권;명백한
 pedestrian:명/형:도보 여행자;평범한
 peninsula:명:반도 지역;바다로 뻗은 땅
 pesticide:명:농약;살충 약품
 pioneer:명/동:선구자;개척하다
-plot:명/동:음모;꾸미다
-premise:명:가정;전제 조건
+plot:명/동:음모;작은 땅
+premise:명:가정;부지
 prey:명/동:사냥감;잡아먹다
 recipient:명:받는 사람;수상자
 remedy:명/동:해결책;바로잡다
 republic:명:공화제;공화 국가
 reservoir:명:저장소;축적
-sphere:명:구;영역
+sphere:명:영역;범위
 stereotype:명/동:틀에 박힌 생각;정형화하다
 surplus:명/형:흑자;과잉의
 tenant:명:임차인;소작인
@@ -262,7 +252,6 @@ workforce:명:노동 인구;전 직원
 worship:명/동:예배;숭배하다
 adolescent:명/형:십 대;사춘기의
 accomplish:동:성취하다;해내다
-approve:동:찬성하다;인가하다
 assemble:동:모으다;모이다
 assert:동:주장하다;내세우다
 assign:동:맡기다;할당하다
@@ -271,31 +260,30 @@ attain:동:이루다;도달하다
 betray:동:누설하다;드러내다
 boost:동/명:증가시키다;격려
 breed:동/명:번식하다;품종
-compromise:동/명:양보하다;타협안
+compromise:동/명:타협안;손상시키다
 confine:동:제한하다;국한하다
 conquer:동:극복하다;이기다
 cope:동:극복하다;잘 처리하다
 correspond:동:서신을 주고받다;해당하다
 descend:동:유래하다;물려받다
 devise:동:창안하다;궁리하다
-disclose:동:밝히다;드러내다
-dismiss:동:묵살하다;해산시키다
+disclose:동:폭로하다;밝히다
+dismiss:동:해고하다;해산시키다
 dissolve:동:해산하다;용해되다
 dwell:동:살다;곰곰이 생각하다
 elect:동:선택하다;뽑다
-embrace:동:받아들이다;포함하다
-enclose:동:둘러싸다;에워싸다
+embrace:동:껴안다;포함하다
+enclose:동:동봉하다;에워싸다
 endure:동:참다;지속되다
-enforce:동:강요하다;집행하다
+enforce:동:시행하다;강요하다
 engage:동:참여하다;약혼하다
 extract:동/명:뽑다;발췌
 fasten:동:매다;잠그다
 flee:동:도망치다;피하다
-govern:동:지배하다;다스리다
+govern:동:다스리다;좌우하다
 grasp:동/명:이해하다;파악
 illuminate:동:밝히다;설명하다
 imitate:동:흉내 내다;본뜨다
-insist:동:고집하다;요구하다
 invade:동:침입하다;침해하다
 irritate:동:화나게 하다;자극하다
 liberate:동:풀어주다;자유롭게 하다
@@ -309,7 +297,7 @@ overlook:동:내려다보다;눈감아 주다
 overwhelm:동:제압하다;휩싸다
 penetrate:동:침투하다;꿰뚫어 보다
 proceed:동:계속하다;진행하다
-prompt:동/형:자극하다;즉각적인
+prompt:동/형:촉발하다;즉각적인
 recruit:동/명:채용하다;신병
 refrain:동/명:자제하다;후렴
 renew:동:새롭게 하다;재개하다
@@ -319,7 +307,6 @@ retreat:동/명:물러서다;휴양지
 revise:동:수정하다;복습하다
 revive:동:소생하다;부활시키다
 specify:동:구체화하다;상술하다
-summarize:동:간추리다;개괄하다
 supervise:동:관리하다;지도하다
 surrender:동/명:포기하다;항복
 transmit:동:전염시키다;전하다
@@ -336,7 +323,7 @@ authentic:형:진짜의;믿을 만한
 awkward:형:곤란한;서투른
 chronic:형:고질적인;장기적인
 civil:형:민간의;정중한
-competent:형:유능한;능숙한
+competent:형:능숙한;적격의
 comprehensive:형:종합적인;이해력 있는
 compulsory:형:강제적인;필수의
 conservative:형/명:보수의;보수주의자
@@ -358,7 +345,6 @@ fatal:형:죽음을 초래하는;파멸적인
 federal:형:연방 정부의;연합의
 fertile:형:생식력 있는;풍부한
 fierce:형:격렬한;맹렬한
-financial:형:금융의;재무의
 finite:형:한정된;한계가 있는
 frank:형:숨김없는;노골적인
 genetic:형:유전학의;유전자의
@@ -379,13 +365,10 @@ minimal:형:아주 적은;최소한의
 modest:형:적당한;수수한
 mutual:형:서로의;공동의
 naive:형:세상 물정 모르는;고지식한
-optimistic:형:낙천적인;희망적인
-pessimistic:형:염세적인;부정적인
-practical:형:실용적인;현실적인
+practical:형:현실적인;사실상의
 prior:형:이전의;우선하는
 prominent:형:두드러진;중요한
 radical:형/명:근본적인;과격주의자
-random:형:임의의;닥치는 대로의
 reliable:형:신뢰할 수 있는;확실한
 rigid:형:엄격한;단단한
 sensible:형:현명한;실용적인
@@ -401,10 +384,9 @@ toxic:형:독성의;해로운
 transparent:형:명백한;솔직한
 tremendous:형:거대한;굉장한
 universal:형:일반적인;전 세계의
-vain:형:헛된;자만하는
+vain:형:허영심 많은;자만하는
 valid:형:타당한;법적으로 유효한
 verbal:형:말의;동사의
-visual:형:시각적인;눈으로 보는
 vital:형:생명의;활기찬
 voluntary:형:자원봉사의;임의의
 worthwhile:형:보람 있는;할 만한
@@ -414,7 +396,6 @@ consequently:부:그 결과;따라서
 furthermore:부:게다가;뿐만 아니라
 hence:부:이런 이유로;지금부터
 likewise:부:똑같이;또한
-occasionally:부:때때로;이따금
 otherwise:부:다르게;그 외에는
 presumably:부:아마;추정상
 simultaneously:부:일제히;같은 시간에
@@ -423,20 +404,18 @@ thus:부:이렇게;그러므로
 virtually:부:거의;가상으로
 beforehand:부:사전에;앞서
 namely:부:다시 말해;말하자면
-abruptly:부:갑자기;퉁명스럽게
+abruptly:부:돌연히;퉁명스럽게
 regardless:부:개의치 않고;어쨌든
 utterly:부:철저히;아주
 fairly:부:공정하게;상당히
 subsequently:부:그 뒤에;이어서
-steadily:부:착실히;끊임없이
-temporarily:부:잠시;임시로
 primarily:부:우선;본래
 concise:형:간명한;짧은
 relevant:형:적절한;의미 있는
 irrelevant:형:상관없는;부적절한
 ultimately:부:결국;마침내
 literally:부:말 그대로;정말로
-essentially:부:본질적으로;기본적으로
+essentially:부:근본적으로;사실상
 permanently:부:영원히;항구적으로
 thoroughly:부:완전히;빈틈없이
 strictly:부:엄밀히;절대로
@@ -447,7 +426,7 @@ prosperity:명:번창;부유
 humility:명:겸허;겸양
 interference:명:참견;방해
 migration:명:이동;이민
-decay:명/동:부식;썩다
+decay:명/동:쇠퇴;썩다
 innovation:명:쇄신;새로운 방법
 intimate:형:사적인;깊은
 clarify:동:분명하게 하다;해명하다
@@ -459,3 +438,51 @@ hazardous:형:위태로운;유해한
 setback:명:좌절;후퇴
 drawback:명:결점;문제점
 collision:명:부딪침;대립
+cease:동:그치다;끝나다
+emit:동:내뿜다;발산하다
+vacant:형:빈;공석의
+prosper:동:번창하다;성공하다
+tolerate:동:참다;견디다
+accelerate:동:빨라지다;촉진하다
+anonymous:형:이름 없는;특색 없는
+ethical:형:도덕적인;도덕상의
+fragile:형:연약한;허약한
+illusion:명:착각;오해
+impulse:명:충격;자극
+inferior:형/명:하위의;아랫사람
+persist:동:고집하다;계속되다
+trivial:형:하찮은;평범한
+empathy:명:감정 이입;동감
+dilemma:명:진퇴양난;궁지
+adolescence:명:사춘기;청춘
+antibiotic:명/형:항생 물질;항생의
+bias:명/동:치우침;편견을 갖게 하다
+biodiversity:명:생물의 다양성;종 다양성
+clarity:명:명확성;맑음
+excess:명/형:초과;여분의
+expertise:명:전문 기술;노하우
+framework:명:뼈대;체제
+inequality:명:불균등;부등식
+intake:명:흡입;섭취량
+outlook:명:관점;경치
+offspring:명:자식;새끼
+scope:명:여지;기회
+symmetry:명:균형;조화
+variable:명/형:변인;변하기 쉬운
+deficit:명:부족;결손
+momentum:명:가속도;운동량
+narrative:명/형:이야기;이야기체의
+transparency:명:명료성;공개성
+enrich:동:부유하게 하다;질을 높이다
+collective:형/명:공동의;공동체
+partial:형:불공평한;편애하는
+optimal:형:최선의;가장 바람직한
+simultaneous:형:동시에 일어나는;일제히 하는
+solely:부:단지;단독으로
+excessively:부:지나치게;너무
+inevitably:부:불가피하게;아니나 다를까
+deliberately:부:일부러;신중하게
+comparatively:부:상대적으로;비교해서
+collectively:부:공동으로;모두 함께
+seemingly:부:외견상;보기에는
+nonetheless:부:그렇지만;그래도

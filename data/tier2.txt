@@ -12,17 +12,17 @@ anticipate:예상하다
 apparent:분명한
 assess:평가하다
 assume:가정하다
-attribute:속성
+attribute:~의 탓으로 돌리다
 biased:편향된
 capacity:용량
-circumstance:사정
+circumstance:상황
 cognitive:인지의
 coincide:동시에 일어나다
 collapse:붕괴하다
 commit:저지르다
 compensate:보상하다
 component:구성 요소
-comprehend:파악하다
+comprehend:이해하다
 conceal:숨기다
 conclude:결론짓다
 confirm:확인하다
@@ -47,7 +47,7 @@ devote:바치다
 dimension:차원
 diminish:줄어들다
 discipline:규율
-distinct:뚜렷한
+distinct:별개의
 distort:왜곡하다
 diverse:다양한
 dominate:지배하다
@@ -55,7 +55,7 @@ eliminate:제거하다
 emerge:출현하다
 enhance:향상시키다
 enormous:거대한
-ensure:보장하다
+ensure:확실히 하다
 estimate:추정하다
 evolve:진화하다
 exaggerate:과장하다
@@ -69,14 +69,14 @@ fundamental:근본적인
 generate:발생시키다
 guarantee:보증하다
 hypothesis:가설
-illustrate:예시하다
+illustrate:예를 들어 설명하다
 implement:실행하다
 imply:암시하다
 impose:부과하다
 incentive:장려책
 inevitable:불가피한
 inherent:내재하는
-inhibit:억제하다
+inhibit:저해하다
 initial:초기의
 insight:통찰력
 integrate:통합하다
@@ -85,7 +85,7 @@ isolate:고립시키다
 justify:정당화하다
 legitimate:합법적인
 modify:수정하다
-neglect:방치하다
+neglect:소홀히 하다
 obstacle:장애물
 perceive:인식하다
 perspective:관점
@@ -114,12 +114,8 @@ undergo:겪다
 vulnerable:취약한
 withdraw:철회하다
 administration:행정
-anxiety:불안
 appetite:식욕
-architecture:건축
-assignment:과제
 civilization:문명
-conference:회의
 density:밀도
 depression:우울증
 destiny:운명
@@ -127,7 +123,6 @@ disability:장애
 discrimination:차별
 drought:가뭄
 emission:배출
-emperor:황제
 era:시대
 expedition:원정
 extinction:멸종
@@ -140,7 +135,6 @@ glacier:빙하
 habitat:서식지
 heritage:유산
 inhabitant:주민
-intelligence:지능
 majority:다수
 minority:소수
 mammal:포유류
@@ -154,16 +148,14 @@ obligation:의무
 organism:유기체
 particle:입자
 peasant:농민
-philosophy:철학
 physician:내과 의사
 predator:포식자
 priority:우선순위
 profession:전문직
-punishment:처벌
 radiation:방사선
 recession:불경기
 refugee:난민
-revenue:매출
+revenue:수익
 ritual:의례
 scarcity:희소성
 sculpture:조각품
@@ -190,11 +182,9 @@ compassion:연민
 compound:화합물
 corporation:기업
 courtesy:예의
-criminal:범죄자
 cuisine:요리
 curriculum:교육과정
 defect:결함
-departure:출발
 deposit:예금
 descendant:후손
 diagnosis:진단
@@ -208,7 +198,7 @@ faculty:교수진
 fertilizer:비료
 flaw:결점
 formula:공식
-fraction:분수
+fraction:일부
 friction:마찰
 geometry:기하학
 hardship:고난
@@ -216,7 +206,7 @@ hemisphere:반구
 hostage:인질
 hygiene:위생
 infrastructure:기반 시설
-inquiry:문의
+inquiry:탐구
 interval:간격
 jury:배심원단
 lawsuit:소송
@@ -232,7 +222,7 @@ monopoly:독점
 norm:규범
 outbreak:발발
 output:산출량
-parliament:국회
+parliament:의회
 patent:특허
 pedestrian:보행자
 peninsula:반도
@@ -245,7 +235,7 @@ recipient:수령인
 remedy:치료법
 republic:공화국
 reservoir:저수지
-sphere:공 모양
+sphere:구체
 stereotype:고정관념
 surplus:잉여
 tenant:세입자
@@ -262,7 +252,6 @@ workforce:노동력
 worship:숭배
 adolescent:청소년
 accomplish:완수하다
-approve:승인하다
 assemble:조립하다
 assert:단언하다
 assign:배정하다
@@ -278,15 +267,15 @@ cope:대처하다
 correspond:일치하다
 descend:내려가다
 devise:고안하다
-disclose:폭로하다
-dismiss:해고하다
+disclose:공개하다
+dismiss:묵살하다
 dissolve:녹이다
 dwell:거주하다
 elect:선출하다
-embrace:껴안다
-enclose:동봉하다
+embrace:받아들이다
+enclose:둘러싸다
 endure:견디다
-enforce:시행하다
+enforce:법을 집행하다
 engage:관여하다
 extract:추출하다
 fasten:고정하다
@@ -295,7 +284,6 @@ govern:통치하다
 grasp:움켜쥐다
 illuminate:비추다
 imitate:모방하다
-insist:주장하다
 invade:침략하다
 irritate:짜증나게 하다
 liberate:해방하다
@@ -309,7 +297,7 @@ overlook:간과하다
 overwhelm:압도하다
 penetrate:관통하다
 proceed:나아가다
-prompt:촉발하다
+prompt:촉구하다
 recruit:모집하다
 refrain:삼가다
 renew:갱신하다
@@ -319,7 +307,6 @@ retreat:후퇴하다
 revise:개정하다
 revive:되살리다
 specify:명시하다
-summarize:요약하다
 supervise:감독하다
 surrender:항복하다
 transmit:전송하다
@@ -336,7 +323,7 @@ authentic:진품의
 awkward:어색한
 chronic:만성의
 civil:시민의
-competent:역량 있는
+competent:유능한
 comprehensive:포괄적인
 compulsory:의무적인
 conservative:보수적인
@@ -358,7 +345,6 @@ fatal:치명적인
 federal:연방의
 fertile:비옥한
 fierce:사나운
-financial:재정의
 finite:유한한
 frank:솔직한
 genetic:유전의
@@ -379,13 +365,10 @@ minimal:최소의
 modest:겸손한
 mutual:상호 간의
 naive:순진한
-optimistic:낙관적인
-pessimistic:비관적인
-practical:실제적인
+practical:실용적인
 prior:사전의
 prominent:저명한
 radical:급진적인
-random:무작위의
 reliable:믿을 만한
 rigid:경직된
 sensible:분별 있는
@@ -401,10 +384,9 @@ toxic:유독한
 transparent:투명한
 tremendous:엄청난
 universal:보편적인
-vain:허영심 많은
+vain:헛된
 valid:유효한
 verbal:구두의
-visual:시각의
 vital:극히 중요한
 voluntary:자발적인
 worthwhile:가치 있는
@@ -414,7 +396,6 @@ consequently:결과적으로
 furthermore:더 나아가
 hence:그러므로
 likewise:마찬가지로
-occasionally:가끔
 otherwise:그렇지 않으면
 presumably:짐작건대
 simultaneously:동시에
@@ -423,20 +404,18 @@ thus:따라서
 virtually:사실상
 beforehand:미리
 namely:즉
-abruptly:돌연히
+abruptly:갑자기
 regardless:상관없이
 utterly:완전히
 fairly:꽤
 subsequently:그 후에
-steadily:꾸준히
-temporarily:일시적으로
 primarily:주로
 concise:간결한
 relevant:관련 있는
 irrelevant:무관한
 ultimately:궁극적으로
 literally:문자 그대로
-essentially:근본적으로
+essentially:본질적으로
 permanently:영구히
 thoroughly:철저히
 strictly:엄격히
@@ -447,7 +426,7 @@ prosperity:번영
 humility:겸손
 interference:간섭
 migration:이주
-decay:부패
+decay:부식
 innovation:혁신
 intimate:친밀한
 clarify:명확히 하다
@@ -459,3 +438,51 @@ hazardous:위험한
 setback:차질
 drawback:단점
 collision:충돌
+cease:중단하다
+emit:방출하다
+vacant:비어 있는
+prosper:번영하다
+tolerate:용인하다
+accelerate:가속하다
+anonymous:익명의
+ethical:윤리적인
+fragile:깨지기 쉬운
+illusion:환상
+impulse:충동
+inferior:열등한
+persist:지속되다
+trivial:사소한
+empathy:공감
+dilemma:어려운 선택
+adolescence:청소년기
+antibiotic:항생제
+bias:편견
+biodiversity:생물 다양성
+clarity:명료성
+excess:과잉
+expertise:전문 지식
+framework:틀
+inequality:불평등
+intake:섭취
+outlook:전망
+offspring:자손
+scope:범위
+symmetry:대칭
+variable:변수
+deficit:적자
+momentum:추진력
+narrative:서사
+transparency:투명성
+enrich:풍요롭게 하다
+collective:집단의
+partial:부분적인
+optimal:최적의
+simultaneous:동시의
+solely:오직
+excessively:과도하게
+inevitably:필연적으로
+deliberately:고의로
+comparatively:비교적
+collectively:집단적으로
+seemingly:외견상
+nonetheless:그럼에도

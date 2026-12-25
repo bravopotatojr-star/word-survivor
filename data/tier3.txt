@@ -1,5 +1,4 @@
 abolish:폐지하다
-accelerate:가속하다
 adversity:역경
 aesthetic:미적인
 affirm:단언하다
@@ -9,7 +8,6 @@ allocate:할당하다
 ambiguous:모호한
 amplify:증폭하다
 analogy:유추
-anonymous:익명의
 arbitrary:임의의
 articulate:분명히 말하다
 aspiration:열망
@@ -30,55 +28,48 @@ contaminate:오염시키다
 contemplate:숙고하다
 contempt:경멸
 correlate:상관관계가 있다
-counterpart:상대방
+counterpart:대응물
 credibility:신뢰성
 criterion:기준
-cultivate:경작하다
+cultivate:함양하다
 deceive:속이다
-deduce:추론해 내다
+deduce:연역하다
 deliberate:고의적인
 depict:묘사하다
 deteriorate:악화되다
 deviate:벗어나다
-dilemma:어려운 선택
 discard:폐기하다
 discrepancy:불일치
 disguise:변장하다
 disperse:흩어지다
 dispose:처분하다
-disrupt:방해하다
+disrupt:혼란에 빠뜨리다
 doctrine:교리
 elaborate:정교한
 eloquent:유창한
 embody:구현하다
-empathy:공감
 empirical:경험적인
 endeavor:노력하다
 entail:수반하다
 equivalent:동등한
 eradicate:근절하다
 erode:침식하다
-ethical:윤리적인
 evoke:불러일으키다
 exert:발휘하다
 explicit:명시적인
 feasible:실현 가능한
 fluctuate:변동하다
 foster:육성하다
-fragile:깨지기 쉬운
 futile:헛된
 hierarchy:계층
 hinder:저해하다
 hostile:적대적인
-illusion:환상
 immense:막대한
 impair:손상시키다
 implicit:암묵적인
-impulse:충동
 incorporate:포함시키다
 induce:유도하다
 indulge:탐닉하다
-inferior:열등한
 ingenious:독창적인
 innate:타고난
 integrity:진실성
@@ -91,21 +82,20 @@ metaphor:은유
 misconception:오해
 notion:개념
 nurture:양육하다
-obscure:불분명한
+obscure:잘 알려지지 않은
 obsolete:쓸모없게 된
 paradox:역설
-persist:지속되다
 plausible:그럴듯한
 pragmatic:실용적인
 precede:선행하다
-predominant:우세한
+predominant:지배적인
 prevail:우세하다
 profound:심오한
-prolong:장기화하다
+prolong:연장하다
 prone:경향이 있는
-provoke:도발하다
+provoke:유발하다
 reconcile:화해시키다
-refine:정제하다
+refine:다듬다
 resilient:회복력 있는
 retain:보유하다
 scrutinize:면밀히 조사하다
@@ -117,14 +107,12 @@ superficial:피상적인
 susceptible:영향받기 쉬운
 tangible:유형의
 tentative:잠정적인
-trivial:사소한
 undermine:약화시키다
 versatile:다재다능한
 vigorous:활발한
 yield:산출하다
-accountability:책임
-acquisition:획득
-adolescence:청소년기
+accountability:책무
+acquisition:습득
 advent:도래
 affinity:친밀감
 allegiance:충성
@@ -132,7 +120,6 @@ altruism:이타주의
 ambivalence:양가감정
 anecdote:일화
 anomaly:변칙
-antibiotic:항생제
 apathy:무관심
 apparatus:기구
 aptitude:적성
@@ -140,13 +127,10 @@ archive:기록 보관소
 ascent:상승
 aversion:혐오감
 backlash:반발
-bias:편견
-biodiversity:생물 다양성
 blueprint:청사진
 bureaucracy:관료제
 causality:인과 관계
 censorship:검열
-clarity:명료성
 coalition:연합
 coercion:강압
 cognition:인지
@@ -156,13 +140,12 @@ conception:구상
 configuration:배열
 congestion:혼잡
 connotation:함축
-contention:논쟁
+contention:주장
 continuum:연속체
 convergence:수렴
 conviction:확신
 cortex:피질
 cue:단서
-deficit:적자
 deforestation:삼림 벌채
 delusion:망상
 deterrent:억제책
@@ -176,15 +159,12 @@ enlightenment:계몽
 entity:실체
 equilibrium:평형
 equity:공정
-excess:과잉
 exemption:면제
 expenditure:지출
-expertise:전문 지식
 fallacy:오류
 fertility:비옥함
 fidelity:충실함
 foresight:선견지명
-framework:틀
 gratification:만족감
 grievance:불만
 hindsight:뒤늦은 깨달음
@@ -194,10 +174,8 @@ immunity:면역
 implication:함의
 inclination:의향
 indifference:냉담
-inequality:불평등
 inertia:관성
 initiative:주도권
-intake:섭취
 irony:반어
 irrigation:관개
 jurisdiction:관할권
@@ -207,18 +185,14 @@ literacy:문해력
 longevity:장수
 malnutrition:영양실조
 metabolism:신진대사
-momentum:추진력
 morale:사기
 mortality:사망률
 mutation:돌연변이
-narrative:서사
 novelty:참신함
 nuance:미묘한 차이
 nuisance:골칫거리
 obsession:집착
-offspring:자손
-outlook:전망
-paradigm:이론의 틀
+paradigm:인식 체계
 parasite:기생충
 peril:심각한 위험
 plight:곤경
@@ -239,7 +213,6 @@ remnant:잔재
 restraint:자제
 rhetoric:수사학
 rigor:엄격함
-scope:범위
 sediment:퇴적물
 sentiment:정서
 shortcoming:단점
@@ -252,7 +225,6 @@ stance:입장
 stigma:오명
 subsidy:보조금
 surveillance:감시
-symmetry:대칭
 synthesis:합성
 tariff:관세
 temperament:기질
@@ -260,12 +232,10 @@ testimony:증언
 threshold:한계점
 tolerance:관용
 trajectory:궤적
-transparency:투명성
 turmoil:혼란
 upheaval:격변
 utility:효용
 validity:타당성
-variable:변수
 velocity:속도
 verdict:평결
 vicinity:부근
@@ -304,17 +274,16 @@ deploy:배치하다
 designate:지정하다
 deter:단념시키다
 devastate:황폐화하다
-differentiate:차별화하다
+differentiate:구별하다
 dilute:희석하다
 discern:분간하다
 discriminate:차별하다
-displace:몰아내다
+displace:대체하다
 divert:딴 데로 돌리다
 elicit:이끌어 내다
 embed:끼워 넣다
 encompass:아우르다
 endorse:승인하다
-enrich:풍요롭게 하다
 envision:마음에 그리다
 evade:회피하다
 exemplify:예시가 되다
@@ -349,11 +318,11 @@ perish:죽다
 perpetuate:영속시키다
 pervade:스며들다
 ponder:곰곰이 생각하다
-presume:짐작하다
+presume:가정하다
 proclaim:선포하다
 procrastinate:꾸물거리다
 proliferate:급증하다
-propel:나아가게 하다
+propel:추진하다
 recede:물러나다
 rectify:바로잡다
 refute:반박하다
@@ -381,13 +350,12 @@ withstand:버티다
 abrupt:갑작스러운
 adjacent:인접한
 adverse:불리한
-affluent:풍족한
+affluent:부유한
 ample:넉넉한
 arid:건조한
 auditory:청각의
 barren:불모의
 candid:솔직한
-collective:집단의
 conscientious:성실한
 consecutive:연이은
 conspicuous:눈에 띄는
@@ -430,27 +398,24 @@ latent:잠재적인
 lenient:너그러운
 linear:선형의
 lucrative:수익성 좋은
-mandatory:강제적인
+mandatory:의무적인
 marginal:주변부의
 meticulous:꼼꼼한
 monetary:화폐의
 monotonous:단조로운
 mundane:일상적인
-negligible:무시해도 될
+negligible:무시해도 될 정도의
 oblivious:의식하지 못하는
-optimal:최적의
 overt:공공연한
-partial:부분적인
 perpetual:영구적인
 preliminary:예비의
 prevalent:만연한
 prudent:신중한
 relentless:가차 없는
-renowned:명성 있는
+renowned:유명한
 robust:튼튼한
 rudimentary:기초적인
 sedentary:앉아서 지내는
-simultaneous:동시의
 sparse:드문드문한
 spatial:공간의
 static:정적인
@@ -471,33 +436,25 @@ wary:경계하는
 allegedly:주장에 따르면
 arguably:거의 틀림없이
 coincidentally:우연히
-collectively:집단적으로
-comparatively:비교적
 conversely:반대로
 correspondingly:상응하여
-deliberately:고의로
-excessively:과도하게
-exclusively:오로지
+exclusively:독점적으로
 explicitly:명시적으로
 implicitly:암묵적으로
-inadvertently:무심코
+inadvertently:의도치 않게
 incidentally:그런데
 indefinitely:무기한으로
-inevitably:필연적으로
 inherently:본질적으로
 instantaneously:즉각적으로
 intuitively:직관적으로
 invariably:예외 없이
 ironically:얄궂게도
 markedly:현저하게
-nonetheless:그럼에도
 notoriously:악명 높게
 paradoxically:역설적으로
-predominantly:대부분
+predominantly:주로
 readily:손쉽게
 respectively:각각
-seemingly:외견상
-solely:오직
 strikingly:눈에 띄게
 substantially:상당히
 unconsciously:무의식적으로

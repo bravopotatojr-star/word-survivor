@@ -20,7 +20,6 @@ behave:행동하다
 bother:괴롭히다
 capable:유능한
 career:경력
-cause:원인
 citizen:시민
 comfort:위안
 compete:경쟁하다
@@ -42,8 +41,6 @@ demand:요구
 deny:부인하다
 desire:욕구
 device:장치
-disease:질병
-distance:거리
 distinguish:구별하다
 donate:기부하다
 economy:경제
@@ -65,11 +62,11 @@ focus:집중하다
 function:기능
 generous:관대한
 global:세계적인
-gradually:점차
+gradually:서서히
 grateful:고마워하는
 identify:식별하다
 ignore:무시하다
-impact:충격
+impact:영향
 indicate:나타내다
 individual:개인
 industry:산업
@@ -90,7 +87,6 @@ organize:조직하다
 overcome:극복하다
 positive:긍정적인
 predict:예측하다
-prefer:선호하다
 pressure:압력
 promote:촉진하다
 react:반응하다
@@ -102,7 +98,6 @@ significant:중대한
 source:출처
 struggle:분투하다
 threat:위협
-ability:능력
 absolute:절대적인
 academic:학문의
 access:접근
@@ -140,11 +135,11 @@ attempt:시도
 award:상
 bare:벌거벗은
 bargain:흥정
-basis:기초
+basis:근거
 beg:간청하다
 bend:구부리다
 bet:내기
-blame:비난하다
+blame:~을 탓하다
 bless:축복하다
 bold:대담한
 bond:유대
@@ -161,7 +156,6 @@ candidate:후보자
 capture:포획하다
 casual:격식 없는
 category:범주
-cease:중단하다
 ceremony:의식
 cheat:부정행위하다
 chemical:화학의
@@ -194,7 +188,6 @@ convey:전달하다
 council:의회
 creature:생물
 credit:신용
-crime:범죄
 critical:비판적인
 currency:화폐
 current:현재의
@@ -219,7 +212,7 @@ digest:소화하다
 disabled:장애가 있는
 disadvantage:단점
 disappoint:실망시키다
-discourage:낙담시키다
+discourage:단념시키다
 display:전시하다
 dispute:분쟁
 distribute:분배하다
@@ -227,7 +220,7 @@ district:구역
 document:문서
 domestic:국내의
 draft:초안
-drag:끌다
+drag:질질 끌다
 dramatic:극적인
 drown:익사하다
 duty:의무
@@ -237,12 +230,10 @@ edit:편집하다
 election:선거
 element:요소
 embarrass:당황하게 하다
-emit:방출하다
 employ:고용하다
 encounter:마주치다
-enemy:적
 entertain:즐겁게 하다
-enthusiasm:열정
+enthusiasm:열의
 envy:부러워하다
 equipment:장비
 eventually:결국
@@ -288,7 +279,6 @@ frustrate:좌절시키다
 fulfill:이행하다
 fund:기금
 funeral:장례식
-furniture:가구
 gain:획득하다
 gap:격차
 gaze:응시하다
@@ -351,7 +341,6 @@ internal:내부의
 interrupt:끼어들다
 invest:투자하다
 investigate:조사하다
-item:항목
 justice:정의
 keen:예리한
 labor:노동
@@ -422,9 +411,9 @@ owe:빚지다
 oxygen:산소
 pace:속도
 pale:창백한
-panic:극심한 공포
+panic:공황
 particular:특정한
-passion:정열
+passion:열정
 passive:수동적인
 pause:잠시 멈추다
 peak:절정
@@ -454,18 +443,15 @@ priest:성직자
 primitive:원시적인
 principal:교장
 principle:원리
-prison:감옥
 privilege:특권
 procedure:절차
 process:과정
 professional:전문적인
-professor:교수
 profit:수익
 progress:진보
 proper:올바른
 property:재산
 proportion:비율
-prosper:번영하다
 protest:항의하다
 proverb:속담
 psychology:심리학
@@ -495,7 +481,7 @@ register:등록하다
 regular:규칙적인
 regulate:규제하다
 reject:거부하다
-release:석방하다
+release:방출하다
 relieve:완화하다
 religion:종교
 remarkable:놀랄 만한
@@ -520,7 +506,6 @@ reward:보상
 risk:위험
 rival:경쟁자
 rob:강탈하다
-role:역할
 routine:일과
 row:줄
 rub:문지르다
@@ -601,7 +586,6 @@ swear:맹세하다
 swing:흔들다
 sympathy:동정심
 symptom:증상
-talent:재능
 target:표적
 task:과업
 tax:세금
@@ -619,7 +603,6 @@ thrill:전율
 tide:조수
 tight:꽉 끼는
 tissue:조직
-tolerate:용인하다
 tough:힘든
 trace:흔적
 trade:무역
@@ -642,7 +625,6 @@ universe:우주
 urban:도시의
 urge:촉구하다
 urgent:긴급한
-vacant:비어 있는
 vague:막연한
 vary:달라지다
 vast:광대한
@@ -668,7 +650,7 @@ witness:목격자
 barely:간신히
 nearly:거의
 merely:단지
-somewhat:다소
+somewhat:어느 정도
 approximately:대략
 moreover:게다가
 nevertheless:그럼에도 불구하고
@@ -683,7 +665,6 @@ somehow:어떻게든
 frequently:자주
 largely:대체로
 slightly:약간
-
 analyze:분석하다
 appropriate:적합한
 conduct:수행하다
@@ -724,3 +705,30 @@ vaccine:예방 주사
 overseas:해외로
 instantly:즉시
 excel:뛰어나다
+obvious:명백한
+evidence:증거
+determine:결정하다
+affect:영향을 미치다
+require:필요로 하다
+remain:남아 있다
+punishment:처벌
+conference:회의
+assignment:과제
+departure:출발
+approve:승인하다
+insist:고집하다
+occasionally:가끔
+summarize:요약하다
+emperor:황제
+criminal:범죄자
+financial:재정의
+visual:시각의
+anxiety:불안
+architecture:건축
+intelligence:지능
+philosophy:철학
+random:무작위의
+optimistic:낙관적인
+pessimistic:비관적인
+steadily:꾸준히
+temporarily:일시적으로

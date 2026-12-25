@@ -119,7 +119,6 @@ support:지지하다
 tradition:전통
 volunteer:자원봉사자
 achieve:성취하다
-affect:영향을 미치다
 attitude:태도
 available:이용 가능한
 challenge:도전
@@ -132,12 +131,10 @@ courage:용기
 depend:의존하다
 describe:서술하다
 destroy:파괴하다
-determine:결심하다
 disaster:재난
 emotion:감정
 encourage:격려하다
 especially:특히
-evidence:증거
 expect:기대하다
 familiar:익숙한
 generation:세대
@@ -150,7 +147,6 @@ material:재료
 mention:언급하다
 method:방법
 notice:알아차리다
-obvious:명백한
 opportunity:기회
 ordinary:평범한
 participate:참여하다
@@ -164,9 +160,7 @@ recognize:알아보다
 reduce:줄이다
 refuse:거절하다
 relationship:관계
-remain:남아 있다
 replace:교체하다
-require:필요로 하다
 responsible:책임이 있는
 satisfy:만족시키다
 similar:비슷한
@@ -257,7 +251,7 @@ garbage:쓰레기
 gate:대문
 gift:선물
 goal:목표
-grade:성적
+grade:학년
 ground:땅
 guest:손님
 guide:안내인
@@ -438,7 +432,7 @@ break:깨뜨리다
 breathe:숨 쉬다
 build:짓다
 burn:태우다
-bury:묻다
+bury:땅에 묻다
 cancel:취소하다
 carry:나르다
 cheer:응원하다
@@ -482,7 +476,7 @@ hunt:사냥하다
 hurry:서두르다
 hurt:다치게 하다
 join:가입하다
-keep:지키다
+keep:유지하다
 knock:두드리다
 last:마지막의
 lead:이끌다
@@ -505,7 +499,7 @@ pour:붓다
 praise:칭찬하다
 pray:기도하다
 press:누르다
-pretend:척하다
+pretend:~인 척하다
 print:인쇄하다
 pull:당기다
 push:밀다
@@ -578,7 +572,7 @@ pack:짐을 싸다
 publish:출판하다
 quit:그만두다
 regret:후회하다
-remove:치우다
+remove:제거하다
 scream:비명을 지르다
 scratch:긁다
 sew:바느질하다
@@ -632,7 +626,7 @@ flat:평평한
 foolish:어리석은
 free:자유로운
 fresh:신선한
-friendly:다정한
+friendly:친근한
 full:가득 찬
 funny:웃기는
 gentle:온화한
@@ -729,7 +723,7 @@ almost:거의
 anyway:어쨌든
 carefully:주의 깊게
 certainly:틀림없이
-clearly:또렷하게
+clearly:분명히
 easily:쉽게
 even:심지어
 exactly:정확히
@@ -792,4 +786,17 @@ telescope:망원경
 anniversary:기념일
 jealous:질투하는
 journalist:기자
-geography:지리학
+geography:지리
+ability:능력
+cause:원인
+disease:질병
+distance:거리
+enemy:적
+prefer:선호하다
+item:항목
+role:역할
+crime:범죄
+talent:재능
+prison:감옥
+professor:교수
+furniture:가구
