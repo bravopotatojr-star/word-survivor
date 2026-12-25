@@ -605,7 +605,7 @@ function quiz() {
     if (btns.length) btns[opts.indexOf(w)].classList.add('ok');
     if (mode === 'toEn' || (ok && mode === 'toKo')) speak(w.en); /* 맞힌 단어는 소리로 한 번 더 */
     if (ok) {
-      S.got = w; sfx('correct');
+      S.got = w; S.gotNew = box(w.en) <= 2; /* 아직 덜 익은 단어일수록 크게 보여 준다 */ sfx('correct');
       fb.style.color = '#58e08f';
       fb.innerHTML = `명중! <b>${w.en}</b> ${koFull(w)} <b style="color:#ffd75e">+${num(S.lastPts)}</b>${fast ? ' · ⚡스피드 보너스' : ''}${S.combo % 5 === 0 ? `<br>🔥 ${S.combo}콤보! 피버 발동` : S.combo % 3 === 0 ? `<br>${S.combo}콤보! 체력 +10` : ''}`;
       setTimeout(() => { if (S && !S.over) showUpgrades(revenge); }, 550);
@@ -689,12 +689,13 @@ const EVO_MAT = { orbit: 'storm', dmg: 'storm', aoe: 'rain', shots: 'rain', pier
 const EVO_NAME = { storm: '책 폭풍', rain: '유성우', lance: '번개 창' };
 function showUpgrades(bonus, avoid) {
   const n = 3 + meta.up.pick4, all = upgradeChoices(14), fresh = all.filter(u => u.evo || !avoid || !avoid.includes(u.n)), picks = (fresh.length >= n ? fresh : all).slice(0, n); // 다시 뽑으면 방금 본 것은 빼고 준다
-  panel(`<div class="panel">${S.got ? `<div class="got"><b>${S.got.en}</b><span>${koFull(S.got)}</span></div>` : ''}<div class="tag">${bonus === 'lock' ? '🔓 한 번에 열었다! 하나 고르면 하나 더' : '강화를 골라라'}</div>
-    <div class="opts col" style="margin-top:12px">${picks.map((u, i) => `<button class="${u.evo || isFinal(u) ? 'gold evo' : ''}"><b>${i + 1}</b>${isFinal(u) && u.fn ? u.fn : u.n}${u.evo || u.spare ? '' : ` <i class="ulv">${isFinal(u) ? '최종 진화' : 'Lv.' + ((S.ups[u.n] || 0) + 1)}</i>`} <small>${isFinal(u) ? u.fd : u.d}${EVO_MAT[u.k] && !S.p[EVO_MAT[u.k]] ? ' · 🔗 ' + EVO_NAME[EVO_MAT[u.k]] + ' 재료' : ''}</small></button>`).join('')}</div>${S.rerolls > 0 && picks.some(u => !u.spare) ? `<button id="rr" class="wide" style="margin-top:10px">🎲 다시 뽑기 (${S.rerolls})</button>` : ''}</div>`, true);
+  const gw = S.got, lead = !gw || avoid ? 0 : S.gotNew ? 450 : 250, guard = Math.max(400, lead + 150); // lead: 단어만 보이는 시간(다시 뽑을 때는 없다). guard: 그동안의 입력은 받지 않는다
+  panel(`<div class="panel${lead ? ' stage' : ''}" style="--d:${lead}ms">${gw ? `<div class="got${avoid ? ' still' : LOW || !S.gotNew ? ' lite' : ''}" style="--gap:${Math.min(25, Math.floor(280 / gw.en.length))}ms"><em>단어 획득</em><b>${[...gw.en].map((c, i) => `<i style="--i:${i}">${c}</i>`).join('')}</b><span>${koFull(gw)}</span></div>` : ''}<div class="tag">${bonus === 'lock' ? '🔓 한 번에 열었다! 하나 고르면 하나 더' : '강화를 골라라'}</div>
+    <div class="opts col" style="margin-top:12px">${picks.map((u, i) => `<button style="--i:${i}" class="${u.evo || isFinal(u) ? 'gold evo' : ''}"><b>${i + 1}</b>${isFinal(u) && u.fn ? u.fn : u.n}${u.evo || u.spare ? '' : ` <i class="ulv">${isFinal(u) ? '최종 진화' : 'Lv.' + ((S.ups[u.n] || 0) + 1)}</i>`} <small>${isFinal(u) ? u.fd : u.d}${EVO_MAT[u.k] && !S.p[EVO_MAT[u.k]] ? ' · 🔗 ' + EVO_NAME[EVO_MAT[u.k]] + ' 재료' : ''}</small></button>`).join('')}</div>${S.rerolls > 0 && picks.some(u => !u.spare) ? `<button id="rr" class="wide" style="margin-top:10px">🎲 다시 뽑기 (${S.rerolls})</button>` : ''}</div>`, true);
   const t0 = performance.now();
-  const take = i => { if (!picks[i] || performance.now() - t0 < 400) return; const got = applyUp(picks[i]); if (bonus) { const u = applyUp(rnd(upgradeChoices())); S.texts.push({ hud: true, still: true, y: H * 0.36, t: 2.2, s: bonus === 'lock' ? '🔓 한 번에 열었다 · 보너스' : '🔁 리벤지 보너스', c: '#ffd75e', big: true }, { hud: true, still: true, y: H * 0.36 + 30, t: 2.2, s: u.n + (u.final ? ' · 최종 진화' : ''), c: '#ffd75e', big: true }); } if (S.got) { S.gotShow = { w: S.got, until: S.time + 3.2 }; S.got = null; } /* 방금 맞힌 단어가 발밑에 잠깐 남는다 */ resume(); burst(); powerUp(got); };
+  const take = i => { if (!picks[i] || performance.now() - t0 < guard) return; const got = applyUp(picks[i]); if (bonus) { const u = applyUp(rnd(upgradeChoices())); S.texts.push({ hud: true, still: true, y: H * 0.36, t: 2.2, s: bonus === 'lock' ? '🔓 한 번에 열었다 · 보너스' : '🔁 리벤지 보너스', c: '#ffd75e', big: true }, { hud: true, still: true, y: H * 0.36 + 30, t: 2.2, s: u.n + (u.final ? ' · 최종 진화' : ''), c: '#ffd75e', big: true }); } if (S.got) { S.gotShow = { w: S.got, t0: performance.now(), full: S.gotNew }; S.got = null; } /* 방금 맞힌 단어가 화면 위쪽에 한 번 더 찍힌다 */ resume(); burst(); powerUp(got); };
   [...ui.querySelectorAll('.opts button')].forEach((b, i) => b.onclick = () => take(i));
-  const rr = document.getElementById('rr'); if (rr) rr.onclick = () => { if (performance.now() - t0 < 400) return; S.rerolls--; sfx('gem'); showUpgrades(bonus, picks.map(u => u.n)); };
+  const rr = document.getElementById('rr'); if (rr) rr.onclick = () => { if (performance.now() - t0 < guard) return; S.rerolls--; sfx('gem'); showUpgrades(bonus, picks.map(u => u.n)); };
   onKey = k => { if (k >= '1' && k <= '4') take(+k - 1); else if (k === 'r' && rr) rr.onclick(); };
 }
 function resume() { clearInterval(quizTimer); panel(''); onKey = null; S.paused = false; S.lastQ = S.time; S.texts = S.texts.filter(t => t.s !== 'LEVEL UP!'); touch.dx = touch.cx - touch.ox; touch.dy = touch.cy - touch.oy; S.p.inv = Math.max(S.p.inv, 1.5); }
@@ -993,7 +994,7 @@ function openLock(w) {
     slots.forEach((el, k) => { el.textContent = w.en[k]; el.className = ok || k < got ? 'on' : 'miss'; }); btns.forEach(b => b.disabled = true);
     if (ok) {
       S.asked.add(w.en); S.right++; S.tierStat[w.tier].r++; S.p.hp = Math.min(S.p.maxHp, S.p.hp + (slips ? 15 : 25)); sfx('correct'); fb.style.color = '#58e08f';
-      S.got = w; fb.innerHTML = `철컥! <b>${w.en}</b> ${koFull(w)}`;
+      S.got = w; S.gotNew = true; fb.innerHTML = `철컥! <b>${w.en}</b> ${koFull(w)}`;
       setTimeout(() => { if (S && !S.over) { sfx('chest'); showUpgrades(slips ? false : 'lock'); } }, 650); // 한 번도 안 틀리면 보상 2배
     } else {
       S.wrong++; S.tierStat[w.tier].w++; if (!S.missedAll.includes(w)) S.missedAll.push(w);
@@ -1563,6 +1564,28 @@ function stamp(s, x, y, color, px) {
   }
   g.drawImage(c, x - c.w / 2, y - c.h / 2, c.w, c.h);
 }
+// 방금 맞힌 단어를 화면 위쪽 고정 자리에 크게 찍는다: 글자가 차례로 떨어지며 흰빛으로 번쩍 → 금색, 한 박자 뒤에 뜻
+function gotDraw(now) {
+  const q = S.gotShow; if (!q || S.dying) return;
+  const full = q.full && !LOW, dur = q.full ? 2000 : 1100, t = now - q.t0; if (t > dur || t < 0) { S.gotShow = null; return; }
+  const en = q.w.en, y0 = H * 0.22, out = Math.max(0, (t - (dur - 400)) / 400), rise = -out * 10;
+  let px = 34; g.font = F(px); const maxW = W * 0.8, w0 = g.measureText(en).width; if (w0 > maxW) { px = Math.max(20, Math.floor(px * maxW / w0)); g.font = F(px); }
+  g.textAlign = 'left'; g.globalAlpha = 1 - out;
+  const tw = g.measureText(en).width, back = k => 1 + 2.7 * Math.pow(k - 1, 3) + 1.7 * Math.pow(k - 1, 2); // easeOutBack
+  const sc = 1 + 0.8 * (1 - back(Math.min(1, t / 180))), gap = full ? Math.min(30, 240 / en.length) : 0;
+  const fill = t < 180 ? '#ffffff' : t < 260 ? '#fff6cf' : '#ffd75e';
+  g.save(); g.translate(W / 2, y0 + rise); g.scale(sc, sc); g.lineJoin = 'round';
+  let x = -tw / 2;
+  for (let i = 0; i < en.length; i++) {
+    const c = en[i], k = full ? Math.min(1, Math.max(0, (t - i * gap) / 150)) : 1, cw = g.measureText(c).width;
+    if (k > 0) { const dy = -12 * (1 - k); g.globalAlpha = (1 - out) * k; g.lineWidth = 9; g.strokeStyle = 'rgba(255,123,60,.6)'; g.strokeText(c, x, dy); g.lineWidth = 4; g.strokeStyle = 'rgba(0,0,0,.9)'; g.strokeText(c, x, dy); g.fillStyle = fill; g.fillText(c, x, dy); }
+    x += cw;
+  }
+  g.restore(); g.textAlign = 'center';
+  if (full && t > 180 && t < 520) { const k = (t - 180) / 340; g.globalAlpha = (1 - k) * (1 - out); g.fillStyle = '#fff3a8'; for (let i = 0; i < 8; i++) { const sd = i < 4 ? -1 : 1, a = (i % 4 - 1.5) * 0.5; g.fillRect(W / 2 + sd * (tw / 2 + 6 + k * 34 * Math.cos(a)) - 2, y0 - px * 0.35 + Math.sin(a) * k * 34 - 2, 4, 4); } } // 양 끝에서 튀는 불티
+  if (t > 350) { const k = Math.min(1, (t - 350) / 150); g.globalAlpha = k * (1 - out); label(q.w.ko, W / 2, y0 + rise + 28 + 8 * (1 - k), '#fff', F(19)); } // 뜻은 한 박자 늦게: 그 사이에 먼저 떠올리게
+  g.globalAlpha = 1;
+}
 function label(s, x, y, color, font) { g.font = font; g.lineWidth = 4; g.strokeStyle = 'rgba(0,0,0,.85)'; g.strokeText(s, x, y); g.fillStyle = color; g.fillText(s, x, y); }
 function arrow(tx, ty, color, mark) { // 화면 밖 목표를 가리키는 화살표
   const p = S.p, a = Math.atan2(ty - p.y, tx - p.x), m = 46, x = clamp(W / 2 + Math.cos(a) * 1e4, m, W - m), y = clamp(H / 2 + Math.sin(a) * 1e4, m + 70, H - m - 60);
@@ -1689,10 +1712,6 @@ function draw(now) {
   g.globalAlpha = 1;
   // 효과에 묻히면 안 되는 것들을 맨 위에 다시: 주인공, 보스의 시전 표시, 경고 원 테두리, 적 탄
   g.globalAlpha = S.dying ? Math.max(0, S.dying) : p.inv > 0 && Math.floor(p.inv * 14) % 2 ? 0.4 : 1; heroDraw(now); g.globalAlpha = 1;
-  if (S.gotShow && S.gotShow.until > S.time && !S.dying) { // 방금 맞힌 단어와 뜻
-    const left = S.gotShow.until - S.time, up = Math.min(1, (3.2 - left) / 0.25); g.globalAlpha = Math.min(1, left / 0.6); g.textAlign = 'center';
-    label(S.gotShow.w.en, p.x, p.y + 92 - up * 14, '#ffd75e', F(28)); label(S.gotShow.w.ko, p.x, p.y + 118 - up * 14, '#fff', F(18)); /* 강화 이름이 머리 위에 뜨므로 발밑에 */ g.globalAlpha = 1;
-  }
   for (const z of S.zones) { g.strokeStyle = '#ff5c6f'; g.lineWidth = 4; g.beginPath(); g.arc(z.x, z.y, z.r, 0, 7); g.stroke(); }
   for (const b of S.eb) { glow(b.x, b.y, b.r + 7, '#ff3030', 0.4); g.fillStyle = '#ff4040'; g.beginPath(); g.arc(b.x, b.y, b.r + 1, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(b.x, b.y, b.r - 4, 0, 7); g.fill(); }
   if (S.upFx) { // 강화 획득: 빛기둥과 번갈아 퍼지는 고리
@@ -1775,6 +1794,7 @@ function draw(now) {
     }
   }
   if (S.freeze > 0) { g.globalAlpha = 1; g.fillStyle = 'rgba(120,220,255,' + Math.min(0.14, S.freeze * 0.1) + ')'; g.fillRect(0, 0, W, H); } // 시간 정지 중에는 화면이 푸르스름하다
+  gotDraw(now);
   const rows = []; // 큰 글씨가 같은 높이에 겹치면 아래로 민다
   for (const x of S.texts) if (x.hud) { let y = x.y; while (rows.some(r => Math.abs(r - y) < 40)) y += 42; rows.push(y); g.globalAlpha = Math.min(1, x.t * 2); label(x.s, W / 2, y, x.c, F(Math.round((x.big ? 32 : 24) * (x.pop ? 1 + Math.max(0, 1 - (x.t0 - x.t) / 0.22) * 0.7 : 1)))); } // pop: 튀어나오며 커졌다 줄어든다
   g.globalAlpha = 1;

@@ -22,8 +22,21 @@
   .panel p { margin: 6px 0; color: #b9c3e6; font-size: 15px; line-height: 1.5; }
   .copy { font-size: 11px; color: #6d7aa8; margin: 6px 0 0; letter-spacing: .5px; }
   .tag { font-size: 14px; color: #ffd75e; letter-spacing: 1px; }
-  .got { margin: 0 0 12px; padding: 8px 12px; border-radius: 12px; background: #12301f; border: 1px solid #58e08f66; }
-  .got b { display: block; font-size: 26px; color: #8ff0b4; letter-spacing: .5px; } .got span { font-size: 15px; color: #d8f5e3; } /* 방금 맞힌 단어 */
+  /* 방금 맞힌 단어: 전리품처럼 번쩍 나오고, 강화 선택지는 그다음에 올라온다 */
+  .got { position: relative; overflow: hidden; margin: 0 0 12px; padding: 6px 12px 10px; border-radius: 12px; background: linear-gradient(#2b2611, #171a33); border: 2px solid #ffd75e; animation: gotPop .28s cubic-bezier(.2,1.6,.4,1) both, gotFlash .34s ease-out both; }
+  .got em { display: block; font-style: normal; font-family: var(--disp); font-size: 12px; letter-spacing: 2px; color: #ffd75e; }
+  .got b { display: block; font-size: 30px; line-height: 1.15; color: #fff3c4; letter-spacing: .5px; }
+  .got b i { display: inline-block; font-style: normal; animation: gotDrop .22s cubic-bezier(.2,1.4,.4,1) both; animation-delay: calc(var(--i) * var(--gap, 25ms)); }
+  .got span { display: block; font-size: 15px; color: #e8ecff; animation: gotKo .18s ease-out .28s both; }
+  .got::after { content: ''; position: absolute; top: 0; bottom: 0; left: -45%; width: 40%; background: linear-gradient(100deg, transparent, #ffffff55, transparent); animation: gotShine .4s ease-out .35s both; pointer-events: none; }
+  .got.lite b i, .got.lite::after, .got.still, .got.still b i, .got.still span, .got.still::after { animation: none; }
+  .stage > .tag, .stage .opts button, .stage #rr { animation: gotIn .15s ease-out both; animation-delay: calc(var(--d, 450ms) + var(--i, 0) * 60ms); }
+  @keyframes gotPop { from { transform: scale(.6); opacity: 0; } }
+  @keyframes gotFlash { from { box-shadow: inset 0 0 0 80px #fff9, 0 0 34px #ffd75e; } to { box-shadow: inset 0 0 0 80px #fff0, 0 0 12px #ffd75e44; } }
+  @keyframes gotDrop { from { transform: translateY(-10px) scale(1.4); opacity: 0; } }
+  @keyframes gotKo { from { transform: translateY(-6px); opacity: 0; } }
+  @keyframes gotShine { to { left: 110%; } }
+  @keyframes gotIn { from { transform: translateY(12px); opacity: 0; } }
   .q { font-size: 44px; font-weight: 700; margin: 10px 0 14px; word-break: keep-all; }
   .q2 { display: block; margin-top: 4px; font-size: .42em; font-weight: 500; line-height: 1.35; color: #b9c3e6; min-height: 1.35em; }
   .pos { display: inline-block; margin-right: 6px; padding: 0 7px; border: 1px solid #6f7dc0; border-radius: 9px; font-style: normal; font-size: .82em; font-weight: 600; color: #b9c3e6; vertical-align: 1px; white-space: nowrap; }
