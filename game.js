@@ -311,6 +311,61 @@ addEventListener('keydown', e => {
   if (k.startsWith('Arrow') || k === ' ') e.preventDefault();
 });
 addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+// 게임패드: 판에서는 스틱·십자키로 움직이고 A로 주문, 메뉴에서는 노란 테두리를 옮겨 A로 고른다
+const pad = { dx: 0, dy: 0, on: false, prev: [], dir: -1, next: 0, root: null, key: '', hold: 0, at: null };
+const padCenter = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.height]; };
+const padTargets = () => [...ui.querySelectorAll('button')].filter(b => !b.disabled && b.offsetParent);
+function padFocus(el) {
+  const old = ui.querySelector('.gp'); if (old && old !== el) old.classList.remove('gp');
+  if (!el) return;
+  el.classList.add('gp'); el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' }); pad.at = padCenter(el);
+}
+function padNear() { const all = padTargets(); if (!pad.at) return all[0]; let best = null, bd = 1e9; for (const b of all) { const c = padCenter(b), d = Math.hypot(c[0] - pad.at[0], c[1] - pad.at[1]); if (d < bd) { bd = d; best = b; } } return best; }
+function padStep(dir) { // 0 오른쪽, 1 아래, 2 왼쪽, 3 위: 그 방향에서 가장 가까운 버튼으로
+  const all = padTargets(), cur = ui.querySelector('.gp'); if (!all.length) return;
+  if (!cur || !all.includes(cur)) return padFocus(padNear());
+  const c = padCenter(cur), hz = dir % 2 === 0, sg = dir < 2 ? 1 : -1; let best = null, bs = 1e9;
+  for (const b of all) {
+    if (b === cur) continue;
+    const q = padCenter(b), main = ((hz ? q[0] - c[0] : q[1] - c[1])) * sg, side = Math.abs(hz ? q[1] - c[1] : q[0] - c[0]);
+    if (main < 6 || (hz && side > Math.max(c[2], q[2]) * 0.6)) continue; /* 좌우는 같은 줄 안에서만 */
+    const sc = main + side * 2.5; if (sc < bs) { bs = sc; best = b; }
+  }
+  if (best) padFocus(best);
+}
+addEventListener('pointerdown', () => { if (pad.on) { pad.on = false; padFocus(null); } }); // 손으로 누르면 테두리를 거둔다
+function padPoll(now) {
+  const gp = navigator.getGamepads ? [...navigator.getGamepads()].find(x => x && x.connected) : null;
+  if (!gp) { pad.dx = pad.dy = 0; return; }
+  const dn = i => !!(gp.buttons[i] && gp.buttons[i].pressed), hit = i => dn(i) && !pad.prev[i];
+  let x = gp.axes[0] || 0, y = gp.axes[1] || 0; if (Math.hypot(x, y) < 0.28) x = y = 0;
+  x += (dn(15) ? 1 : 0) - (dn(14) ? 1 : 0); y += (dn(13) ? 1 : 0) - (dn(12) ? 1 : 0);
+  if (x || y || gp.buttons.some(b => b.pressed)) { pad.on = true; wake(); }
+  if (!ui.childElementCount) { // 판 진행 중
+    pad.dx = x; pad.dy = y; pad.dir = -1; pad.root = null;
+    if (S && !S.over) { if (hit(0) || hit(2) || hit(5) || hit(7)) castSpell(); if (hit(9)) togglePause(); }
+  } else if (pad.on) { // 메뉴·퀴즈
+    pad.dx = pad.dy = 0;
+    const root = ui.firstElementChild, cur = ui.querySelector('.gp'), fresh = root !== pad.root;
+    if (fresh) { // 새 화면: 같은 종류면 있던 자리 근처, 아니면 첫 버튼. 연타로 넘어온 A는 잠깐 받지 않는다
+      const h = root.querySelector('h1,h2,h3'), key = root.className + '|' + (h ? h.textContent : '');
+      pad.root = root; pad.hold = now + 350; padFocus(key === pad.key ? padNear() : ui.querySelector('#play') || padTargets()[0]); pad.key = key;
+    } else if (!cur || cur.disabled || !cur.offsetParent) padFocus(padNear());
+    const dir = Math.abs(x) > 0.55 || Math.abs(y) > 0.55 ? (Math.abs(x) > Math.abs(y) ? (x > 0 ? 0 : 2) : (y > 0 ? 1 : 3)) : -1;
+    if (fresh) pad.dir = dir; /* 화면이 막 바뀐 순간의 입력은 테두리를 보여 주기만 한다 */
+    else if (dir !== pad.dir) { pad.dir = dir; pad.next = now + 380; if (dir >= 0) padStep(dir); }
+    else if (dir >= 0 && now > pad.next) { pad.next = now + 130; padStep(dir); }
+    if (hit(0) && now > pad.hold) { const c = ui.querySelector('.gp'); if (c && !c.disabled) c.click(); }
+    if (hit(1) && onKey) onKey('Escape');
+    if (hit(3) && onKey && !ui.querySelector('.tiles')) onKey('r'); /* Y: 다시 듣기·다시 뽑기 */
+    if (hit(4) && onKey) onKey('ArrowLeft');
+    if (hit(5) && onKey) onKey('ArrowRight');
+    if (hit(9)) { if (S && S.userPause) togglePause(); else if (onKey) onKey('Enter'); }
+    const sy = gp.axes[3] || 0; // 오른쪽 스틱: 긴 목록 넘기기
+    if (Math.abs(sy) > 0.3) { const sc = [...ui.querySelectorAll('*')].find(e => e.scrollHeight > e.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(e).overflowY)); if (sc) sc.scrollTop += sy * 14; }
+  }
+  pad.prev = gp.buttons.map(b => b.pressed);
+}
 addEventListener('pointerdown', wake);
 addEventListener('contextmenu', e => e.preventDefault());
 // 터치/마우스: 누른 곳이 조이스틱 중심이 되고, 끌면 그 방향으로 움직인다.
@@ -1263,6 +1318,7 @@ function update(dt) {
     dx = (keys['d'] || keys['arrowright'] ? 1 : 0) - (keys['a'] || keys['arrowleft'] ? 1 : 0);
     dy = (keys['s'] || keys['arrowdown'] ? 1 : 0) - (keys['w'] || keys['arrowup'] ? 1 : 0);
     if (touch.id !== null && Math.hypot(touch.dx, touch.dy) > 8) { dx = touch.dx; dy = touch.dy; }
+    else if (pad.dx || pad.dy) { dx = pad.dx; dy = pad.dy; }
   }
   if ((dx || dy) && !S.bot) S.movedT = (S.movedT || 0) + dt;
   p.moving = !!(dx || dy);
@@ -1718,7 +1774,7 @@ function draw(now) {
   for (const x of S.texts) if (x.hud) { let y = x.y; while (rows.some(r => Math.abs(r - y) < 40)) y += 42; rows.push(y); g.globalAlpha = Math.min(1, x.t * 2); label(x.s, W / 2, y, x.c, F(Math.round((x.big ? 32 : 24) * (x.pop ? 1 + Math.max(0, 1 - (x.t0 - x.t) / 0.22) * 0.7 : 1)))); } // pop: 튀어나오며 커졌다 줄어든다
   g.globalAlpha = 1;
   if ((S.movedT || 0) < 0.8 && !S.paused) { // 아직 움직여 보지 않았다: 조작 안내
-    g.globalAlpha = 0.65 + Math.sin(now / 200) * 0.35; label(TOUCH ? '👆 화면을 끌어서 이동!' : '드래그 · WASD로 이동!', W / 2, H * 0.74, '#fff', F(26));
+    g.globalAlpha = 0.65 + Math.sin(now / 200) * 0.35; label(pad.on ? '🎮 스틱으로 이동!' : TOUCH ? '👆 화면을 끌어서 이동!' : '드래그 · WASD로 이동!', W / 2, H * 0.74, '#fff', F(26));
     label('가만히 있으면 잡힌다', W / 2, H * 0.74 + 36, '#ffd75e', F(18)); g.globalAlpha = 1;
   }
   if (fev) label(`🔥 FEVER ${Math.ceil(S.fever)}`, W / 2, 150, '#ffd75e', F(24));
@@ -1729,7 +1785,7 @@ function draw(now) {
   g.fillStyle = full ? '#ffd75e' : '#2a2f5c'; g.beginPath(); g.arc(sb.x, sb.y, sb.r - 4 + pulse, 0, 7); g.fill();
   g.strokeStyle = full ? '#fff6c8' : '#8f7bff'; g.lineWidth = 8; g.beginPath(); g.arc(sb.x, sb.y, sb.r + pulse, -1.571, -1.571 + k * 6.283); g.stroke();
   g.fillStyle = full ? '#201400' : '#cfd3ff'; g.font = F(26); g.fillText('⚡', sb.x, sb.y - 10);
-  g.font = F(16); g.fillText(full ? '주문 발동!' : `${Math.floor(k * 100)}%`, sb.x, sb.y + 22);
+  g.font = F(16); g.fillText(full ? (pad.on ? 'Ⓐ 발동!' : '주문 발동!') : `${Math.floor(k * 100)}%`, sb.x, sb.y + 22);
 
   if (touch.id !== null) { // 조이스틱
     g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 3; g.beginPath(); g.arc(touch.ox, touch.oy, 60, 0, 7); g.stroke();
@@ -1741,6 +1797,7 @@ let last = performance.now();
 function loop(now) {
   const raw = now - last, dt = Math.min(0.05, raw / 1000); last = now;
   requestAnimationFrame(loop);
+  padPoll(now);
   // 판 도중 프레임이 계속 느리면(약 42fps 미만이 3초) 화질을 한 단계 낮춘다. 한 번 낮추면 그 기기에서는 그대로 둔다.
   if (S && !S.over && !S.paused && raw < 250) {
     frameMs += (raw - frameMs) * 0.05;
