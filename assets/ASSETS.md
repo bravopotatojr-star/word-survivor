@@ -123,4 +123,37 @@ generate_image 640² (dpxl 1.0, "pixel art game character portrait sprite of …
 | s5_bat(_w) | 별무늬 날개의 우주 나방 | 211 | 211 |
 | s5_imp(_w) | 하늘색 별 로브 점성술사 | 212 | 212 |
 
-남은 것: 4스테이지 보스 셋(s4_b1~b3)은 아직 어두운 그림이라 코드에서 밝혀 쓴다. 보스들은 두 번째 동작이 없다.
+남은 것: 보스들은 두 번째 동작이 없다.
+
+## 4스테이지 보스 새 그림 (2026-12-25)
+
+어두워서 코드로 밝혀 쓰던 셋을 밝은 색으로 다시 만들고 덧입힘 코드를 없앴다. generate_image 640² (dpxl 1.0, "pixel art game boss monster sprite of …, full body, front view, thick dark outline, bright saturated colors, chunky readable silhouette, plain light background") → pixelize 96 + remove_bg.
+
+| 파일 | 대상 | seed |
+|---|---|---|
+| s4_b1 | 금테 두른 강철빛 파란 갑옷의 대장군, 붉은 망토와 대검 | 627 |
+| s4_b2 | 진홍 두건에 해골 가면, 쌍검 처형자 | 628 |
+| s4_b3 | 진홍·금 갑옷과 보라 망토의 해골 왕, 금 홀 | 630 |
+
+## 효과음 추가 17종 (2026-12-25)
+
+sfx(MOSS-SoundEffect v2, seed 1 또는 7) → 이 PC의 ffmpeg로 소리 나는 구간만 자르고 최고점 -3dB로 맞춘 뒤 모노 96k mp3. **0.5~0.6초로 시키면 무음이 나온다. 짧은 소리도 2초로 뽑아서 잘라 쓴다.**
+게임 안 음량은 game.js의 MIX 표 한 곳에서 정한다(파일의 평균 음량을 재서 잔소리 -30dB대, 알림 -24dB대, 큰 사건 -12~-16dB대가 되게 맞춤).
+
+| 파일 | 쓰임 | 프롬프트 요지 |
+|---|---|---|
+| sfx_click | 모든 단추 | wooden UI button click |
+| sfx_hit | 적이 맞고 버틸 때 | punch hitting a soft body |
+| sfx_eshot | 적의 원거리 공격 | magic bolt zap, low tone |
+| sfx_block | 책이 탄을 막을 때 | projectile deflected by a metal shield |
+| sfx_boom | 드론 로켓·유성 폭발 | small muffled explosion |
+| sfx_whoosh | 부메랑 던지기 | spinning boomerang whoosh |
+| sfx_tick | 문제 마지막 3초 | clock tick |
+| sfx_open | 문제가 뜰 때 | page turn swish |
+| sfx_coin | 상점 구매·결과 정산 | gold coin clink |
+| sfx_pick | 강화 고르기 | power-up select pluck |
+| sfx_evolve | 진화·최종 진화 | rising shimmer fanfare |
+| sfx_ready | 필살 게이지 가득 | charged bell ping |
+| sfx_stamp | 맞힌 단어가 다시 찍힐 때 | rubber stamp thump |
+| sfx_slip | 자물쇠 글자 틀림 | padlock rattle |
+| sfx_heal / sfx_magnet / sfx_ice | 하트·자석·빙결 아이템 | healing chime / vacuum whoosh / ice crackle |
