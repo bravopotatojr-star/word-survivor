@@ -650,7 +650,7 @@ function throwBoom(a) { S.booms.push({ x: S.p.x, y: S.p.y, a, t: 0, rot: 0, back
 function weapons(dt, nearest) {
   const p = S.p, es = S.enemies;
   if (p.frost) { // 서리 장판: 안에 든 적은 느려지고 0.5초마다 피해
-    const R = 78 + p.frost * 16 + (p.frostX ? 50 : 0); S.frostT = (S.frostT || 0) - dt; const tick = S.frostT <= 0; if (tick) S.frostT = 0.5;
+    const R = frostSize(p); S.frostT = (S.frostT || 0) - dt; const tick = S.frostT <= 0; if (tick) S.frostT = 0.5;
     for (const e of es) if (e.hp > 0 && Math.hypot(e.x - p.x, e.y - p.y) < R + e.r) { e.chill = 0.3; if (tick) hit(e, (0.5 + p.frost * 0.5 + p.dmg * 0.22) * (p.frostX ? 1.6 : 1)); }
   }
   if (p.drone) { // 로켓 드론: 주인공 어깨 옆을 따라다니며 화면 안의 적에게 유도 로켓을 쏜다
@@ -1130,6 +1130,7 @@ function crack(e) { // 갑옷 파괴
   for (let i = 0; i < 5; i++) { const a = Math.random() * 7; S.fx.push({ x: e.x, y: e.y, vx: Math.cos(a) * 120, vy: Math.sin(a) * 120, t: 0.35, c: '#9aa4b8' }); }
 }
 const newbie = () => S.stage ? 1 : 0.7 + 0.3 * Math.min(1, (meta.spent || 0) / 1500); // 첫 스테이지의 보스는 상점 강화가 적을수록 순하다
+const frostSize = p => 96 + p.frost * 20 + (p.frostX ? 50 : 0); // 서리 장판 반지름: 강화마다 한 뼘씩 넓어진다
 function hit(e, dmg) {
   if (e.hp <= 0) return;
   if (e.broken) dmg *= 1.5;
@@ -1370,7 +1371,7 @@ function update(dt) {
     if (z.t <= 0) { if (Math.hypot(z.x - p.x, z.y - p.y) < z.r + p.r) hurt(z.dmg); S.fx.push({ x: z.x, y: z.y, ring: z.r, t: 0.3, c: '#ff5c6f' }); }
   }
   S.zones = S.zones.filter(z => z.t > 0);
-  const frostR = p.frost ? 78 + p.frost * 16 + (p.frostX ? 50 : 0) : 0;
+  const frostR = p.frost ? frostSize(p) : 0;
   for (const q of S.pools) {
     const pd = Math.hypot(q.x - p.x, q.y - p.y);
     // 서리 장판에 닿은 독은 서서히 얼어붙다가 부서져 사라진다(1.6초). 반쯤 얼면 더는 아프지 않다.
@@ -1553,7 +1554,7 @@ function draw(now) {
     g.fillStyle = '#fff'; g.fillRect(m.x - 2, y - s * 0.5, 2, 2);
   }
   if (p.frost) { // 서리 장판
-    const R = 78 + p.frost * 16 + (p.frostX ? 50 : 0), gr = g.createRadialGradient(p.x, p.y + 10, R * 0.2, p.x, p.y + 10, R);
+    const R = frostSize(p), gr = g.createRadialGradient(p.x, p.y + 10, R * 0.2, p.x, p.y + 10, R);
     gr.addColorStop(0, 'rgba(168,240,255,0.05)'); gr.addColorStop(0.8, 'rgba(168,240,255,0.2)'); gr.addColorStop(1, 'rgba(168,240,255,0)');
     g.fillStyle = gr; g.beginPath(); g.ellipse(p.x, p.y + 10, R, R * 0.92, 0, 0, 7); g.fill();
     g.strokeStyle = 'rgba(210,250,255,0.55)'; g.lineWidth = 2; g.setLineDash([6, 10]); g.lineDashOffset = -now / 60; g.beginPath(); g.ellipse(p.x, p.y + 10, R * 0.94, R * 0.86, 0, 0, 7); g.stroke(); g.setLineDash([]);
