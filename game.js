@@ -270,6 +270,7 @@ const GRADE_MULT = [1, 1.75, 2.4]; // 어려운 단어는 기본 점수도 높�
 const gradeCut = (q, ci) => Math.round(q[0] * (GRADE_MULT[ci] || 1) / 100) * 100;
 const gradeOf = (sc, win, ci) => GRADES.find(q => sc >= gradeCut(q, ci) && (win || q[1] !== 'S'));
 const num = n => n.toLocaleString('en-US');
+const PACK_WAIT = 3.5, needAt = l => { const q = Math.min(l, 15); return Math.round(6 + l * 6 + q * q * 0.45); }; // 레벨별 필요 경험치, 그리고 레벨업을 묶기 전에 기다리는 시간
 const BOUNTY = 10, BOUNTY_MAX = 6, GOLDEN = 25; // 현상금(하루 여섯 건까지)과 황금 단어의 골드
 const bountyLeft = () => BOUNTY_MAX - (meta.bd && meta.bd.day === dayStr(0) ? meta.bd.n || 0 : 0);
 const dayStr = off => { const d = new Date(Date.now() + off * 864e5); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
@@ -1502,11 +1503,16 @@ function update(dt) {
 
   S.lvCd -= dt;
   if (S.xp >= S.need && S.lvCd <= 0 && !S.paused && !S.over && !S.won && !S.warn && !S.boss) { // 보스전과 예고 중에는 미룬다
-    S.xp -= S.need; S.lvCd = S.time < 120 ? 10 : 8; /* 초반에는 퀴즈가 덜 끼어든다 */ S.level++; const lq = Math.min(S.level, 15); S.need = Math.round(6 + S.level * 6 + lq * lq * 0.45); sfx('levelup');
-    S.lvOwe = 1; if (S.xp >= S.need) { S.xp -= S.need; S.level++; const l2 = Math.min(S.level, 15); S.need = Math.round(6 + S.level * 6 + l2 * l2 * 0.45); S.lvOwe = 2; } // 밀린 레벨업은 둘씩 묶어 문제 하나로 처리한다
-    burst(); S.texts.push({ hud: true, y: H * 0.36, t: 0.9, s: S.lvOwe > 1 ? 'LEVEL UP! ×2' : 'LEVEL UP!', c: '#ffd75e', big: true });
-    if (S.xp >= S.need) S.lvCd = Math.max(S.lvCd, 7); // 그래도 남은 레벨업은 숨 돌릴 틈을 준다
-    if (S.autoQuiz) S.autoQuiz('level'); else S.quizIn = 0.4; // 충격파가 터지는 걸 보고 나서 문제가 뜬다
+    if (!S.lvHold && S.xp >= S.need + needAt(S.level + 1)) { S.lvHold = 1; S.lvCd = PACK_WAIT; } // 두 레벨치가 밀렸으면 잠깐 기다렸다가 한 문제로 묶는다(첫 강화는 조금 늦게, 둘째는 조금 일찍: 평균 시점은 따로 받을 때와 같다)
+    else {
+      const up = () => { S.xp -= S.need; S.level++; S.need = needAt(S.level); };
+      up(); S.lvCd = S.time < 120 ? 10 : 8; /* 초반에는 퀴즈가 덜 끼어든다 */ S.lvOwe = 1; sfx('levelup');
+      if (S.lvHold && S.xp >= S.need) { up(); S.lvOwe = 2; S.lvCd += PACK_WAIT; }
+      S.lvHold = 0;
+      burst(); S.texts.push({ hud: true, y: H * 0.36, t: 0.9, s: S.lvOwe > 1 ? 'LEVEL UP! ×2' : 'LEVEL UP!', c: '#ffd75e', big: true });
+      if (S.xp >= S.need) S.lvCd = Math.max(S.lvCd, 7); // 그래도 남은 레벨업은 숨 돌릴 틈을 준다
+      if (S.autoQuiz) S.autoQuiz('level'); else S.quizIn = 0.4; // 충격파가 터지는 걸 보고 나서 문제가 뜬다
+    }
   }
   if (S.quizIn > 0 && !S.paused && !S.over && !S.won && !S.warn) { S.quizIn -= dt; if (S.quizIn <= 0) quiz(); }
 }
