@@ -473,7 +473,7 @@ const UPGRADES = [
   { n: '🧲 자석 범위 +40%', d: '멀리 있는 보석도 끌려온다', k: 'magnet', fn: '🧲 블랙홀', c: '#5ee0ff', f: p => p.magnet *= 1.4, fin: p => p.magnet = 3000, fd: '화면의 보석이 전부 끌려온다' },
   // 새 무기: 처음 고르면 생기고, 고를 때마다 강해진다
   { n: '❄️ 서리 장판', d: '발밑의 얼음이 적을 늦추고 독도 얼린다', k: 'frost', fn: '❄️ 절대영도', c: '#a8f0ff', f: p => p.frost++, fin: p => p.frostX = 1, fd: '훨씬 넓어지고 적이 거의 멈춘다' },
-  { n: '🚀 로켓 드론', d: '곁을 떠다니며 유도 로켓을 쏜다', k: 'drone', fn: '🚀 폭격 편대', c: '#ffb84a', f: p => p.drone++, fin: p => p.droneX = 1, fd: '로켓이 2발 더 나가고 폭발이 커진다' },
+  { n: '🚀 로켓 드론', d: '곁을 떠다니며 유도 로켓을 쏜다', k: 'drone', fn: '🚀 폭격 편대', c: '#ffb84a', f: p => p.drone++, fin: p => p.droneX = 1, fd: '드론 세 대가 편대를 이뤄 화면을 가로지르며 융단폭격한다' },
   { n: '🪃 부메랑', d: '날아갔다 돌아오며 두 번 벤다', k: 'boom', fn: '🪃 삼단 부메랑', c: '#7f9bff', f: p => p.boom++, fin: p => p.boomX = 1, fd: '부메랑이 2개 더, 더 멀리 날아간다' },
   // 진화: 두 강화를 충분히 올리면 열린다
   { n: '🌪️ 진화: 책 폭풍', d: '책이 커지고 넓게 돌며 2배로 아프다', evo: true, f: p => p.storm = 1, ok: p => p.orbit >= 2 && p.dmg >= 4 && !p.storm },
@@ -738,7 +738,31 @@ function showUpgrades(bonus, avoid) {
 function resume() { clearInterval(quizTimer); panel(''); onKey = null; S.paused = false; S.lvPack = 0; S.lastQ = S.time; S.texts = S.texts.filter(t => !String(t.s).startsWith('LEVEL UP!')); touch.dx = touch.cx - touch.ox; touch.dy = touch.cy - touch.oy; S.p.inv = Math.max(S.p.inv, 1.5); }
 // 새 무기 셋의 동작. nearest는 가장 가까운 적(없으면 null).
 const onScreen = e => Math.abs(e.x - S.p.x) < W / 2 + 10 && Math.abs(e.y - S.p.y) < H / 2 + 10;
-function launchRocket(tg, a) { const d = S.drone || S.p; S.rockets.push({ x: d.x, y: d.y, tg, a, v: 140, t: 3 }); }
+// 폭격 편대(최종 진화): 드론은 세 대(왼쪽, 오른쪽, 머리 위). 주기마다 편대가 화면을 가로지르며 폭탄을 줄지어 떨어뜨린다.
+const wing = i => { const p = S.p, d = S.drone || p; return i === 1 ? { x: p.x * 2 - d.x, y: d.y } : i === 2 ? { x: p.x, y: d.y - 40 } : d; };
+const RAID = { wait: 7, lead: 0.55, v: 1050, half: 760, step: 58, lane: 62, r: 92 }; // 간격, 활주로 예고, 속도, 진입 거리, 폭탄 간격, 줄 간격, 폭발 반경
+function launchRocket(tg, a, i = 0) { const d = wing(i); S.rockets.push({ x: d.x, y: d.y, tg, a, v: 140, t: 3, big: S.p.droneX }); }
+function startRaid(pool) { // 적이 가장 많이 겹치는 줄을 고른다. 보스는 여럿으로 친다.
+  const p = S.p; let best = { n: -1, x: p.x, y: p.y - 60, a: -1.2 };
+  for (let i = 0; i < 6 && pool.length; i++) { const c = rnd(pool); for (let k = 0; k < 5; k++) { const a = H > W ? -0.97 - k * 0.3 : (k - 2) * 0.3, nx = -Math.sin(a), ny = Math.cos(a); if (Math.abs((p.x - c.x) * nx + (p.y - c.y) * ny) > 170) continue; let n = 0; for (const e of pool) if (Math.abs((e.x - c.x) * nx + (e.y - c.y) * ny) < 110) n += e.boss ? 8 : 1; if (n > best.n) best = { n, x: c.x, y: c.y, a }; } }
+  const ux = Math.cos(best.a), uy = Math.sin(best.a), m = (p.x - best.x) * ux + (p.y - best.y) * uy; best.x += ux * m; best.y += uy * m; // 줄의 가운데를 플레이어 곁으로 옮겨 화면 끝에서 끝까지 훑는다
+  S.raid = { x: best.x, y: best.y, a: best.a, t: -RAID.lead, d: -RAID.half, next: -RAID.half, k: 0 }; sfx('warn');
+}
+function stepRaid(dt) {
+  const r = S.raid, p = S.p, dx = Math.cos(r.a), dy = Math.sin(r.a);
+  if (r.t < 0 && r.t + dt >= 0) sfx('whoosh');
+  r.t += dt; if (r.t < 0) return;
+  r.d += RAID.v * dt;
+  while (r.next < r.d - 40 && r.next < RAID.half) { // 지나간 자리에 세 줄로 번갈아 떨어진다
+    const l = ((r.k++ * 2) % 3 - 1) * RAID.lane, x = r.x + dx * r.next - dy * l, y = r.y + dy * r.next + dx * l; r.next += RAID.step;
+    if (Math.abs(x - p.x) > W / 2 + 60 || Math.abs(y - p.y) > H / 2 + 60) continue;
+    for (const o of S.enemies) if (o.hp > 0 && Math.hypot(x - o.x, y - o.y) < RAID.r + o.r) { crack(o); hit(o, p.dmg * 2 + 7); if (!o.boss) o.kb = 200; }
+    S.fx.push({ x, y, ring: RAID.r, t: 0.38, c: '#ff8a3c' }, { x, y, ring: RAID.r * 0.6, t: 0.28, c: '#fff3c4' }, { x, y, flash: RAID.r * 0.8, fire: 0.42, t: 0.42 });
+    for (let i = 0; i < (LOW ? 3 : 7); i++) { const a = Math.random() * 7, v = 130 + Math.random() * 240; S.fx.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, t: 0.5, c: i % 3 ? '#ffb84a' : '#ff5c3c' }); }
+    S.shake = Math.max(S.shake, 0.12); sfx('boom');
+  }
+  if (r.d >= RAID.half) { S.raid = null; S.raidT = RAID.wait; if (S.drone) { S.drone.x = p.x - p.face * 38; S.drone.y = p.y - 420; } } // 편대는 하늘에서 내려와 다시 곁에 붙는다
+}
 function throwBoom(a) { sfx('whoosh'); S.booms.push({ x: S.p.x, y: S.p.y, a, t: 0, rot: 0, back: false, hit: new Set() }); }
 function weapons(dt, nearest) {
   const p = S.p, es = S.enemies;
@@ -750,9 +774,11 @@ function weapons(dt, nearest) {
     const tx = p.x - p.face * 38, ty = p.y - 44 + Math.sin(S.time * 3) * 6, d = S.drone || (S.drone = { x: tx, y: ty });
     d.x += (tx - d.x) * Math.min(1, dt * 6); d.y += (ty - d.y) * Math.min(1, dt * 6);
     S.droneT = (S.droneT || 0) - dt;
-    if (S.droneT <= 0) {
+    if (p.droneX && !S.raid && (S.raidT = (S.raidT || 0) - dt) <= 0) { const pool = es.filter(e => e.hp > 0 && onScreen(e)); if (pool.length || !S.raidN) { S.raidN = 1; startRaid(pool); } } // 진화한 순간 첫 폭격이 바로 온다
+    if (S.raid) stepRaid(dt);
+    else if (S.droneT <= 0) {
       const pool = es.filter(e => e.hp > 0 && onScreen(e));
-      if (pool.length) { S.droneT = Math.max(0.9, 2.3 - p.drone * 0.28); const n = 1 + (p.drone >= 3) + (p.drone >= 5) + (p.droneX ? 2 : 0); for (let k = 0; k < n; k++) launchRocket(S.boss && onScreen(S.boss) && Math.random() < 0.5 ? S.boss : rnd(pool), -1.57 + (k - (n - 1) / 2) * 0.7); sfx('shoot', 70); }
+      if (pool.length) { S.droneT = Math.max(0.9, 2.3 - p.drone * 0.28); const n = 1 + (p.drone >= 3) + (p.drone >= 5) + (p.droneX ? 2 : 0); for (let k = 0; k < n; k++) launchRocket(S.boss && onScreen(S.boss) && Math.random() < 0.5 ? S.boss : rnd(pool), -1.57 + (k - (n - 1) / 2) * 0.7, p.droneX ? k % 3 : 0); sfx('shoot', 70); }
     }
   }
   for (const r of S.rockets) {
@@ -1533,6 +1559,22 @@ function stepFx(dt) {
 }
 
 // ---------- 그리기 ----------
+function raidDraw() { // 활주로 예고 → 편대 통과
+  const r = S.raid, dx = Math.cos(r.a), dy = Math.sin(r.a), L = RAID.half, w = RAID.lane + 46;
+  g.save(); g.lineCap = 'round';
+  if (r.t < 0) { // 화살표가 진행 방향으로 달린다
+    const k = 1 + r.t / RAID.lead; g.translate(r.x, r.y); g.rotate(r.a);
+    g.globalAlpha = 0.16 * Math.min(1, k * 3); g.fillStyle = '#ffb84a'; g.fillRect(-L, -w, L * 2, w * 2);
+    g.globalAlpha = 0.75 * Math.min(1, k * 3); g.strokeStyle = '#ffd75e'; g.lineWidth = 4; g.beginPath(); g.moveTo(-L, -w); g.lineTo(L, -w); g.moveTo(-L, w); g.lineTo(L, w); g.stroke();
+    g.lineWidth = 9; g.beginPath(); for (let x = -L + (k * 240) % 120; x < L; x += 120) { g.moveTo(x - 22, -30); g.lineTo(x, 0); g.lineTo(x - 22, 30); } g.stroke();
+  } else for (const [b, l] of [[95, -RAID.lane], [95, RAID.lane], [0, 0]]) { // 앞에 한 대, 뒤에 두 대
+    const x = r.x + dx * (r.d - b) - dy * l, y = r.y + dy * (r.d - b) + dx * l - 46;
+    shadow(x, y + 92, 24);
+    for (const [len, lw, c, al] of [[210, 22, '#ff7b3c', 0.35], [150, 12, '#ffd75e', 0.7], [80, 5, '#ffffff', 0.95]]) { g.globalAlpha = al; g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.moveTo(x - dx * len, y - dy * len); g.lineTo(x, y); g.stroke(); }
+    g.globalAlpha = 1; glow(x, y, 46, '#ffb84a', 0.35); sprite('w_drone', x, y, 92, dx < 0);
+  }
+  g.restore();
+}
 function sprite(k, x, y, size, flip, flash, outline, pose) { // pose: [가로 배율, 세로 배율, 기울기] — 발을 축으로 늘이고 기울인다
   const base = IMG[k];
   if (!base) { g.fillStyle = '#f0f'; g.fillRect(x - 10, y - 10, 20, 20); return; }
@@ -1735,8 +1777,9 @@ function draw(now) {
   }
   const spin = (k, x, y, rot, size) => { const im = IMG[k]; if (!im) return; g.save(); g.translate(Math.round(x), Math.round(y)); g.rotate(rot); g.drawImage(im, -size / 2, -size / 2, size, size); g.restore(); };
   for (const b of S.booms) { glow(b.x, b.y, 22, '#7f9bff', 0.3); spin('w_boom', b.x, b.y, b.rot, 40 + p.boom * 3); }
-  for (const r of S.rockets) { if (r.star) { glow(r.x, r.y, 16, '#ffffff', 0.5); stamp('⭐', r.x, r.y, '#fff', 24); } else { glow(r.x, r.y, 16, '#ffb84a', 0.4); spin('w_rocket', r.x, r.y, r.a, 34); } }
-  if (p.drone && S.drone) { shadow(S.drone.x, p.y + 30, 10); glow(S.drone.x, S.drone.y, 20, '#5ee0ff', 0.25); sprite('w_drone', S.drone.x, S.drone.y, 46, p.face < 0); }
+  for (const r of S.rockets) { if (r.star) { glow(r.x, r.y, 16, '#ffffff', 0.5); stamp('⭐', r.x, r.y, '#fff', 24); } else { glow(r.x, r.y, 16, '#ffb84a', 0.4); spin('w_rocket', r.x, r.y, r.a, r.big ? 44 : 34); } }
+  if (p.drone && S.drone && !(S.raid && S.raid.t >= 0)) for (let i = 0; i < (p.droneX ? 3 : 1); i++) { const d = wing(i); shadow(d.x, p.y + 30, 10); glow(d.x, d.y, p.droneX ? 26 : 20, p.droneX ? '#ffb84a' : '#5ee0ff', 0.25); sprite('w_drone', d.x, d.y, p.droneX ? 50 : 46, i === 1 ? p.face > 0 : p.face < 0); }
+  if (S.raid) raidDraw();
   for (let k = 0; k < p.orbit; k++) { // 회전하는 책
     const R = p.storm ? 132 : 76, a = t * 3.2 + (S.spinA || 0) + k * 6.283 / p.orbit, bx = p.x + Math.cos(a) * R, by = p.y + Math.sin(a) * R;
     glow(bx, by, p.storm ? 34 : 17, p.storm ? '#ffb84a' : '#7fd4ff', p.storm ? 0.45 : 0.3);
@@ -1750,6 +1793,9 @@ function draw(now) {
       g.globalAlpha = 1; g.strokeStyle = '#fff3c4'; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(hx + 60, hy - 170); g.lineTo(hx, hy); g.stroke();
       g.strokeStyle = '#ff9a3c'; g.lineWidth = 4; g.beginPath(); g.moveTo(hx + 95, hy - 270); g.lineTo(hx, hy); g.stroke();
       g.fillStyle = '#fff'; g.beginPath(); g.arc(hx, hy, 13, 0, 7); g.fill();
+    } else if (f.fire) { // 불덩이: 하얗게 터져 주황으로 부풀었다가 붉게 꺼진다
+      const k = 1 - f.t / f.fire, R = f.flash * (0.55 + 0.45 * Math.min(1, k * 4));
+      for (const [q, c, a] of [[1, '#c8361e', 0.55], [0.76, '#ff8a2c', 0.8], [0.5, '#ffe27a', 0.95], [0.28, '#ffffff', 1]]) { const rr = R * q * (1 - k * (1.15 - q)); if (rr <= 0) continue; g.globalAlpha = a * (1 - k); g.fillStyle = c; g.beginPath(); g.arc(f.x, f.y, rr, 0, 7); g.fill(); }
     } else if (f.flash) { g.globalAlpha = 0.35; g.fillStyle = '#ffe9a6'; g.beginPath(); g.arc(f.x, f.y, f.flash, 0, 7); g.fill();
     } else if (f.ring) { g.strokeStyle = f.c; g.globalAlpha = Math.min(1, f.t * 4); g.lineWidth = 4; g.beginPath(); g.arc(f.x, f.y, f.ring * (1 - f.t * 1.5), 0, 7); g.stroke(); }
     else { g.globalAlpha = Math.min(1, f.t * 3); g.fillStyle = f.c; g.fillRect(f.x - 2, f.y - 2, 5, 5); }
